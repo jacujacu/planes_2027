@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Anual 2027 - TAC (2° Básico) | Colegio Montano</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+        /* Regla institucional: Todo énfasis o subtítulo en cursiva */
+        .enfasis-cm {
+            font-style: italic;
+        }
+        /* Barra de desplazamiento personalizada para pestañas en dispositivos móviles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animación suave para cambio de pestañas */
+        .tab-panel {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Contenedor Principal de la Pizarra Digital (Objetivo de Pantalla Completa) -->
+    <div id="pizarra-dashboard" class="flex-1 flex flex-col bg-[#FFFFFF] shadow-xl overflow-hidden">
+        
+        <!-- BARRA SUPERIOR INSTITUCIONAL (#1F3C88) -->
+        <header class="bg-[#1F3C88] text-[#FFFFFF] px-4 py-4 md:px-8 md:py-5 shadow-md">
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- Izquierda: Logo Oficial y Datos Identificadores -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-6">
+                    <!-- Logo Institucional Blanco -->
+                    <div class="flex-shrink-0 bg-[#1F3C88] p-1 rounded-lg flex items-center">
+                        <img 
+                            src="https://admisiones.colegiomontano.edu.gt/assets/img/logo-cm-blanco.webp" 
+                            alt="Logo Colegio Montano" 
+                            style="max-height: 50px; width: auto;"
+                            onerror="this.onerror=null; this.src='https://placehold.co/180x50/1F3C88/FFFFFF?text=COLEGIO+MONTANO';"
+                        >
+                    </div>
+
+                    <!-- Separador vertical en pantallas medianas/grandes -->
+                    <div class="hidden sm:block h-12 w-px bg-[#3F72AF]"></div>
+
+                    <!-- Encabezado con Datos del Docente y Curso -->
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                                Plan Anual Institucional
+                            </span>
+                            <span class="text-blue-200 text-sm enfasis-cm">
+                                Ciclo Escolar 2027
+                            </span>
+                        </div>
+                        <h1 class="text-xl md:text-2xl font-bold tracking-tight mt-1">
+                            TAC (Tecnologías del Aprendizaje y la Comunicación)
+                        </h1>
+                        <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-blue-100 mt-1">
+                            <p><span class="enfasis-cm text-[#F2C94C]">Grado:</span> Segundo Básico</p>
+                            <p><span class="enfasis-cm text-[#F2C94C]">Docente:</span> Prof. Jorge Castañeda</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Derecha: Botón de Pantalla Completa (#F2C94C) -->
+                <div class="flex items-center justify-end">
+                    <button 
+                        id="btn-fullscreen"
+                        onclick="togglePantallaCompleta()"
+                        class="bg-[#F2C94C] hover:bg-yellow-400 active:scale-95 text-[#1F3C88] font-bold px-4 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2 text-sm md:text-base cursor-pointer"
+                        title="Ampliar pizarra para proyección en aula"
+                    >
+                        <span>🖥️</span>
+                        <span id="fullscreen-text">Pantalla Completa</span>
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN HORIZONTAL POR PESTAÑAS -->
+        <nav class="bg-[#1F3C88] border-t border-[#3F72AF] px-2 md:px-8 pt-2">
+            <div class="max-w-7xl mx-auto flex overflow-x-auto no-scrollbar gap-1.5" role="tablist">
+                <button onclick="cambiarPestana('tab-1', this)" class="tab-btn active-tab bg-[#F2C94C] text-[#1F3C88] font-bold px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    I) Descriptor
+                </button>
+                <button onclick="cambiarPestana('tab-2', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    II) Objetivos
+                </button>
+                <button onclick="cambiarPestana('tab-3', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    III) Competencias
+                </button>
+                <button onclick="cambiarPestana('tab-4', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    IV) Indicadores
+                </button>
+                <button onclick="cambiarPestana('tab-5', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    V) Métodos
+                </button>
+                <button onclick="cambiarPestana('tab-6', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    VI) Bibliografía
+                </button>
+                <button onclick="cambiarPestana('tab-7', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    VII) Contenidos
+                </button>
+            </div>
+        </nav>
+
+        <!-- ÁREA DE CONTENIDO DE LA PIZARRA DIGITAL (#FFFFFF) -->
+        <main class="flex-1 bg-[#FFFFFF] p-4 md:p-8 overflow-y-auto">
+            <div class="max-w-7xl mx-auto">
+
+                <!-- PESTAÑA I: DESCRIPTOR DEL CURSO -->
+                <section id="tab-1" class="tab-panel block">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">I) Descriptor del Curso</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Dominio técnico en hojas de cálculo con Microsoft Excel, JasperActive y certificación MOS</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Descripción Principal -->
+                        <div class="lg:col-span-2 bg-[#FFFFFF] border border-[#3F72AF]/30 rounded-2xl p-6 shadow-sm space-y-4 leading-relaxed text-slate-700">
+                            <h3 class="text-lg font-semibold text-[#3F72AF] enfasis-cm">Enfoque Pedagógico y Certificación Internacional</h3>
+                            <p>
+                                Con los conocimientos adquiridos en <span class="enfasis-cm text-[#1F3C88]">Microsoft Excel y JasperActive</span>, los estudiantes de <span class="enfasis-cm text-[#1F3C88]">Segundo Básico</span> desarrollarán habilidades esenciales e intermedias en el manejo de herramientas de hojas de cálculo, preparándose para la certificación <span class="enfasis-cm text-[#1F3C88]">Microsoft Office Specialist (MOS)</span>.
+                            </p>
+                            <ul class="space-y-2.5 text-sm">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#1F3C88] font-bold">1.</span>
+                                    <span><span class="enfasis-cm text-[#1F3C88] font-semibold">Matriz de habilidades clave:</span> Abarca desde conceptos fundamentales hasta fórmulas matemáticas y estadísticas, formatos condicionales, análisis de datos y creación de gráficos avanzados.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#1F3C88] font-bold">2.</span>
+                                    <span><span class="enfasis-cm text-[#1F3C88] font-semibold">Vocabulario técnico especializado:</span> Integrado al inicio de cada unidad para promover una comprensión funcional aplicable en contextos académicos y laborales.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#1F3C88] font-bold">3.</span>
+                                    <span><span class="enfasis-cm text-[#1F3C88] font-semibold">Exploración y razonamiento crítico:</span> Manejo detallado de celdas, referencias relativas y absolutas, tipos de datos y visualización gráfica para la toma de decisiones.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#1F3C88] font-bold">4.</span>
+                                    <span><span class="enfasis-cm text-[#1F3C88] font-semibold">Aprendizaje autónomo e interactivo:</span> Uso de prácticas guiadas, evaluaciones y glosarios mediante la plataforma JasperActive y simulaciones en GMetrix.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#1F3C88] font-bold">5.</span>
+                                    <span><span class="enfasis-cm text-[#1F3C88] font-semibold">Preparación para certificación MOS:</span> Consolidación de objetivos específicos de examen, reforzando la autogestión y mejora continua.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Tarjeta de Valores y Creencias Institucionales -->
+                        <div class="bg-slate-50 border border-[#3F72AF]/30 rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-semibold text-[#1F3C88] enfasis-cm mb-3">Valores y Creencias Colegio Montano</h3>
+                            <p class="text-xs text-slate-500 enfasis-cm mb-4">Principios formativos transversales promovidos en cada actividad tecnológica:</p>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">1.</span> <span>Libertad de decisión con la responsabilidad de las consecuencias.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">2.</span> <span>Honestidad, sinceridad y humildad.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">3.</span> <span>Respeto profundo con las personas y el ambiente ecológico.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">4.</span> <span>Tolerancia a diferentes formas de pensar.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">5.</span> <span>Trabajar siempre en equipo.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">6.</span> <span>Amistad laboral entre el personal.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">7.</span> <span>Lealtad e identificación con el Colegio.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">8.</span> <span>Generosidad y solidaridad.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">9.</span> <span class="enfasis-cm text-[#1F3C88]">Calidad en todo lo que hacemos.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA II: OBJETIVOS GENERALES -->
+                <section id="tab-2" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">II) Objetivos Generales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Adquisición de competencias técnicas avanzadas en Microsoft Excel para el análisis de datos y certificación</p>
+                    </div>
+
+                    <!-- Objetivo Principal Destacado -->
+                    <div class="bg-[#1F3C88] text-[#FFFFFF] rounded-2xl p-6 mb-6 shadow-md">
+                        <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full uppercase">Propósito Central</span>
+                        <p class="text-base md:text-lg mt-3 leading-relaxed">
+                            Adquirir competencias técnicas avanzadas en <span class="enfasis-cm text-[#F2C94C]">Microsoft Excel</span> para resolver problemas de datos y cumplir con los estándares internacionales necesarios para certificarse, trabajando en proyectos aplicados que conecten habilidades tecnológicas con necesidades reales.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">1. Responsabilidad y Ética Tecnológica</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Desarrollar responsabilidad, integridad y compromiso ético en el uso de herramientas digitales y gestión de información.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">2. Proyectos Integradores y Certificación</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Realizar proyectos que integren investigación, práctica guiada en JasperActive y evaluación continua orientada a la certificación MOS.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">3. Vivencia de Valores Institucionales</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Promover activamente el trabajo en equipo, respeto, honestidad y sostenibilidad en cada actividad desarrollada en el laboratorio.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA III: COMPETENCIAS -->
+                <section id="tab-3" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">III) Competencias del Área e Institucionales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Integración de las competencias técnicas de hojas de cálculo con las Competencias CM</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Competencias Académicas del Área (7 columnas) -->
+                        <div class="lg:col-span-7 bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Competencias Académicas de TAC (Excel)</h3>
+                                <span class="bg-[#3F72AF] text-[#FFFFFF] text-xs px-2.5 py-1 rounded-full">2° Básico</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">1. Manejo técnico de herramientas digitales:</span> Desarrolla habilidades en Microsoft Excel para cálculos avanzados, análisis de datos, diseño de gráficos y personalización de hojas.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">2. Resolución de problemas mediante análisis de datos:</span> Aplica funciones y herramientas para procesar volúmenes de información y presentar conclusiones accionables.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">3. Comunicación y presentación de información:</span> Crea reportes visuales efectivos mediante gráficos, tablas y formatos personalizados con claridad profesional.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">4. Gestión eficiente de proyectos con Excel:</span> Organiza, filtra y manipula datos con referencias absolutas, formatos condicionales y rangos con nombre.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">5. Adaptación a escenarios laborales y académicos:</span> Aplica los conocimientos adquiridos en simulaciones y proyectos reales alineados a estándares internacionales.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">6. Pensamiento crítico y habilidades digitales:</span> Utiliza Excel para interpretar información, fomentar el razonamiento lógico y tomar decisiones basadas en datos.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Competencias CM Institucionales Fijas (5 columnas) -->
+                        <div class="lg:col-span-5 bg-[#1F3C88] text-[#FFFFFF] rounded-2xl p-6 shadow-md">
+                            <div class="border-b border-[#3F72AF] pb-3 mb-4">
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-2.5 py-0.5 rounded-full uppercase">Sello Institucional</span>
+                                <h3 class="text-lg font-bold text-[#FFFFFF] enfasis-cm mt-2">Competencias CM (Colegio Montano)</h3>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2.5 text-sm">
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Pensamiento crítico y resolución de problemas</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Colaboración y trabajo en equipo</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Competencias digitales</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Comunicación efectiva</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Creatividad e innovación</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Aprendizaje autónomo y adaptabilidad</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Conciencia global y cultural</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Ética y ciudadanía digital</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Gestión emocional y resiliencia</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Conciencia ecológica y sostenibilidad</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Desempeño de roles de liderazgo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA IV: INDICADORES DE LOGRO -->
+                <section id="tab-4" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">IV) Indicadores de Logro</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Criterios de evaluación y desempeño técnico en hojas de cálculo y certificación MOS</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Indicador 1 -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="bg-[#1F3C88] text-[#F2C94C] font-bold px-3 py-1 rounded-full text-xs">1</span>
+                                <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm">Dominio Técnico del Software</h3>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Navega con fluidez por la interfaz de Microsoft Excel, identificando y utilizando sus componentes principales.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Utiliza celdas, columnas, filas y rangos para estructurar información de forma lógica.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Indicador 2 -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="bg-[#1F3C88] text-[#F2C94C] font-bold px-3 py-1 rounded-full text-xs">2</span>
+                                <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm">Uso Avanzado de Funciones y Fórmulas</h3>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Crea y aplica fórmulas matemáticas, estadísticas y de texto para automatizar cálculos.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Emplea referencias relativas, absolutas y mixtas con precisión para optimizar operaciones.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Indicador 3 -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="bg-[#1F3C88] text-[#F2C94C] font-bold px-3 py-1 rounded-full text-xs">3</span>
+                                <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm">Análisis y Visualización de Datos</h3>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Diseña gráficos y tablas que representan información de manera clara y profesional.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Implementa formatos condicionales y minigráficos para destacar patrones y tendencias.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Indicador 4 -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="bg-[#1F3C88] text-[#F2C94C] font-bold px-3 py-1 rounded-full text-xs">4</span>
+                                <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm">Optimización de la Gestión de Datos</h3>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Ordena, filtra y organiza grandes volúmenes de datos mediante tablas y herramientas avanzadas.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Crea rangos con nombre y emplea funciones de conteo y búsqueda para gestionar datos complejos.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Indicador 5 -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="bg-[#1F3C88] text-[#F2C94C] font-bold px-3 py-1 rounded-full text-xs">5</span>
+                                <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm">Preparación para Certificación MOS</h3>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Completa simulaciones en JasperActive y GMetrix cubriendo los objetivos clave del examen internacional.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Indicador 6 -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-3">
+                                <span class="bg-[#1F3C88] text-[#F2C94C] font-bold px-3 py-1 rounded-full text-xs">6</span>
+                                <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm">Proyectos y Presentación Profesional</h3>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Integra habilidades en proyectos prácticos que resuelven problemas reales y evalúa su propio progreso.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span> <span>Configura libros listos para impresión y distribución aplicando herramientas de diseño e inspección.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA V: MÉTODOS DIDÁCTICOS (CONTENIDO FIJO INSTITUCIONAL) -->
+                <section id="tab-5" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">V) Métodos Didácticos Institucionales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Modelo Activo-Colaborativo y Estructura del Período Doble (70 minutos)</p>
+                    </div>
+
+                    <!-- Banner Período Doble -->
+                    <div class="bg-[#1F3C88] text-[#FFFFFF] rounded-2xl p-6 mb-6 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div>
+                            <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full uppercase">Dinámica de Aula CM</span>
+                            <h3 class="text-xl font-bold mt-2 enfasis-cm">Método del Período Doble (70 Minutos)</h3>
+                            <p class="text-blue-100 text-sm mt-1">Secuencia didáctica estructurada en cuatro momentos para maximizar la participación activa y el aprendizaje significativo.</p>
+                        </div>
+                        <div class="bg-[#3F72AF] px-5 py-3 rounded-xl text-center flex-shrink-0">
+                            <span class="block text-2xl font-bold text-[#F2C94C]">70 min</span>
+                            <span class="text-xs uppercase tracking-wider enfasis-cm">Sesión Integrada</span>
+                        </div>
+                    </div>
+
+                    <!-- Los 4 Momentos del Período Doble -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 1</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Introducción Motivante</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Activación de presaberes mediante juegos analíticos, retos de cálculo rápido, dinamización inicial y lluvia de ideas conectadas con situaciones reales.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 2</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Trabajo Individual</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Desarrollo de potencialidades, habilidades y destrezas individuales en la resolución de ejercicios en Excel, prácticas en JasperActive y simulaciones GMetrix.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 3</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Trabajo en Equipo</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Interacción cooperativa con roles definidos bajo la consigna institucional: <span class="enfasis-cm font-semibold text-[#1F3C88]">todos para uno y uno para todos</span>.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 4</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Plenaria</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Exposición pública de tableros de datos y gráficos, diálogo socrático guiado por el docente y socialización de la lectura previa en casa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Metodologías Clave -->
+                    <div class="bg-slate-50 border border-[#3F72AF]/40 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-4">Metodologías Clave</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-[#FFFFFF] p-4 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1">Aprendizaje Basado en Proyectos (ABP)</h4>
+                                <p class="text-slate-600">Construcción de modelos financieros, presupuestos y análisis estadísticos aplicados a problemas reales mediante hojas de cálculo.</p>
+                            </div>
+                            <div class="bg-[#FFFFFF] p-4 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1">Constructivismo</h4>
+                                <p class="text-slate-600">El estudiante construye su conocimiento tecnológico mediante la práctica autónoma en plataformas interactivas y recursos audiovisuales de apoyo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA VI: BIBLIOGRAFÍA -->
+                <section id="tab-6" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">VI) Bibliografía y Recursos Digitales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Fuentes curriculares, plataformas de certificación y bibliografía técnica de referencia</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-10 h-10 rounded-xl flex items-center justify-center mb-4">01</div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Currículo Nacional Base (CNB)</h3>
+                                <p class="text-sm text-slate-600 mt-2">Ministerio de Educación (MINEDUC), Guatemala. Lineamientos curriculares para el área de Tecnologías del Aprendizaje y la Comunicación.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-10 h-10 rounded-xl flex items-center justify-center mb-4">02</div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Plataforma JasperActive</h3>
+                                <p class="text-sm text-slate-600 mt-2">Sistema interactivo de aprendizaje y práctica guiada alineado a los estándares de certificación Microsoft Office Specialist (MOS).</p>
+                            </div>
+                            <a href="https://accounts.jasperactive.com/Account/Login" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-xs font-semibold text-[#3F72AF] hover:text-[#1F3C88] underline enfasis-cm">
+                                https://accounts.jasperactive.com/Account/Login
+                            </a>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-10 h-10 rounded-xl flex items-center justify-center mb-4">03</div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Manual Microsoft Excel</h3>
+                                <p class="text-sm text-slate-600 mt-2">Autor: John Moscoso. Guía estructurada de referencia práctica para el dominio de fórmulas, funciones y gráficos.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-10 h-10 rounded-xl flex items-center justify-center mb-4">04</div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Tipos de Gráficos en Excel</h3>
+                                <p class="text-sm text-slate-600 mt-2">Recurso técnico especializado sobre selección y aplicación de gráficos estadísticos en hojas de cálculo.</p>
+                            </div>
+                            <a href="https://exceltotal.com/tipos-de-graficos-en-excel/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-xs font-semibold text-[#3F72AF] hover:text-[#1F3C88] underline enfasis-cm">
+                                https://exceltotal.com/tipos-de-graficos-en-excel/
+                            </a>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-10 h-10 rounded-xl flex items-center justify-center mb-4">05</div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Partes de un Gráfico de Excel</h3>
+                                <p class="text-sm text-slate-600 mt-2">Guía de referencia sobre anatomía y personalización de elementos visuales en gráficos de Excel.</p>
+                            </div>
+                            <a href="https://exceltotal.com/partes-de-un-grafico-de-excel/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-xs font-semibold text-[#3F72AF] hover:text-[#1F3C88] underline enfasis-cm">
+                                https://exceltotal.com/partes-de-un-grafico-de-excel/
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA VII: CONTENIDOS POR UNIDADES -->
+                <section id="tab-7" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">VII) Contenidos Programáticos por Unidad</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Secuencia temática anual desglosada en Unidades I, II, III y IV</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        
+                        <!-- UNIDAD I -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad I: Microsoft Excel</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Fundamentos y Fórmulas</span>
+                            </div>
+                            <div class="p-5 space-y-3 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">1. Pantalla Principal y Componentes</h4>
+                                    <p class="text-xs">Ventana de Microsoft Excel, libro, hoja de cálculo, celda, columna, fila, rango, formas del puntero, combinación de teclas y creación de series.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">2. Fórmulas y Funciones Matemáticas</h4>
+                                    <p class="text-xs">Estructura de una fórmula, operadores más utilizados, Suma, Resta, Residuo, Producto, Máx y Min.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">3. Referencias y Formato Condicional</h4>
+                                    <p class="text-xs">Referencias absolutas, relativas, mixtas de columna y de fila; creación y reglas de formato condicional.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">4. Funciones para Contar y Gráficos</h4>
+                                    <p class="text-xs">Contar, Contara, Contar.blanco, Contar.si; tipos de gráficos (columna, línea, circular, barra, área, dispersión) y partes de un gráfico.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD II -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad II: JasperActive (Módulo 1)</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Lecciones 1 a 4</span>
+                            </div>
+                            <div class="p-5 space-y-3 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">Lección 1: Presentando Excel</h4>
+                                    <p class="text-xs">¿Qué es Excel?, ver la pantalla, introducir datos en una hoja de cálculo, trabajar con libros y seleccionar celdas.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">Lección 2: Construir Datos de Celda</h4>
+                                    <p class="text-xs">Editar celdas y deshacer cambios, copiar y mover datos, insertar y eliminar filas y columnas, ajustar tamaños, Autorrelleno y Relleno rápido.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">Lección 3: Usar Fórmulas</h4>
+                                    <p class="text-xs">Uso de fórmulas, funciones matemáticas y estadísticas, funciones de texto, referencias absolutas y relativas, y mostrar fórmulas.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">Lección 4: Aplicar Formato a la Hoja de Cálculo</h4>
+                                    <p class="text-xs">Formato de celda, alineación, borrar contenido y formato, estilos de celda y formato condicional.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD III -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad III: JasperActive (Módulo 2)</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Lecciones 5 a 8</span>
+                            </div>
+                            <div class="p-5 space-y-3 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">Lección 5: Ver e Imprimir Libros</h4>
+                                    <p class="text-xs">Cambiar vistas de la hoja de cálculo, imprimir, vista previa y personalizar el diseño de página.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">Lección 6: Trabajar con Gráficos</h4>
+                                    <p class="text-xs">Crear gráficos básicos, mover y redimensionar, gráficos circulares, diseño y ubicación, minigráficos, impresión y análisis rápido.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">Lección 7: Organizar Datos</h4>
+                                    <p class="text-xs">Rangos con nombre, desplazamiento a rangos, uso de tablas, ordenar datos y filtrar información.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">Lección 8: Usar Herramientas de Datos</h4>
+                                    <p class="text-xs">Personalizar Excel, buscar y reemplazar, hipervínculos, importar y exportar datos, propiedades del libro, Inspector y Comprobador de accesibilidad.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD IV -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad IV: Repaso General y Certificación</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Simulador GMetrix</span>
+                            </div>
+                            <div class="p-5 space-y-3 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">Consolidación Integral MS Excel (Lecciones 1 a 8)</h4>
+                                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs mt-1.5">
+                                        <li>• Lección 1: Presentando Excel</li>
+                                        <li>• Lección 2: Construir datos de celda</li>
+                                        <li>• Lección 3: Usar fórmulas</li>
+                                        <li>• Lección 4: Aplicar formato a la hoja</li>
+                                        <li>• Lección 5: Ver e imprimir libros</li>
+                                        <li>• Lección 6: Trabajar con gráficos</li>
+                                        <li>• Lección 7: Organizar datos</li>
+                                        <li>• Lección 8: Herramientas de datos</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">Entrenamiento Oficial en Simulador GMetrix</h4>
+                                    <p class="text-xs">Ejecución de Práctica de Repaso 1, Práctica de Repaso 2, Práctica de Repaso 3 y Práctica de Repaso 4 bajo condiciones de examen MOS.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- PIE DE PÁGINA INSTITUCIONAL -->
+        <footer class="bg-slate-100 border-t border-slate-200 px-4 py-3 text-center text-xs text-slate-500">
+            <span class="enfasis-cm text-[#1F3C88] font-medium">Colegio Montano</span> • Desarrollamos competencias para triunfar • Planificación Anual Interactiva 2027
+        </footer>
+
+    </div>
+
+    <!-- Script de Interactividad de Pestañas y Pantalla Completa -->
+    <script>
+        // Función para alternar entre las 7 pestañas con numerales romanos
+        function cambiarPestana(idPestana, botonSeleccionado) {
+            // Ocultar todos los paneles
+            const paneles = document.querySelectorAll('.tab-panel');
+            paneles.forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('block');
+            });
+
+            // Restablecer estilo de pestañas inactivas (#3F72AF)
+            const botones = document.querySelectorAll('.tab-btn');
+            botones.forEach(btn => {
+                btn.classList.remove('bg-[#F2C94C]', 'text-[#1F3C88]', 'font-bold');
+                btn.classList.add('bg-[#3F72AF]', 'text-[#FFFFFF]', 'font-medium');
+            });
+
+            // Mostrar panel activo
+            const panelActivo = document.getElementById(idPestana);
+            if (panelActivo) {
+                panelActivo.classList.remove('hidden');
+                panelActivo.classList.add('block');
+            }
+
+            // Resaltar pestaña activa con Amarillo Institucional (#F2C94C)
+            if (botonSeleccionado) {
+                botonSeleccionado.classList.remove('bg-[#3F72AF]', 'text-[#FFFFFF]', 'font-medium');
+                botonSeleccionado.classList.add('bg-[#F2C94C]', 'text-[#1F3C88]', 'font-bold');
+            }
+        }
+
+        // Función de Pantalla Completa para proyección en el aula
+        function togglePantallaCompleta() {
+            const pizarra = document.getElementById('pizarra-dashboard');
+
+            if (!document.fullscreenElement) {
+                if (pizarra.requestFullscreen) {
+                    pizarra.requestFullscreen().catch(err => {
+                        console.warn('No se pudo activar pantalla completa automáticamente:', err);
+                    });
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Actualizar texto del botón según el estado de pantalla completa
+        document.addEventListener('fullscreenchange', () => {
+            const textoBoton = document.getElementById('fullscreen-text');
+            if (document.fullscreenElement) {
+                textoBoton.textContent = 'Salir de Pantalla Completa';
+            } else {
+                textoBoton.textContent = 'Pantalla Completa';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva de Estudio - TAC 3° Básico | Colegio Montano</title>
+  <!-- Tailwind CSS para diseño responsivo y utilidades -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       MANUAL DE IDENTIDAD VISUAL - COLEGIO MONTANO
+       Paleta Oficial:
+       - Azul Principal: #1269A8
+       - Amarillo Brillante: #F7D615
+       - Verde Grisáceo: #54887D
+       - Azul Claro: #88B5C7
+       - Verde Oliva Claro: #A6B046
+       - Blanco Suave: #F2F5E9
+       ========================================================================== */
+    :root {
+      --cm-blue: #1269A8;
+      --cm-blue-dark: #0d4f80;
+      --cm-yellow: #F7D615;
+      --cm-teal: #54887D;
+      --cm-light-blue: #88B5C7;
+      --cm-olive: #A6B046;
+      --cm-bg: #F2F5E9;
+      --cm-white: #FFFFFF;
+      --cm-text: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e2e8f0;
+      color: var(--cm-text);
+      margin: 0;
+      padding: 12px;
+      line-height: 1.6;
+    }
+
+    /* Marco Principal tipo Pizarra Digital */
+    #pizarra-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background-color: var(--cm-bg);
+      border: 5px solid var(--cm-yellow);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(18, 105, 168, 0.22), 0 4px 10px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 88vh;
+      transition: all 0.3s ease;
+    }
+
+    /* Modo Pantalla Completa */
+    #pizarra-container:fullscreen {
+      max-width: 100%;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border-width: 6px;
+      overflow-y: auto;
+    }
+
+    /* Encabezado de la Pizarra */
+    .pizarra-header {
+      background: linear-gradient(135deg, var(--cm-blue) 0%, #0e5488 100%);
+      color: var(--cm-white);
+      padding: 16px 24px;
+      border-bottom: 4px solid var(--cm-yellow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-box {
+      background-color: var(--cm-white);
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--cm-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .logo-box img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Botón de Pantalla Completa */
+    .btn-fullscreen {
+      background-color: var(--cm-yellow);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 2px solid #d9b800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-fullscreen:hover {
+      background-color: #ffe234;
+      transform: translateY(-1px);
+    }
+
+    .btn-fullscreen:active {
+      transform: translateY(1px);
+    }
+
+    /* Navegación Nivel 1: 4 Unidades (Pestañas Horizontales Principales) */
+    .unit-tabs-bar {
+      background-color: #0d4f80;
+      padding: 10px 16px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 3px solid var(--cm-teal);
+    }
+
+    .unit-tab {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: none;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1 1 220px;
+    }
+
+    .unit-tab:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .unit-tab.active {
+      background-color: var(--cm-bg);
+      color: var(--cm-blue);
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.12);
+      border-top: 4px solid var(--cm-yellow);
+    }
+
+    .unit-tab .unit-badge {
+      font-size: 0.72rem;
+      background-color: var(--cm-olive);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .unit-tab.active .unit-badge {
+      background-color: var(--cm-teal);
+    }
+
+    /* Navegación Nivel 2: Secciones Pedagógicas dentro de cada Unidad */
+    .section-tabs-bar {
+      background-color: #e6ecd8;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--cm-light-blue);
+    }
+
+    .section-tab {
+      background-color: var(--cm-white);
+      color: var(--cm-blue);
+      border: 2px solid var(--cm-light-blue);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .section-tab:hover {
+      border-color: var(--cm-blue);
+      background-color: #f0f8ff;
+    }
+
+    .section-tab.active {
+      background-color: var(--cm-blue);
+      color: var(--cm-white);
+      border-color: var(--cm-blue);
+      box-shadow: 0 2px 6px rgba(18, 105, 168, 0.3);
+    }
+
+    /* Área de Lienzo / Contenido */
+    .pizarra-body {
+      padding: 24px;
+      flex: 1;
+    }
+
+    /* Tarjetas y Contenedores */
+    .cm-card {
+      background-color: var(--cm-white);
+      border: 2px solid var(--cm-teal);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .cm-card-title {
+      color: var(--cm-blue);
+      font-weight: 700;
+      font-size: 1.25rem;
+      border-bottom: 2px solid var(--cm-yellow);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cm-subtitle {
+      color: var(--cm-teal);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    /* Etiquetas de Nivel */
+    .level-pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .level-basico {
+      background-color: var(--cm-olive);
+      color: #ffffff;
+    }
+    .level-intermedio {
+      background-color: var(--cm-teal);
+      color: #ffffff;
+    }
+    .level-avanzado {
+      background-color: var(--cm-blue);
+      color: #ffffff;
+    }
+
+    /* Tarjetas de Ejemplos / Ejercicios */
+    .item-box {
+      background-color: rgba(136, 181, 199, 0.16);
+      border-left: 5px solid var(--cm-blue);
+      border-top: 1px solid var(--cm-light-blue);
+      border-right: 1px solid var(--cm-light-blue);
+      border-bottom: 1px solid var(--cm-light-blue);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Contenedor de Solución Oculta */
+    .solution-box {
+      display: none;
+      margin-top: 12px;
+      background-color: rgba(136, 181, 199, 0.32);
+      border: 1.5px dashed var(--cm-teal);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #0f172a;
+    }
+
+    .solution-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botón Mostrar/Ocultar Solución */
+    .btn-solution {
+      background-color: var(--cm-blue);
+      color: var(--cm-white);
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-solution:hover {
+      background-color: #0d4f80;
+    }
+
+    .btn-solution.active {
+      background-color: var(--cm-teal);
+    }
+
+    /* Fórmulas Excel, VBA, rutas y bloques */
+    code, .cmd-path {
+      display: inline-block;
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.86em;
+      border-left: 3px solid var(--cm-yellow);
+    }
+
+    pre.code-block {
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.86rem;
+      margin-top: 8px;
+      border-left: 4px solid var(--cm-yellow);
+    }
+
+    /* Pie de pizarra */
+    .pizarra-footer {
+      background-color: var(--cm-blue);
+      color: #f1f5f9;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 0.85rem;
+      border-top: 3px solid var(--cm-yellow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MARCO PRINCIPAL DE PIZARRA DIGITAL -->
+  <div id="pizarra-container">
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="pizarra-header">
+      <div class="flex items-center gap-4">
+        <div class="logo-box">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s"
+            alt="Logo Colegio Montano"
+            onerror="this.src='https://placehold.co/120x52/1269A8/F7D615?text=COLEGIO+MONTANO'"
+          />
+        </div>
+        <div>
+          <span class="inline-block bg-[#A6B046] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1">
+            Tercero Básico • Curso: TAC
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight">
+            Pizarra Digital Interactiva de Estudio
+          </h1>
+          <p class="text-xs sm:text-sm text-[#F7D615] font-semibold">
+            Colegio Montano • Excel Avanzado, Tablas Dinámicas, Macros VBA y Certificación MOS (GMetrix)
+          </p>
+        </div>
+      </div>
+
+      <!-- BOTÓN DE PANTALLA COMPLETA -->
+      <button id="btn-fullscreen" class="btn-fullscreen" onclick="toggleFullScreen()" title="Ampliar pizarra a pantalla completa">
+        <span id="fs-icon">⛶</span>
+        <span id="fs-text">Pantalla completa</span>
+      </button>
+    </header>
+
+    <!-- NAVEGACIÓN PRINCIPAL: 4 PESTAÑAS POR UNIDAD -->
+    <nav class="unit-tabs-bar" aria-label="Unidades del curso">
+      <button class="unit-tab active" data-unit="u1" onclick="selectUnit('u1')">
+        <span>Unidad I: Microsoft Excel</span>
+        <span class="unit-badge">Fundamentos y Funciones</span>
+      </button>
+      <button class="unit-tab" data-unit="u2" onclick="selectUnit('u2')">
+        <span>Unidad II: JasperActive (Lecciones 1–3)</span>
+        <span class="unit-badge">Análisis y Tablas Dinámicas</span>
+      </button>
+      <button class="unit-tab" data-unit="u3" onclick="selectUnit('u3')">
+        <span>Unidad III: JasperActive (Lecciones 4–6)</span>
+        <span class="unit-badge">Hipótesis y Macros</span>
+      </button>
+      <button class="unit-tab" data-unit="u4" onclick="selectUnit('u4')">
+        <span>Unidad IV: Repaso General y Certificación</span>
+        <span class="unit-badge">Simulador MOS</span>
+      </button>
+    </nav>
+
+    <!-- NAVEGACIÓN SECUNDARIA: SECCIONES PEDAGÓGICAS -->
+    <nav class="section-tabs-bar" aria-label="Secciones de la unidad">
+      <button class="section-tab active" data-sec="teoria" onclick="selectSection('teoria')">📖 Teoría</button>
+      <button class="section-tab" data-sec="ejemplos" onclick="selectSection('ejemplos')">💡 Ejemplos Resueltos (15)</button>
+      <button class="section-tab" data-sec="ejercicios" onclick="selectSection('ejercicios')">✍️ Ejercicios Prácticos (15)</button>
+      <button class="section-tab" data-sec="reflexion" onclick="selectSection('reflexion')">🧠 Reflexión Crítica</button>
+      <button class="section-tab" data-sec="evaluacion" onclick="selectSection('evaluacion')">✅ Evaluación Formativa</button>
+    </nav>
+
+    <!-- LIENZO DINÁMICO DE CONTENIDO -->
+    <main id="pizarra-content" class="pizarra-body">
+      <!-- Renderizado dinámico mediante JavaScript -->
+    </main>
+
+    <!-- PIE DE PIZARRA -->
+    <footer class="pizarra-footer">
+      <strong>Colegio Montano</strong> — Guía Interactiva de TAC (3° Básico) • Optimizada para Canvas Education
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       BASE DE DATOS PEDAGÓGICA Y LÓGICA DE INTERACTIVIDAD
+       ========================================================================== -->
+  <script>
+    // Estado actual de navegación
+    let currentUnit = 'u1';
+    let currentSection = 'teoria';
+
+    // Función para alternar Pantalla Completa (Fullscreen API)
+    function toggleFullScreen() {
+      const container = document.getElementById('pizarra-container');
+      try {
+        if (!document.fullscreenElement) {
+          if (container.requestFullscreen) {
+            container.requestFullscreen();
+          } else if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+      } catch (err) {
+        console.warn("No se pudo cambiar el modo de pantalla completa:", err);
+      }
+    }
+
+    // Escuchar cambios de estado en Fullscreen para actualizar etiqueta del botón
+    document.addEventListener('fullscreenchange', () => {
+      const fsText = document.getElementById('fs-text');
+      const fsIcon = document.getElementById('fs-icon');
+      if (document.fullscreenElement) {
+        fsText.textContent = 'Salir de pantalla completa';
+        fsIcon.textContent = '✕';
+      } else {
+        fsText.textContent = 'Pantalla completa';
+        fsIcon.textContent = '⛶';
+      }
+    });
+
+    // Alternar visibilidad de soluciones ocultas
+    function toggleSolution(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const isVisible = box.classList.toggle('visible');
+      btn.classList.toggle('active', isVisible);
+      btn.innerHTML = isVisible ? '🙈 Ocultar solución' : '👁️ Mostrar solución';
+    }
+
+    // Seleccionar Unidad
+    function selectUnit(unitKey) {
+      currentUnit = unitKey;
+      document.querySelectorAll('.unit-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.unit === unitKey);
+      });
+      renderContent();
+    }
+
+    // Seleccionar Sección
+    function selectSection(secKey) {
+      currentSection = secKey;
+      document.querySelectorAll('.section-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.sec === secKey);
+      });
+      renderContent();
+    }
+
+    // ==========================================================================
+    // CONTENIDO COMPLETO DE LAS 4 UNIDADES (3° BÁSICO - TAC - COLEGIO MONTANO)
+    // ==========================================================================
+    const curriculumData = {
+      /* ======================================================================
+         UNIDAD I: MICROSOFT EXCEL — FUNDAMENTOS Y FUNCIONES
+         ====================================================================== */
+      u1: {
+        title: "Unidad I: Microsoft Excel — Fundamentos y Funciones",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Estructura de Excel, Fórmulas Matemáticas y Conteo (Temas 1–3)</span>
+              <span class="level-pill level-basico">Consolidación Base</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📊 1. Pantalla Principal y 2. Fórmulas Matemáticas</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Conceptos estructurales:</strong> <em>Libro</em> (<code>.xlsx</code>), <em>Hoja de cálculo</em>, <em>Celda</em> (intersección columna-fila), <em>Columna</em> (letras), <em>Fila</em> (números) y <em>Rango</em> (<code>A1:D20</code>).</li>
+                  <li><strong>Formas del puntero, atajos y series:</strong> Selección (cruz blanca), desplazamiento (flecha 4 puntas), controlador de relleno (cruz negra) para series lineales/cronológicas, y atajos (<span class="cmd-path">Ctrl + Flechas</span>, <span class="cmd-path">Ctrl + Shift + L</span> para filtros).</li>
+                  <li><strong>Operadores y funciones matemáticas:</strong> Toda fórmula inicia con <code>=</code>. Funciones clave: <code>=SUMA()</code>, resta (<code>-</code>), <code>=RESIDUO(num; div)</code>, <code>=PRODUCTO()</code>, <code>=MAX()</code> y <code>=MIN()</code>.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔢 3. Funciones para Contar</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><code>=CONTAR(rango)</code>: Contabiliza celdas con <strong>valores numéricos</strong>.</li>
+                  <li><code>=CONTARA(rango)</code>: Contabiliza todas las celdas <strong>no vacías</strong> (texto, números, fechas, errores).</li>
+                  <li><code>=CONTAR.BLANCO(rango)</code>: Contabiliza celdas completamente <strong>vacías</strong>.</li>
+                  <li><code>=CONTAR.SI(rango; criterio)</code>: Contabiliza celdas que cumplen una condición única (ej. <code>"&gt;100"</code> o <code>"Aprobado"</code>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Funciones Avanzadas de Resumen Condicional, Lógica y Búsqueda (Tema 4)</span>
+              <span class="level-pill level-intermedio">Análisis Multicriterio</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🧮 Resumen Condicional y Lógica Y</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><code>=SUMAR.SI(rango_criterio; criterio; rango_suma)</code>: Suma celdas que cumplen una condición.</li>
+                  <li><code>=PROMEDIO.SI(rango_criterio; criterio; rango_promedio)</code>: Promedia celdas según un criterio.</li>
+                  <li><code>=CONTAR.SI.CONJUNTO(rango1; crit1; rango2; crit2; ...)</code>: Cuenta registros que cumplen <strong>múltiples criterios simultáneos</strong>.</li>
+                  <li><code>=PROMEDIO.SI.CONJUNTO(rango_prom; rango1; crit1; rango2; crit2; ...)</code>: Calcula el promedio filtrando por varias condiciones (nota: el rango a promediar va primero).</li>
+                  <li><code>=Y(prueba_lógica1; prueba_lógica2; ...)</code>: Devuelve <code>VERDADERO</code> solo si todas las condiciones son verdaderas.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔍 Funciones de Búsqueda y Referencia</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><code>=BUSCARV(valor_buscado; matriz_tabla; indicador_columnas; [rango])</code>: Busca un valor en la <strong>primera columna</strong> de una tabla y devuelve el dato de la columna indicada (<code>FALSO</code> = coincidencia exacta).</li>
+                  <li><code>=COINCIDIR(valor_buscado; matriz_buscada; 0)</code>: Devuelve la <strong>posición numérica</strong> (fila o columna) de un elemento dentro de un rango.</li>
+                  <li><code>=INDICE(matriz; núm_fila; [núm_columna])</code>: Devuelve el valor ubicado en la intersección exacta de fila y columna dentro de una matriz.</li>
+                  <li><strong>Sinergia <code>INDICE + COINCIDIR</code>:</strong> Supera a <code>BUSCARV</code> porque permite buscar hacia la izquierda sin importar el orden de las columnas.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (RESIDUO y PRODUCTO): Calcula el residuo de <code>145 ÷ 12</code> y el producto de <code>B2:B5</code>.', a: '• Residuo: <code>=RESIDUO(145; 12)</code> → devuelve <strong>1</strong>.<br>• Producto: <code>=PRODUCTO(B2:B5)</code>.' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Familia CONTAR): En <code>A2:A20</code> hay códigos numéricos y 3 celdas en blanco. Escribe las fórmulas para contar cuántos códigos hay y cuántos faltan.', a: '• Códigos registrados: <code>=CONTAR(A2:A20)</code> → 16.<br>• Celdas vacías: <code>=CONTAR.BLANCO(A2:A20)</code> → 3.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Función Lógica Y): Evalúa si un estudiante tiene asistencia <code>B2 &gt;= 85</code> Y promedio <code>C2 &gt;= 70</code>.', a: '<code>=Y(B2&gt;=85; C2&gt;=70)</code> → devuelve <code>VERDADERO</code> únicamente si cumple ambas metas.' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (SUMAR.SI): En <code>B2:B30</code> está el departamento ("Ventas", "TI") y en <code>D2:D30</code> los gastos. Suma solo los gastos de "TI".', a: '<code>=SUMAR.SI(B2:B30; "TI"; D2:D30)</code>' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (PROMEDIO.SI): Calcula el promedio de notas (<code>C2:C40</code>) únicamente de los alumnos de la sección <code>"A"</code> (<code>B2:B40</code>).', a: '<code>=PROMEDIO.SI(B2:B40; "A"; C2:C40)</code>' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (CONTAR.SI.CONJUNTO): Cuenta cuántos productos en <code>A2:D50</code> son de categoría <code>"Laptop"</code> (col B) Y tienen precio mayor a <code>5000</code> (col D).', a: '<code>=CONTAR.SI.CONJUNTO(B2:B50; "Laptop"; D2:D50; "&gt;5000")</code>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (PROMEDIO.SI.CONJUNTO): Calcula el promedio de salario (<code>E2:E60</code>) de empleados del área <code>"Ingeniería"</code> (<code>C2:C60</code>) con más de 3 años de antigüedad (<code>D2:D60</code>).', a: '<code>=PROMEDIO.SI.CONJUNTO(E2:E60; C2:C60; "Ingeniería"; D2:D60; "&gt;3")</code><br><em>Nota: En PROMEDIO.SI.CONJUNTO el rango a promediar siempre es el primer argumento.</em>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (BUSCARV Exacto): En <code>A2:D100</code> tienes una tabla donde Col A = Código de Producto y Col C = Precio Unitario. Busca el precio del código escrito en <code>F2</code>.', a: '<code>=BUSCARV(F2; $A$2:$D$100; 3; FALSO)</code><br>(<code>3</code> porque Precio está en la tercera columna; <code>FALSO</code> para coincidencia exacta).' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (COINCIDIR): Encuentra en qué número de fila del rango <code>B2:B25</code> aparece el apellido <code>"Castillo"</code>.', a: '<code>=COINCIDIR("Castillo"; B2:B25; 0)</code> (el <code>0</code> indica búsqueda exacta).' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (INDICE): Devuelve el dato ubicado en la fila 4, columna 2 de la matriz <code>B2:E10</code>.', a: '<code>=INDICE(B2:E10; 4; 2)</code> (equivale a la celda <code>C5</code>).' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Búsqueda hacia la Izquierda con INDICE + COINCIDIR): En una tabla, la Columna A tiene el <em>Nombre del Alumno</em> (<code>A2:A50</code>) y la Columna C tiene su <em>Carné</em> (<code>C2:C50</code>). Dado un carné en <code>F2</code>, obtén el nombre del alumno (<code>BUSCARV</code> no puede buscar a la izquierda).', a: '<code>=INDICE($A$2:$A$50; COINCIDIR(F2; $C$2:$C$50; 0))</code><br><code>COINCIDIR</code> ubica la fila exacta del carné en C y <code>INDICE</code> extrae el nombre en esa misma fila de A.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (BUSCARV Aproximado para Escala de Descuentos): En <code>A2:B5</code> hay una tabla ordenada ascendentemente: <code>0 → 0%</code>, <code>500 → 5%</code>, <code>1000 → 10%</code>, <code>2000 → 15%</code>. Calcula el descuento para una compra de Q1,350 en <code>D2</code>.', a: '<code>=BUSCARV(D2; $A$2:$B$5; 2; VERDADERO)</code> → devuelve <strong>10%</strong> (toma el valor inmediato inferior sin pasarse).' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Diagnóstico de Error <code>#N/A</code> en BUSCARV): Escribes <code>=BUSCARV("GT-10"; A2:C20; 2; FALSO)</code> y aunque ves "GT-10" en A5, devuelve <code>#N/A</code>. Menciona 3 causas técnicas.', a: '1. La celda <code>A5</code> tiene un <strong>espacio en blanco oculto</strong> al final (<code>"GT-10 "</code>).<br>2. Uno está guardado como número y otro como texto.<br>3. No fijaste la tabla con referencias absolutas (<code>$A$2:$C$20</code>) y se desplazó al arrastrar.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Búsqueda Bidimensional Dinámica con INDICE + 2 COINCIDIR): Tienes tarifas de envío en <code>B2:E6</code> donde <code>A2:A6</code> son Zonas y <code>B1:E1</code> son Pesos. Busca la tarifa exacta según la Zona en <code>G2</code> y el Peso en <code>H2</code>.', a: '<code>=INDICE($B$2:$E$6; COINCIDIR(G2; $A$2:$A$6; 0); COINCIDIR(H2; $B$1:$E$1; 0))</code>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Integración Lógica Y + PROMEDIO.SI.CONJUNTO): Calcula el promedio de ventas de vendedores de <code>"Guatemala"</code> cuyas ventas estén entre Q5,000 y Q15,000.', a: '<code>=PROMEDIO.SI.CONJUNTO(D2:D80; B2:B80; "Guatemala"; D2:D80; "&gt;=5000"; D2:D80; "&lt;=15000")</code>' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: Escribe la fórmula para sumar las celdas de <code>C2:C30</code> solo si la celda correspondiente en <code>A2:A30</code> dice <code>"Pagado"</code>.', a: '<code>=SUMAR.SI(A2:A30; "Pagado"; C2:C30)</code>' },
+          { nivel: 'Básico', q: 'Ejercicio 2: ¿Qué devuelve <code>=Y(15&gt;10; 8=8; 4&lt;2)</code>?', a: 'Devuelve <strong><code>FALSO</code></strong>, porque la tercera prueba (<code>4&lt;2</code>) es falsa y <code>Y</code> exige que todas sean verdaderas.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: ¿Qué argumento final debes colocar en <code>BUSCARV</code> para exigir una coincidencia exacta?', a: 'El valor lógico <strong><code>FALSO</code></strong> (o <code>0</code>).' },
+          { nivel: 'Básico', q: 'Ejercicio 4: Escribe una fórmula para contar cuántas celdas están vacías en el rango <code>D5:D45</code>.', a: '<code>=CONTAR.BLANCO(D5:D45)</code>' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Qué función devuelve la posición numérica relativa de un elemento dentro de una fila o columna?', a: 'La función <strong><code>COINCIDIR</code></strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: En una base de datos de estudiantes (<code>A2:E100</code>), Col B es <em>Grado</em> y Col D es <em>Género</em>. Cuenta cuántas alumnas (<code>"F"</code>) están en <code>"3ro Básico"</code>.', a: '<code>=CONTAR.SI.CONJUNTO(B2:B100; "3ro Básico"; D2:D100; "F")</code>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Tienes una tabla de empleados en <code>A2:E40</code> (Col A = ID, Col B = Nombre, Col D = Cargo). Escribe la fórmula para obtener el <em>Cargo</em> del ID ubicado en <code>G3</code>.', a: '<code>=BUSCARV(G3; $A$2:$E$40; 4; FALSO)</code>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: Explica por qué la fórmula <code>=PROMEDIO.SI.CONJUNTO(B2:B20; "Norte"; D2:D20)</code> produce un error de argumentos.', a: 'Porque en <code>PROMEDIO.SI.CONJUNTO</code> el orden correcto es: <strong>1° rango_promedio</strong> (<code>D2:D20</code>), <strong>2° rango_criterio1</strong> (<code>B2:B20</code>), <strong>3° criterio1</strong> (<code>"Norte"</code>).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: ¿Qué resultado entrega <code>=INDICE(A1:C4; 3; 1)</code>?', a: 'Entrega el contenido de la celda <strong><code>A3</code></strong> (fila 3, columna 1 del rango).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: Usa <code>SUMAR.SI</code> para sumar todos los valores del rango <code>E2:E50</code> que sean estrictamente mayores a <code>250</code>.', a: '<code>=SUMAR.SI(E2:E50; "&gt;250")</code> (cuando el rango evaluado y el sumado son el mismo, el tercer argumento es opcional).' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Escribe una fórmula con <code>INDICE</code> y <code>COINCIDIR</code> para encontrar el <em>Código Postal</em> (<code>A2:A30</code>) buscando el <em>Nombre del Municipio</em> (<code>D2:D30</code>) escrito en <code>F5</code>.', a: '<code>=INDICE($A$2:$A$30; COINCIDIR(F5; $D$2:$D$30; 0))</code>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: ¿Por qué <code>BUSCARV</code> falla si insertas una nueva columna en medio de la tabla de búsqueda (por ejemplo entre la columna 1 y la 3) usando un número fijo como <code>3</code> en el indicador de columnas?', a: 'Porque el número <code>3</code> es estático y ahora apuntará a la columna recién insertada en lugar de la original. Con <code>INDICE + COINCIDIR</code> o usando <code>COINCIDIR</code> para el número de columna esto no ocurre.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Calcula el promedio de notas (<code>F2:F60</code>) de los alumnos del curso <code>"TAC"</code> (<code>C2:C60</code>) que tuvieron <code>0</code> inasistencias (<code>E2:E60</code>).', a: '<code>=PROMEDIO.SI.CONJUNTO(F2:F60; C2:C60; "TAC"; E2:E60; 0)</code>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: ¿Qué error devuelve <code>BUSCARV</code> si indicas un <code>indicador_columnas</code> igual a <code>6</code> cuando la matriz seleccionada solo tiene 4 columnas?', a: 'Devuelve el error <strong><code>#¡REF!</code></strong> (referencia de columna fuera del rango de la tabla).' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Combina <code>Y</code> con dos comparaciones para verificar si la fecha en <code>B2</code> corresponde al año 2026 (entre <code>01/01/2026</code> en <code>$H$1</code> y <code>31/12/2026</code> en <code>$H$2</code>).', a: '<code>=Y(B2&gt;=$H$1; B2&lt;=$H$2)</code>' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad I</span>
+              <span class="level-pill level-avanzado">Ingeniería de Datos en Excel</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Por qué los analistas de datos profesionales prefieren combinar <code>INDICE + COINCIDIR</code> en lugar de depender exclusivamente de <code>BUSCARV</code> en tablas empresariales grandes?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en la flexibilidad para buscar a la izquierda y en qué pasa cuando se insertan columnas nuevas en la base de datos.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿En qué se diferencia analizar datos con un solo criterio (<code>SUMAR.SI</code>) frente a cruzar múltiples variables simultáneas (<code>CONTAR.SI.CONJUNTO</code> / <code>PROMEDIO.SI.CONJUNTO</code>)?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿Qué riesgos corre una empresa si toma decisiones financieras basadas en una hoja donde un error <code>#N/A</code> o una referencia sin fijar alteró los totales?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuál es la sintaxis y orden de argumentos de <code>BUSCARV</code>?', a: '<code>=BUSCARV(valor_buscado; matriz_tabla; indicador_columnas; [ordenado])</code>.' },
+          { q: 'Pregunta 2: ¿Por qué <code>BUSCARV</code> no puede devolver un dato ubicado a la izquierda de la columna de búsqueda y cómo se resuelve?', a: 'Porque <code>BUSCARV</code> siempre busca en la primera columna de la izquierda hacia la derecha. Se resuelve combinando <strong><code>INDICE</code> y <code>COINCIDIR</code></strong>.' },
+          { q: 'Pregunta 3: Escribe una fórmula para contar cuántos registros en <code>A2:C40</code> tienen Estado <code>"Activo"</code> (col B) y Saldo mayor a <code>0</code> (col C).', a: '<code>=CONTAR.SI.CONJUNTO(B2:B40; "Activo"; C2:C40; "&gt;0")</code>' },
+          { q: 'Pregunta 4: ¿Qué diferencia de orden existe entre <code>PROMEDIO.SI</code> y <code>PROMEDIO.SI.CONJUNTO</code>?', a: 'En <code>PROMEDIO.SI</code> el rango a promediar va <strong>al final</strong>; en <code>PROMEDIO.SI.CONJUNTO</code> el rango a promediar va <strong>al principio</strong> (primer argumento).' },
+          { q: 'Pregunta 5: ¿Qué devuelve la función <code>=COINCIDIR("Oro"; {"Plata";"Oro";"Bronce"}; 0)</code>?', a: 'Devuelve <strong><code>2</code></strong>, porque "Oro" ocupa la segunda posición en el arreglo.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD II: JASPERACTIVE (LECCIONES 1–3) — ANÁLISIS Y TABLAS DINÁMICAS
+         ====================================================================== */
+      u2: {
+        title: "Unidad II: JasperActive (Lecciones 1–3) — Análisis y Tablas Dinámicas",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Lección 1: Formato Avanzado y Lección 2: Funciones y Fórmulas Avanzadas</span>
+              <span class="level-pill level-basico">Personalización y Auditoría</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🎨 Lección 1: Formato Avanzado</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Formatos personalizados de número, contabilidad, fecha y hora:</strong> Códigos en <em>Formato de celdas (<span class="cmd-path">Ctrl + 1</span>) &gt; Personalizada</em>: <code>0</code> (dígito obligatorio), <code>#</code> (dígito opcional), <code>"Texto"</code> (texto fijo sin alterar el número), <code>dddd</code> (día completo), <code>mmmm</code> (mes completo) y <code>[h]:mm</code> (horas acumuladas &gt; 24h).</li>
+                  <li><strong>Formato condicional avanzado y con fórmulas:</strong> Uso de expresiones lógicas (ej. <code>=$D2&gt;1000</code>) para resaltar <strong>toda la fila</strong> de una tabla según el valor de una celda.</li>
+                  <li><strong>Formatos internacionales, moneda, idioma y fuentes del tema:</strong> Configuración regional de moneda (<code>Q</code>, <code>$</code>, <code>€</code>), idioma de edición y uso de fuentes de tema <code>+Cuerpo</code> y <code>+Título</code> para coherencia tipográfica.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔍 Lección 2: Funciones y Fórmulas Avanzadas</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Funciones de búsqueda y elección:</strong> <code>BUSCARV</code> (vertical), <code>BUSCARH</code> (horizontal, busca en la primera fila), <code>INDICE</code>, <code>COINCIDIR</code> y <code>=ELEGIR(núm_índice; valor1; valor2; ...)</code>.</li>
+                  <li><strong>Funciones de fecha y hora:</strong> <code>=HOY()</code>, <code>=AHORA()</code>, <code>=DIA()</code>, <code>=MES()</code>, <code>=AÑO()</code>, <code>=DIAS(fecha_fin; fecha_ini)</code> y <code>=DIAS.LAB(fecha_ini; fecha_fin)</code>.</li>
+                  <li><strong>Comprobación y rastreo de errores:</strong> Desde <span class="cmd-path">Fórmulas &gt; Auditoría de fórmulas</span>: <em>Rastrear precedentes</em>, <em>Rastrear dependientes</em>, <em>Comprobación de errores</em> y <em>Evaluar fórmula</em> paso a paso.</li>
+                  <li><strong>Validación de datos:</strong> Restringir entradas (<span class="cmd-path">Datos &gt; Validación de datos</span>) mediante listas desplegables, rangos numéricos y mensajes de error personalizados.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Lección 3: Tablas y Gráficos Dinámicos</span>
+              <span class="level-pill level-intermedio">Inteligencia de Negocios</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📊 Creación y Configuración de Tablas Dinámicas</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Creación y áreas:</strong> <span class="cmd-path">Insertar &gt; Tabla dinámica</span>. Se compone de 4 cuadrantes: <strong>Filtros, Columnas, Filas y Valores</strong> (Suma, Recuento, Promedio, % del total general).</li>
+                  <li><strong>Segmentaciones de datos (Slicers):</strong> Botones visuales interactivos (<span class="cmd-path">Analizar tabla dinámica &gt; Insertar segmentación de datos</span>) que filtran una o varias tablas dinámicas simultáneamente.</li>
+                  <li><strong>Campos calculados:</strong> Nuevas columnas creadas dentro de la tabla dinámica mediante fórmulas propias (ej. <code>=Ventas * 0.10</code>) desde <span class="cmd-path">Campos, elementos y conjuntos &gt; Campo calculado</span>.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📈 Agrupación Manual y Gráficos Dinámicos</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Agrupación manual y automática:</strong> Agrupar fechas por <em>Años, Trimestres y Meses</em>, o agrupar elementos de texto seleccionados manualmente (clic derecho → <em>Agrupar</em>) para crear categorías personalizadas.</li>
+                  <li><strong>Gráficos dinámicos:</strong> Visualización vinculada en tiempo real a una tabla dinámica (<span class="cmd-path">Analizar tabla dinámica &gt; Gráfico dinámico</span>) con estilos, diseño y botones de filtro integrados.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Formato Personalizado de Número con Texto): Quieres escribir el número <code>15</code> en <code>B2</code> pero que en pantalla se vea <code>"15 unidades"</code> pudiendo seguir usándolo en sumas.', a: 'Seleccionar <code>B2</code> → <span class="cmd-path">Ctrl + 1 &gt; Personalizada</span> → en <em>Tipo:</em> escribir <strong><code>0" unidades"</code></strong>.' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Formato de Fecha Personalizado): Haz que la fecha <code>23/11/2026</code> se muestre como <code>"lunes, noviembre de 2026"</code>.', a: '<span class="cmd-path">Ctrl + 1 &gt; Personalizada</span> → escribir <strong><code>dddd, mmmm "de" yyyy</code></strong>.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Función ELEGIR): Dado un número del 1 al 4 en <code>A2</code>, devuelve el nombre del trimestre correspondiente.', a: '<code>=ELEGIR(A2; "Trimestre 1"; "Trimestre 2"; "Trimestre 3"; "Trimestre 4")</code>' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Funciones de Fecha): Extrae el mes numérico y el año de una fecha ubicada en <code>C4</code>.', a: '• Mes: <code>=MES(C4)</code><br>• Año: <code>=AÑO(C4)</code>.' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Fuentes del Tema): ¿Para qué sirven las fuentes <code>+Título</code> y <code>+Cuerpo</code> en la galería de fuentes de Excel?', a: 'Están vinculadas al <strong>Tema del documento</strong>: si cambias el tema visual en <span class="cmd-path">Disposición de página &gt; Temas</span>, todas las celdas con <code>+Título</code> y <code>+Cuerpo</code> actualizan su tipografía automáticamente.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Formato Condicional con Fórmula para Fila Completa): En una tabla <code>A2:E20</code>, resalta toda la fila de color verde claro cuando la columna E (Estado) sea igual a <code>"Completado"</code>.', a: '1. Seleccionar <code>A2:E20</code>.<br>2. <span class="cmd-path">Inicio &gt; Formato condicional &gt; Nueva regla &gt; Utilice una fórmula...</span><br>3. Escribir: <strong><code>=$E2="Completado"</code></strong> (el signo <code>$</code> fija la columna E para toda la fila).' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Validación de Datos tipo Lista): Restringe la celda <code>C2</code> para que solo permita elegir entre <code>"Alto", "Medio", "Bajo"</code> desde un menú desplegable.', a: 'Seleccionar <code>C2</code> → <span class="cmd-path">Datos &gt; Validación de datos</span> → Permitir: <strong>Lista</strong> → Origen: <code>Alto;Medio;Bajo</code> → Aceptar.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (BUSCARH): Tienes una tabla horizontal donde la Fila 1 tiene los meses (<code>B1:M1</code>) y la Fila 4 tiene los ingresos (<code>B4:M4</code>). Busca el ingreso del mes escrito en <code>B7</code>.', a: '<code>=BUSCARH(B7; $B$1:$M$4; 4; FALSO)</code>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Rastreo de Precedentes y Dependientes): En Auditoría de fórmulas, ¿qué indican las flechas azules de <em>Rastrear precedentes</em> vs <em>Rastrear dependientes</em>?', a: '• <strong>Rastrear precedentes:</strong> Muestra con flechas qué celdas alimentan con datos a la fórmula actual.<br>• <strong>Rastrear dependientes:</strong> Muestra qué otras fórmulas del libro se verán afectadas si cambias la celda actual.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Segmentación de Datos en Tabla Dinámica): Inserta una segmentación de datos para filtrar una tabla dinámica por el campo <em>"Región"</em>.', a: 'Clic dentro de la tabla dinámica → <span class="cmd-path">Analizar tabla dinámica &gt; Filtrar &gt; Insertar segmentación de datos</span> → marcar <strong>Región</strong> → Aceptar.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Campo Calculado en Tabla Dinámica): En una tabla dinámica que resume <code>Ventas</code>, crea un campo calculado llamado <code>Comision</code> equivalente al 8% de las ventas.', a: '1. Clic en tabla dinámica → <span class="cmd-path">Analizar tabla dinámica &gt; Cálculos &gt; Campos, elementos y conjuntos &gt; Campo calculado...</span><br>2. Nombre: <code>Comision</code>.<br>3. Fórmula: <strong><code>=Ventas * 0.08</code></strong> → Sumar → Aceptar.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Agrupación Manual en Tabla Dinámica): Tienes una lista de departamentos en filas ("Guatemala", "Sacatepéquez", "Quetzaltenango", "Huehuetenango") y deseas agrupar los dos primeros como "Región Central".', a: 'Mantén presionada <span class="cmd-path">Ctrl</span> y selecciona "Guatemala" y "Sacatepéquez" en la tabla dinámica → clic derecho → <strong>Agrupar</strong> → renombra "Grupo1" como <code>Región Central</code>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Formato Personalizado de 4 Secciones): Explica qué significa el código personalizado <code>#,##0.00;[Rojo]-#,##0.00;"Cero";@</code>.', a: 'Excel divide los formatos personalizados en 4 secciones separadas por <code>;</code>: <strong>1° Positivos</strong> (dos decimales con separador de miles), <strong>2° Negativos</strong> (en rojo con signo menos), <strong>3° Ceros</strong> (muestra la palabra "Cero") y <strong>4° Texto</strong> (<code>@</code>).' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Horas Acumuladas Mayor a 24h): Sumas varios turnos de trabajo y el total real es 32 horas y 15 minutos, pero Excel muestra <code>08:15</code>. ¿Cómo se corrige con formato personalizado?', a: 'Excel reinicia el reloj cada 24 horas por defecto. Se corrige en <span class="cmd-path">Ctrl + 1 &gt; Personalizada</span> aplicando <strong><code>[h]:mm</code></strong> (los corchetes permiten superar las 24 horas).' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Conexión de Informes con Segmentación): Tienes 2 tablas dinámicas creadas desde la misma base de datos y quieres que un solo panel de Segmentación de datos filtre ambas a la vez.', a: 'Clic derecho sobre la Segmentación de datos → <strong>Conexiones de informes...</strong> → marcar las casillas de ambas tablas dinámicas → Aceptar.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: ¿Qué atajo de teclado abre directamente el cuadro de diálogo <em>Formato de celdas</em>?', a: '<span class="cmd-path">Ctrl + 1</span>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: ¿Qué función devuelve siempre la fecha actual del sistema y se actualiza cada vez que abres el libro?', a: '<code>=HOY()</code>' },
+          { nivel: 'Básico', q: 'Ejercicio 3: ¿En qué se diferencia <code>BUSCARV</code> de <code>BUSCARH</code>?', a: '<code>BUSCARV</code> busca verticalmente en la primera <strong>columna</strong>; <code>BUSCARH</code> busca horizontalmente en la primera <strong>fila</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: Menciona los 4 cuadrantes (áreas) que conforman el panel de campos de una Tabla Dinámica.', a: '<strong>Filtros, Columnas, Filas y Valores</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Cómo se actualizan los datos de una Tabla Dinámica después de modificar o agregar registros en la tabla de origen?', a: 'Clic derecho sobre la tabla dinámica → <strong>Actualizar</strong> (o <span class="cmd-path">Analizar tabla dinámica &gt; Actualizar todo</span>).' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Escribe una fórmula usando <code>ELEGIR</code> que devuelva <code>"Oro"</code> si <code>B2=1</code>, <code>"Plata"</code> si <code>B2=2</code> y <code>"Bronce"</code> si <code>B2=3</code>.', a: '<code>=ELEGIR(B2; "Oro"; "Plata"; "Bronce")</code>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Configura una regla de <em>Validación de datos</em> en <code>D2:D15</code> que solo acepte números enteros entre <code>1</code> y <code>100</code>, mostrando una alerta si se ingresa otro valor.', a: 'Seleccionar <code>D2:D15</code> → <span class="cmd-path">Datos &gt; Validación de datos</span> → Permitir: <strong>Número entero</strong>, Datos: <strong>entre</strong>, Mínimo: <code>1</code>, Máximo: <code>100</code>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: En una Tabla Dinámica, el campo numérico "Cantidad" aparece por defecto como <em>Recuento de Cantidad</em>. ¿Cómo lo cambias a <em>Suma</em> o <em>Promedio</em>?', a: 'Clic derecho sobre cualquier número de esa columna en la tabla dinámica → <strong>Resumir valores por &gt; Suma</strong> (o <em>Promedio</em>).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: ¿Para qué sirve la herramienta <em>Evaluar fórmula</em> en la pestaña Fórmulas?', a: 'Permite ejecutar una fórmula compleja <strong>paso a paso</strong> mostrando el resultado parcial de cada subexpresión entre paréntesis hasta encontrar exactamente dónde ocurre un error.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: Crea un <em>Gráfico dinámico</em> de columnas a partir de una tabla dinámica existente.', a: 'Clic dentro de la tabla dinámica → <span class="cmd-path">Analizar tabla dinámica &gt; Herramientas &gt; Gráfico dinámico</span> → elegir <strong>Columna agrupada</strong> → Aceptar.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Escribe la fórmula de Formato Condicional para resaltar en <code>A2:F30</code> todas las filas cuya fecha de entrega en la columna <code>F</code> ya haya vencido (sea menor que <code>HOY()</code>).', a: 'Seleccionar <code>A2:F30</code> → Nueva regla con fórmula: <strong><code>=$F2&lt;HOY()</code></strong>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: ¿Qué diferencia existe entre un <em>Campo calculado</em> y un <em>Elemento calculado</em> dentro de una Tabla Dinámica?', a: 'Un <strong>Campo calculado</strong> crea una nueva columna operando sobre otros campos existentes (ej. <code>=Ingresos - Costos</code>); un <strong>Elemento calculado</strong> crea una nueva fila/categoría dentro de un mismo campo operando sobre sus ítems (ej. <code>=Enero + Febrero</code>).' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: ¿Cómo calculas la cantidad de días hábiles (lunes a viernes) transcurridos entre la fecha inicial en <code>A2</code> y la fecha final en <code>B2</code>?', a: '<code>=DIAS.LAB(A2; B2)</code>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: En una Tabla Dinámica con miles de fechas diarias, ¿cómo las agrupas automáticamente para ver un resumen por <strong>Años y Trimestres</strong>?', a: 'Clic derecho sobre cualquier celda de fecha en la tabla dinámica → <strong>Agrupar...</strong> → seleccionar <strong>Trimestres</strong> y <strong>Años</strong> → Aceptar.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Si agregaste registros nuevos al final de una lista estática (no convertida en Tabla oficial), ¿por qué la Tabla Dinámica no los muestra aunque presiones "Actualizar" y cómo lo solucionas?', a: 'Porque el rango de origen quedó fijo (ej. <code>A1:D50</code>). Se soluciona yendo a <span class="cmd-path">Analizar tabla dinámica &gt; Cambiar origen de datos</span> y ampliando el rango (o convirtiendo primero la fuente en Tabla oficial con <span class="cmd-path">Ctrl + T</span>).' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad II</span>
+              <span class="level-pill level-avanzado">Business Intelligence y Calidad de Datos</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Por qué las <strong>Tablas Dinámicas</strong> junto con las <strong>Segmentaciones de datos (Slicers)</strong> se consideran la herramienta más poderosa para crear tableros de control (Dashboards) ejecutivos?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en la velocidad para resumir 50,000 filas sin escribir una sola fórmula y filtrar visualmente en una reunión.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Cómo previene la <strong>Validación de datos</strong> (listas desplegables) que una Tabla Dinámica se arruine por errores humanos de escritura (ej. "Guatemala", "guate", "Guat.")?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿Qué ventaja ofrece usar <em>Formatos personalizados de número</em> frente a escribir texto directamente junto a un número dentro de la celda?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuál es la función de las Segmentaciones de datos (Slicers) en las Tablas Dinámicas?', a: 'Son paneles de botones visuales interactivos que permiten filtrar rápidamente los datos de una o varias tablas y gráficos dinámicos mostrando qué criterios están activos.' },
+          { q: 'Pregunta 2: ¿Cómo se escribe una fórmula de Formato Condicional para colorear toda la fila de <code>A2:E15</code> si la celda de la columna C es mayor a 500?', a: '<code>=$C2&gt;500</code> (fijando la columna C con el símbolo <code>$</code>).' },
+          { q: 'Pregunta 3: ¿Qué herramienta de Auditoría de fórmulas muestra con flechas qué celdas alimentan a la fórmula seleccionada?', a: '<strong>Rastrear precedentes</strong> (<span class="cmd-path">Fórmulas &gt; Auditoría de fórmulas &gt; Rastrear precedentes</span>).' },
+          { q: 'Pregunta 4: ¿Cómo se crea un Campo calculado dentro de una Tabla Dinámica?', a: 'En <span class="cmd-path">Analizar tabla dinámica &gt; Campos, elementos y conjuntos &gt; Campo calculado</span>, asignando un nombre y escribiendo la fórmula con los campos existentes.' },
+          { q: 'Pregunta 5: ¿Para qué sirve el código de formato personalizado <code>[h]:mm</code>?', a: 'Permite mostrar sumas de tiempo acumuladas que superan las 24 horas sin que el reloj se reinicie a cero.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD III: JASPERACTIVE (LECCIONES 4–6) — HIPÓTESIS Y MACROS
+         ====================================================================== */
+      u3: {
+        title: "Unidad III: JasperActive (Lecciones 4–6) — Hipótesis y Macros",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Lección 4: Gestión del Libro y Lección 5: Gráficos Avanzados y Análisis de Hipótesis</span>
+              <span class="level-pill level-basico">Seguridad, Consolidación y Simulación</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔐 Lección 4: Funciones de Gestión del Libro</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Vínculos entre libros:</strong> Enlazar celdas de otro archivo (<code>=[Presupuesto.xlsx]Hoja1!$B$4</code>), actualizar valores y romper/quitar vínculos desde <span class="cmd-path">Datos &gt; Consultas y conexiones &gt; Editar vínculos</span>.</li>
+                  <li><strong>Consolidar datos:</strong> Unificar datos de múltiples hojas o libros por posición o categoría mediante <span class="cmd-path">Datos &gt; Herramientas de datos &gt; Consolidar</span>.</li>
+                  <li><strong>Comentarios, protección y edición de rangos:</strong> Insertar notas/comentarios, <em>Proteger hoja</em> (bloquea celdas con propiedad <em>Bloqueada</em>), <em>Proteger estructura del libro</em> (impide agregar/eliminar/mover hojas) y <em>Permitir editar rangos</em> específicos con contraseña.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📈 Lección 5: Gráficos Avanzados y Análisis de Hipótesis</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Gráficos combinados y eje vertical secundario:</strong> Graficar dos series con escalas muy distintas (ej. Unidades vendidas vs Porcentaje de margen) asignando una serie al <strong>Eje secundario</strong>.</li>
+                  <li><strong>Funciones financieras y anidadas:</strong> <code>=PAGO(tasa; nper; va)</code> para calcular cuotas de préstamos, y funciones lógicas anidadas (<code>SI</code> dentro de <code>SI</code>, <code>SI.CONJUNTO</code>, <code>SI.ERROR</code>).</li>
+                  <li><strong>Análisis de hipótesis (<span class="cmd-path">Datos &gt; Previsión &gt; Análisis de hipótesis</span>):</strong>
+                    <br>• <em>Buscar objetivo (Goal Seek):</em> Calcula qué valor de entrada se necesita para alcanzar un resultado meta exacto.
+                    <br>• <em>Administrador de escenarios:</em> Guarda y compara múltiples conjuntos de variables (ej. <em>Optimista, Esperado, Pesimista</em>).
+                    <br>• <em>Ventana Inspección:</em> Monitorea celdas clave de hojas lejanas en un panel flotante.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Lección 6: Manipular Datos y Usar Macros (VBA)</span>
+              <span class="level-pill level-intermedio">Esquemas y Automatización</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🗂️ Manipulación, Duplicados, Subtotales y Esquemas</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Series de relleno y Relleno rápido:</strong> Generación de progresiones lineales/geométricas (<span class="cmd-path">Inicio &gt; Rellenar &gt; Series</span>) y extracción inteligente por patrones (<span class="cmd-path">Ctrl + Shift + E</span>).</li>
+                  <li><strong>Quitar duplicados:</strong> Elimina filas repetidas conservando registros únicos (<span class="cmd-path">Datos &gt; Quitar duplicados</span>).</li>
+                  <li><strong>Subtotales automáticos y esquemas:</strong> Ordenar previamente por el campo de agrupación y aplicar <span class="cmd-path">Datos &gt; Esquema &gt; Subtotal</span> (crea niveles jerárquicos 1, 2, 3 con botones <code>+</code> y <code>-</code>), o crear esquemas manuales con <em>Agrupar / Desagrupar</em>.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🤖 Seguridad, Grabación y Edición de Macros VBA</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Seguridad y extensión de archivo:</strong> Los libros con macros deben guardarse como <strong>Libro de Excel habilitado para macros (<code>.xlsm</code>)</strong>. Configuración en <em>Centro de confianza</em>.</li>
+                  <li><strong>Grabación de macros:</strong> Desde <span class="cmd-path">Programador &gt; Grabar macro</span> (o <span class="cmd-path">Vista &gt; Macros</span>), registra acciones paso a paso y permite asignar un atajo de teclado o botón.</li>
+                  <li><strong>Edición en Visual Basic (VBA) y copia entre libros:</strong> Abrir el editor (<span class="cmd-path">Alt + F11</span>) para modificar instrucciones en módulos VBA (<code>Sub ... End Sub</code>) y copiar módulos entre libros abiertos arrastrándolos en el <em>Explorador de proyectos</em>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Extensión de Archivos con Macros): ¿Con qué extensión debes guardar un libro de Excel para que no se borren las macros grabadas?', a: 'Debe guardarse como <strong>Libro de Excel habilitado para macros (<code>.xlsm</code>)</strong>.' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Quitar Duplicados): Tienes una lista de 500 correos en <code>A1:A500</code> y quieres dejar únicamente los correos únicos sin repeticiones.', a: 'Seleccionar el rango → <span class="cmd-path">Datos &gt; Herramientas de datos &gt; Quitar duplicados</span> → confirmar la columna y Aceptar.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Proteger Estructura del Libro): Impide que otros usuarios agreguen, eliminen o cambien el nombre de las hojas de tu libro.', a: '<span class="cmd-path">Revisar &gt; Proteger &gt; Proteger libro</span> → marcar <strong>Estructura</strong> → escribir contraseña y confirmar.' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Ventana Inspección): Necesitas vigilar el total ubicado en <code>Hoja5!G40</code> mientras modificas datos en <code>Hoja1</code>.', a: 'Seleccionar <code>Hoja5!G40</code> → <span class="cmd-path">Fórmulas &gt; Auditoría de fórmulas &gt; Ventana Inspección &gt; Agregar inspección</span>.' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Función SI.ERROR): Evita que una división <code>=A2/B2</code> muestre el feo mensaje <code>#¡DIV/0!</code> cuando <code>B2</code> es cero, mostrando en su lugar <code>0</code>.', a: '<code>=SI.ERROR(A2/B2; 0)</code>' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Análisis de Hipótesis — Buscar Objetivo): En <code>C5</code> tienes la fórmula del promedio final <code>=PROMEDIO(C2:C4)</code>. Actualmente da 68 y necesitas saber qué nota debes sacar en <code>C4</code> para llegar exactamente a <code>75</code>.', a: '1. <span class="cmd-path">Datos &gt; Previsión &gt; Análisis de hipótesis &gt; Buscar objetivo...</span><br>2. <em>Definir la celda:</em> <code>C5</code>.<br>3. <em>Con el valor:</em> <code>75</code>.<br>4. <em>Cambiando la celda:</em> <code>C4</code> → Aceptar.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Eje Vertical Secundario en Gráfico Combinado): Creas un gráfico con <em>Ventas ($)</em> (en miles) y <em>Crecimiento (%)</em> (entre 0% y 15%). La línea de porcentaje queda aplastada abajo. ¿Cómo la haces visible?', a: 'Clic derecho sobre la serie de <em>Crecimiento (%)</em> → <strong>Dar formato a serie de datos</strong> → en <em>Opciones de serie</em> seleccionar <strong>Eje secundario</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Subtotales Automáticos): Calcula la suma automática de ventas por cada "Vendedor" en una tabla.', a: '1. <strong>Paso obligatorio previo:</strong> Ordenar la tabla por la columna <em>Vendedor</em> (A a Z).<br>2. <span class="cmd-path">Datos &gt; Esquema &gt; Subtotal</span> → Para cada cambio en: <strong>Vendedor</strong>, Usar función: <strong>Suma</strong>, Agregar subtotal a: <strong>Ventas</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Función Financiera PAGO): Calcula la cuota mensual fija de un préstamo de Q12,000 a 24 meses con una tasa de interés anual del 12%.', a: '<code>=PAGO(12%/12; 24; -12000)</code><br><em>Nota: La tasa anual se divide entre 12 para igualar los períodos mensuales, y el valor actual va negativo para obtener cuota positiva.</em>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Consolidar Datos): Suma los valores de ventas ubicados exactamente en la misma posición <code>B2:D10</code> de tres hojas distintas (<em>Enero, Febrero, Marzo</em>) en una hoja resumen.', a: 'Ubicarse en <code>B2</code> de la hoja Resumen → <span class="cmd-path">Datos &gt; Consolidar</span> → Función: <strong>Suma</strong> → agregar las referencias de las 3 hojas → Aceptar.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Permitir Editar Rangos en Hoja Protegida): Quieres proteger toda la hoja para que nadie borre las fórmulas, pero permitir que los vendedores escriban únicamente en el rango <code>B2:B15</code> sin contraseña (o con clave propia).', a: '1. Antes de proteger: <span class="cmd-path">Revisar &gt; Proteger &gt; Permitir editar rangos &gt; Nuevo</span> → Referencia: <code>=$B$2:$B$15</code> → Aceptar.<br>2. Luego activar <span class="cmd-path">Revisar &gt; Proteger hoja</span>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Administrador de Escenarios): Crea dos escenarios llamados <code>"Optimista"</code> y <code>"Conservador"</code> cambiando las celdas de Precio (<code>B2</code>) y Cantidad (<code>B3</code>), y genera un informe resumen.', a: '1. <span class="cmd-path">Datos &gt; Análisis de hipótesis &gt; Administrador de escenarios &gt; Agregar...</span><br>2. Definir nombre y celdas cambiantes <code>$B$2:$B$3</code> para ambos escenarios.<br>3. Clic en el botón <strong>Resumen...</strong> → elegir celda de resultado (ej. Utilidad en <code>B5</code>) → crea una nueva hoja con tabla comparativa.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Edición de Macro en Visual Basic - VBA): Grabaste una macro que cambia el relleno de una celda a amarillo, pero en el editor VBA (<span class="cmd-path">Alt + F11</span>) quieres modificar el código para que escriba también <code>"REVISADO"</code> en negrita.', a: '<pre class="code-block">Sub MarcarRevisado()\n    With Selection\n        .Value = "REVISADO"\n        .Font.Bold = True\n        .Interior.Color = RGB(247, 214, 21)\n    End With\nEnd Sub</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Copiar una Macro entre Dos Libros Abiertos): Tienes una macro útil en <code>Libro1.xlsm</code> y quieres copiarla hacia <code>Libro2.xlsm</code>.', a: '1. Abre ambos libros en Excel.<br>2. Presiona <span class="cmd-path">Alt + F11</span> para abrir el Editor de Visual Basic.<br>3. En el panel izquierdo (<em>Explorador de proyectos</em>), despliega la carpeta <strong>Módulos</strong> de <code>Libro1.xlsm</code> y arrastra <code>Módulo1</code> directamente encima de <code>VBAProject (Libro2.xlsm)</code>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Romper Vínculos Externos): Recibes un libro vinculado a un archivo de red que ya no existe y quieres conservar los últimos valores numéricos eliminando el vínculo externo.', a: '<span class="cmd-path">Datos &gt; Consultas y conexiones &gt; Editar vínculos</span> → seleccionar el archivo origen → clic en <strong>Romper vínculo</strong> (convierte las fórmulas externas en valores estáticos).' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: ¿Qué tecla rápida abre el Editor de Visual Basic (VBA) en Excel?', a: '<span class="cmd-path">Alt + F11</span>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: Menciona las 3 herramientas incluidas dentro de <em>Datos &gt; Análisis de hipótesis</em>.', a: '<strong>Administrador de escenarios, Buscar objetivo y Tabla de datos</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: ¿Qué requisito previo es indispensable antes de aplicar la herramienta <em>Subtotales</em> en una tabla?', a: '<strong>Ordenar</strong> la tabla por la columna que servirá de criterio de agrupación.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Para qué sirve un <em>Eje vertical secundario</em> en un gráfico?', a: 'Permite representar claramente dos series de datos con unidades o magnitudes muy diferentes (por ejemplo, dinero en millones y tasas en porcentaje) en un mismo gráfico.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Qué función financiera calcula el pago periódico de un préstamo basado en pagos y tasa de interés constantes?', a: 'La función <strong><code>PAGO</code></strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Explica los 3 parámetros que debes llenar en el cuadro de diálogo de <em>Buscar objetivo</em>.', a: '1. <strong>Definir la celda:</strong> Celda que contiene la fórmula.<br>2. <strong>Con el valor:</strong> Resultado numérico deseado.<br>3. <strong>Cambiando la celda:</strong> Celda de entrada que Excel ajustará para lograr la meta.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: ¿Cuál es la diferencia entre <em>Proteger hoja</em> y <em>Proteger libro</em>?', a: '<strong>Proteger hoja</strong> impide editar las celdas bloqueadas dentro de esa pestaña; <strong>Proteger libro</strong> impide alterar la estructura de pestañas (agregar, borrar, ocultar o renombrar hojas).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: ¿Cómo creas un esquema manual para poder ocultar o mostrar rápidamente las columnas <code>C, D y E</code> con un botón <code>- / +</code> en la parte superior?', a: 'Seleccionar los encabezados de columna <code>C:E</code> → <span class="cmd-path">Datos &gt; Esquema &gt; Agrupar</span>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: Escribe una fórmula anidada con <code>SI</code> que devuelva <code>"Aprobado"</code> si <code>B2&gt;=60</code>, <code>"Recuperación"</code> si <code>B2&gt;=40</code> y <code>"Reprobado"</code> en caso contrario.', a: '<code>=SI(B2&gt;=60; "Aprobado"; SI(B2&gt;=40; "Recuperación"; "Reprobado"))</code>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: En un esquema de Subtotales, ¿qué muestran los botones numéricos <code>1</code>, <code>2</code> y <code>3</code> que aparecen en la esquina superior izquierda de la hoja?', a: '• <strong>1:</strong> Solo el Total General.<br>• <strong>2:</strong> Los Subtotales por grupo y el Total General.<br>• <strong>3:</strong> Todos los registros detallados junto con subtotales y total.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Si intentas usar <em>Buscar objetivo</em> definiendo como celda objetivo una celda que contiene un número fijo (<code>500</code>) en lugar de una fórmula, ¿qué mensaje de error muestra Excel?', a: 'Excel indica: <strong>"La celda debe contener una fórmula"</strong>, ya que Buscar objetivo necesita una relación matemática entre la celda de entrada y la de salida.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: En una tabla de inventario, hay filas duplicadas donde coincide el <em>Código</em> y la <em>Bodega</em>, pero difiere la fecha. ¿Cómo configuras <em>Quitar duplicados</em> para eliminar solo las repeticiones exactas de Código + Bodega?', a: 'En el cuadro <em>Quitar duplicados</em>, desmarcar todas las columnas y dejar marcadas <strong>únicamente</strong> las casillas de <code>Código</code> y <code>Bodega</code> → Aceptar.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Interpreta el siguiente código VBA y explica qué hace al ejecutarse:<br><code>Range("A1:D1").Font.Bold = True : Range("A1:D1").HorizontalAlignment = xlCenter</code>', a: 'Aplica formato de <strong>negrita</strong> y <strong>alineación centrada</strong> al rango de encabezados <code>A1:D1</code>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Quieres proteger una hoja dejando únicamente la celda <code>D4</code> editable sin usar "Permitir editar rangos". ¿Qué propiedad debes cambiar en <code>D4</code> <em>antes</em> de activar Proteger hoja?', a: 'Seleccionar <code>D4</code> → <span class="cmd-path">Ctrl + 1 &gt; pestaña Proteger</span> → <strong>desmarcar la casilla "Bloqueada"</strong> → luego activar <span class="cmd-path">Revisar &gt; Proteger hoja</span>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: ¿Cómo se quitan todos los subtotales automáticos de una lista para devolverla a su estado plano original?', a: 'Clic dentro de la lista → <span class="cmd-path">Datos &gt; Esquema &gt; Subtotal</span> → clic en el botón <strong>Quitar todos</strong>.' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad III</span>
+              <span class="level-pill level-avanzado">Automatización y Toma de Decisiones</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Por qué las <strong>Macros y Visual Basic (VBA)</strong> representan el puente directo entre el uso ofimático de Excel y la programación de software profesional?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en cómo una tarea repetitiva de 20 minutos puede reducirse a un clic de 0.5 segundos.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Por qué Excel bloquea las macros por defecto (Centro de confianza) cuando descargas un archivo <code>.xlsm</code> de internet?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿Cómo ayudan el <em>Administrador de escenarios</em> y <em>Buscar objetivo</em> a un emprendedor antes de lanzar un producto nuevo al mercado?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuál es la extensión obligatoria para guardar un archivo de Excel que contiene Macros VBA?', a: '<strong><code>.xlsm</code></strong> (Libro de Excel habilitado para macros).' },
+          { q: 'Pregunta 2: ¿Para qué se utiliza la herramienta "Buscar objetivo" en el Análisis de hipótesis?', a: 'Para calcular automáticamente qué valor debe tomar una celda de entrada para que una fórmula alcance un resultado objetivo específico.' },
+          { q: 'Pregunta 3: ¿Qué paso debe realizarse siempre antes de aplicar Subtotales automáticos?', a: '<strong>Ordenar</strong> los datos según la columna por la cual se desea agrupar.' },
+          { q: 'Pregunta 4: ¿Cómo se protegen las fórmulas de una hoja permitiendo al mismo tiempo que el usuario edite un rango específico de celdas?', a: 'Desbloqueando esas celdas en <em>Formato de celdas &gt; Proteger</em> (o usando <em>Permitir editar rangos</em>) y luego activando <strong>Proteger hoja</strong>.' },
+          { q: 'Pregunta 5: ¿Cómo se accede al Editor de Visual Basic (VBA) para modificar el código de una macro grabada?', a: 'Presionando <span class="cmd-path">Alt + F11</span> o desde <span class="cmd-path">Programador &gt; Visual Basic</span>.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD IV: REPASO GENERAL Y CERTIFICACIÓN — SIMULADOR MOS
+         ====================================================================== */
+      u4: {
+        title: "Unidad IV: Repaso General y Certificación — Simulador MOS",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Consolidación Integral MS Excel (Lecciones 1 a 6 Avanzadas)</span>
+              <span class="level-pill level-basico">Nivel Expert / MOS</span>
+            </div>
+            <p class="mb-3">En Tercero Básico consolidamos los 6 dominios de análisis, inteligencia de datos y automatización de JasperActive:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📗 Bloque A: Formato, Búsqueda y Tablas Dinámicas</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Lección 1 — Formato Avanzado:</strong> Códigos personalizados de número/fecha, formato condicional con fórmulas y fuentes de tema.</li>
+                  <li><strong>Lección 2 — Funciones y Fórmulas Avanzadas:</strong> <code>INDICE</code>, <code>COINCIDIR</code>, <code>BUSCARV</code>, <code>BUSCARH</code>, <code>ELEGIR</code>, fechas, rastreo de errores y validación de datos.</li>
+                  <li><strong>Lección 3 — Tablas y Gráficos Dinámicos:</strong> Segmentaciones de datos, campos calculados, agrupación manual y gráficos dinámicos.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📙 Bloque B: Gestión de Libros, Hipótesis y Macros</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Lección 4 — Gestión del Libro:</strong> Vínculos externos, consolidación de datos, protección de hoja/estructura y edición de rangos.</li>
+                  <li><strong>Lección 5 — Gráficos Avanzados e Hipótesis:</strong> Eje secundario, <code>PAGO</code>, funciones anidadas, Buscar objetivo, Escenarios y Ventana Inspección.</li>
+                  <li><strong>Lección 6 — Datos y Macros:</strong> Quitar duplicados, subtotales, esquemas, grabación de macros, edición VBA (<code>.xlsm</code>) y copia entre libros.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Entrenamiento en Simulador GMetrix (Prácticas de Repaso 1 a 4)</span>
+              <span class="level-pill level-intermedio">Estrategia Certificación MOS</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">⏱️ Progresión de las 4 Prácticas en GMetrix</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Práctica de Repaso 1 (Modo entrenamiento y evaluación):</strong> Dominio de comandos avanzados usando la guía paso a paso y validación inicial.</li>
+                  <li><strong>Práctica de Repaso 2 (Gestión del tiempo y precisión):</strong> Control del reloj de <strong>50 minutos</strong> (~8 min por proyecto) evitando errores de sintaxis o selección de hoja.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🏆 Simulacro Final y Reglas de Oro</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Práctica de Repaso 3 (Resolución de casos integrados):</strong> Proyectos que combinan tablas dinámicas, validación de datos, buscar objetivo y macros.</li>
+                  <li><strong>Práctica de Repaso 4 (Simulacro final examen MOS):</strong> Condiciones idénticas al examen internacional oficial (<strong>700 / 1000 puntos</strong> mínimos para certificar).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Práctica 1 — Modos de GMetrix): ¿Cuál es la finalidad de resolver la Práctica de Repaso 1 primero en <em>Modo Entrenamiento</em> y luego en <em>Modo Evaluación/Examen</em>?', a: 'En <strong>Modo Entrenamiento</strong> aprendes la ruta exacta de cada herramienta avanzada sin presión de reloj; en <strong>Modo Examen</strong> compruebas que puedes ejecutarlas de memoria dentro de los 50 minutos oficiales.' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Puntaje Aprobatorio MOS): Si un estudiante obtiene 885 puntos de 1,000 en la Práctica de Repaso 4, ¿qué significa respecto al umbral oficial de Microsoft?', a: 'Supera ampliamente el mínimo aprobatorio de <strong>700 puntos</strong>, demostrando nivel listo para presentar el examen internacional MOS.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Confirmación de Fórmulas en GMetrix): ¿Qué debes presionar siempre inmediatamente después de escribir una fórmula o dato en cualquier celda durante el simulador?', a: 'Presionar la tecla <strong>Enter</strong> (o Tab) para cerrar la edición de la celda; de lo contrario GMetrix evalúa la celda como vacía.' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Ubicación de Herramientas de Macros): Si la pestaña <em>Programador</em> no aparece en la Cinta de Opciones de Excel en el examen, ¿desde qué otra pestaña puedes grabar o ver macros?', a: 'Desde <span class="cmd-path">Vista &gt; Macros</span> (o habilitando <em>Programador</em> en <span class="cmd-path">Archivo &gt; Opciones &gt; Personalizar cinta de opciones</span>).' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Control de Tareas en GMetrix): ¿Para qué sirve la casilla <em>"Marcar para revisión"</em> en la barra inferior de GMetrix?', a: 'Permite señalar una tarea compleja para saltarla temporalmente, resolver el resto del proyecto y regresar a ella antes de presionar <em>Enviar proyecto</em>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Práctica de Repaso 1 — Consolidación + Vínculos): En un proyecto debes consolidar por <em>Suma</em> los rangos <code>B2:D6</code> de las hojas <em>Sede1</em> y <em>Sede2</em> activando el vínculo con los datos origen.', a: '<span class="cmd-path">Datos &gt; Consolidar</span> → Función: <strong>Suma</strong> → agregar referencias de ambas hojas → marcar la casilla <strong>"Crear vínculos con los datos de origen"</strong> → Aceptar.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Práctica de Repaso 2 — Validación + Mensaje de Entrada): Configura la celda <code>B4</code> para mostrar un mensaje amarillo emergente que diga Título: <code>"Código"</code> y Mensaje: <code>"Ingrese 4 dígitos"</code> al seleccionarla.', a: 'Seleccionar <code>B4</code> → <span class="cmd-path">Datos &gt; Validación de datos &gt; pestaña Mensaje de entrada</span> → llenar Título y Mensaje → Aceptar.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Práctica de Repaso 3 — Gráfico Dinámico + Segmentación): En una tabla dinámica existente, inserta un gráfico dinámico circular y una segmentación por "Categoría".', a: 'Clic en tabla dinámica → <span class="cmd-path">Analizar tabla dinámica &gt; Gráfico dinámico &gt; Circular</span> → luego <span class="cmd-path">Analizar tabla dinámica &gt; Insertar segmentación de datos &gt; Categoría</span>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Práctica de Repaso 4 — Buscar Objetivo con Función PAGO): En <code>C6</code> tienes <code>=PAGO(10%/12; 36; -C4)</code>. Usa Buscar objetivo para averiguar cuánto dinero máximo (<code>C4</code>) puedes pedir prestado si solo puedes pagar <code>Q650</code> mensuales.', a: '<span class="cmd-path">Datos &gt; Análisis de hipótesis &gt; Buscar objetivo</span> → Definir celda: <code>C6</code>, Con el valor: <code>650</code>, Cambiando la celda: <code>C4</code> → Aceptar.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Gestión del Tiempo en Práctica 2): Tienes 50 minutos para 7 proyectos. ¿Cuánto tiempo máximo debes asignar por proyecto para dejar 5 minutos finales de revisión?', a: '45 minutos ÷ 7 proyectos = <strong>~6.4 minutos por proyecto</strong> (aproximadamente 1 minuto y 15 segundos por tarea).' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Caso Integrado — Subtotales + Formato Condicional + Protección): En un proyecto multipaso: (1) ordena por "Ciudad", (2) inserta subtotales de Suma en "Total", y (3) protege la hoja con contraseña <code>"CM2026"</code>.', a: '1. <span class="cmd-path">Datos &gt; Ordenar</span> por <em>Ciudad</em>.<br>2. <span class="cmd-path">Datos &gt; Subtotal</span> → Cambio en: <em>Ciudad</em>, Función: <em>Suma</em>, Subtotal a: <em>Total</em>.<br>3. <span class="cmd-path">Revisar &gt; Proteger hoja</span> → Contraseña: <code>CM2026</code>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Caso Integrado — INDICE/COINCIDIR + Formato Personalizado): Busca el salario de un empleado usando <code>INDICE + COINCIDIR</code> y aplica el formato personalizado <code>"Q "#,##0.00</code>.', a: '1. Fórmula: <code>=INDICE($D$2:$D$50; COINCIDIR(G2; $B$2:$B$50; 0))</code>.<br>2. Seleccionar celda → <span class="cmd-path">Ctrl + 1 &gt; Personalizada</span> → escribir <code>"Q "#,##0.00</code>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Depuración VBA en Simulacro Final): Una tarea pide modificar la macro <code>FormatoTitulo</code> para que el tamaño de fuente sea <code>16</code> en lugar de <code>12</code>. ¿Qué línea cambias en el Editor VBA (<span class="cmd-path">Alt + F11</span>)?', a: 'Localizas <code>Sub FormatoTitulo()</code> y cambias la línea <code>Selection.Font.Size = 12</code> por <strong><code>Selection.Font.Size = 16</code></strong>, luego guardas y cierras el editor VBA.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Trampa de Escenarios en GMetrix): Al crear un Escenario, GMetrix pide "Muestra el escenario Expansión en la hoja de cálculo". ¿Qué botón debes presionar antes de cerrar el Administrador de escenarios?', a: 'Debes seleccionar <code>Expansión</code> en la lista y hacer clic en el botón <strong>Mostrar</strong> (si solo haces clic en <em>Cerrar</em> sin presionar <em>Mostrar</em>, las celdas de la hoja no cambian y la tarea falla).' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Análisis Post-Simulacro en GMetrix): Al finalizar la Práctica de Repaso 3 obtuviste 680 puntos (20 puntos debajo de la meta). ¿Cómo usas el reporte de resultados de GMetrix para aprobar en el siguiente intento?', a: 'Abres el desglose por dominio en GMetrix, identificas las tareas marcadas con <code>X</code> roja (por ejemplo, Tablas Dinámicas o Macros), revisas la explicación exacta de cada una y practicas específicamente esas lecciones en JasperActive antes de repetir el simulacro.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: ¿Cuál es la duración oficial del Modo Examen en GMetrix y qué puntaje mínimo se exige para certificar?', a: '<strong>50 minutos</strong> y <strong>700 puntos</strong> mínimos sobre 1,000.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: Menciona el enfoque específico de cada una de las 4 Prácticas de Repaso de la Unidad IV.', a: '• Práctica 1: Modo entrenamiento y evaluación.<br>• Práctica 2: Gestión del tiempo y precisión.<br>• Práctica 3: Resolución de casos integrados.<br>• Práctica 4: Simulacro final examen MOS.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: ¿Qué botón de GMetrix restaura únicamente el proyecto actual si cometiste un error estructural?', a: 'El botón <strong>Reiniciar proyecto (Reset Project)</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Dónde se administran y rompen los vínculos con otros libros de Excel?', a: 'En <span class="cmd-path">Datos &gt; Consultas y conexiones &gt; Editar vínculos</span>.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Qué combinación de teclas abre el Editor de Visual Basic para editar una macro?', a: '<span class="cmd-path">Alt + F11</span>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: En una tarea de la Práctica 2 te piden: <em>"Configura la Validación de datos en C2:C10 para impedir valores duplicados usando una fórmula personalizada"</em>. ¿Qué fórmula escribes?', a: 'En <span class="cmd-path">Datos &gt; Validación de datos &gt; Permitir: Personalizada</span> → Fórmula: <strong><code>=CONTAR.SI($C$2:$C$10; C2)=1</code></strong>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: En una Tabla Dinámica, ¿cómo muestras los valores como <strong>"% del total general"</strong> en lugar de mostrar los números brutos?', a: 'Clic derecho sobre cualquier valor numérico de la tabla dinámica → <strong>Mostrar valores como &gt; % del total general</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: ¿Cómo creas un gráfico combinado donde las Barras representen "Ingresos" en el eje principal y una Línea represente "Margen %" en el eje secundario?', a: 'Seleccionar datos → <span class="cmd-path">Insertar &gt; Gráficos &gt; Gráfico combinado &gt; Crear gráfico combinado personalizado</span> → asignar <em>Columna agrupada</em> a Ingresos y <em>Línea</em> con casilla <strong>Eje secundario</strong> marcada a Margen %.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: ¿Qué debes hacer si en el examen GMetrix una instrucción pide un nombre de Campo Calculado o Escenario exacto como <code>Utilidad_Neta</code>?', a: 'Escribirlo <strong>idéntico</strong> respetando mayúsculas, minúsculas y guion bajo, sin espacios adicionales al principio ni al final.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: Explica cómo ocultar las líneas de división y los encabezados de fila/columna de una hoja para darle apariencia de aplicación o dashboard.', a: 'En la pestaña <span class="cmd-path">Vista &gt; grupo Mostrar</span>, desmarcar las casillas <strong>Líneas de cuadrícula</strong> y <strong>Encabezados</strong>.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Simulación Práctica 1 — Tienes una lista de ventas en <code>A1:E100</code>. Debes: (1) quitar filas duplicadas basándote en todas las columnas, y (2) aplicar un formato condicional que resalte los 10 valores superiores de la columna E.', a: '1. <span class="cmd-path">Datos &gt; Quitar duplicados</span> (todas las columnas marcadas) → Aceptar.<br>2. Seleccionar <code>E2:E100</code> → <span class="cmd-path">Inicio &gt; Formato condicional &gt; Reglas para valores superiores e inferiores &gt; 10 superiores</span>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Simulación Práctica 2 — Crea una fórmula en <code>G2</code> usando <code>INDICE</code> y <code>COINCIDIR</code> para extraer el <em>Precio</em> (<code>C2:C40</code>) del producto indicado en <code>F2</code> buscándolo en <code>A2:A40</code>.', a: '<code>=INDICE($C$2:$C$40; COINCIDIR(F2; $A$2:$A$40; 0))</code>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Simulación Práctica 3 — Graba una macro llamada <code>LimpiarFormulario</code> con método abreviado <code>Ctrl + Shift + L</code> que borre el contenido del rango <code>B3:B8</code>.', a: '1. <span class="cmd-path">Programador &gt; Grabar macro</span> → Nombre: <code>LimpiarFormulario</code>, Tecla: <code>Shift + L</code> → Aceptar.<br>2. Seleccionar <code>B3:B8</code> y presionar <span class="cmd-path">Supr</span>.<br>3. <span class="cmd-path">Programador &gt; Detener grabación</span>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Simulación Práctica 4 — Genera un <em>Informe resumen de escenario</em> mostrando las celdas de resultado <code>F10</code> y <code>F12</code>.', a: '<span class="cmd-path">Datos &gt; Análisis de hipótesis &gt; Administrador de escenarios &gt; Resumen...</span> → Tipo de informe: <strong>Resumen de escenario</strong>, Celdas de resultado: <code>$F$10,$F$12</code> → Aceptar.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Elabora una lista de verificación (checklist) de 5 puntos críticos antes de presionar "Finalizar examen" en el Simulacro Final MOS.', a: '1. Verificar que ninguna celda haya quedado abierta en modo edición (presionar Enter).<br>2. Revisar todas las tareas marcadas "Para revisión".<br>3. Confirmar que los nombres de rangos, campos calculados y macros coincidan letra por letra.<br>4. Comprobar que no se hayan alterado hojas no solicitadas.<br>5. Usar el botón oficial de envío de GMetrix.' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad IV</span>
+              <span class="level-pill level-avanzado">Proyección Académica y Profesional</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. Al culminar el ciclo básico en Tercero Básico dominando Tablas Dinámicas, Funciones de Búsqueda, Análisis de Hipótesis y Macros VBA, ¿qué ventajas competitivas tienes al ingresar a Diversificado y a la Universidad?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en proyectos de investigación, contabilidad, estadística, ingeniería y certificaciones internacionales MOS en tu currículum.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Cómo se relacionan el rigor técnico aprendido en el simulador GMetrix (precisión, gestión del tiempo y lectura analítica) con el éxito en pruebas estandarizadas internacionales?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. Si tuvieras que asesorar a un pequeño negocio familiar en Guatemala usando lo aprendido en estas 4 unidades, ¿qué sistema automatizado le construirías en Excel?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuál es la duración y el puntaje mínimo aprobatorio en el Simulacro Final MOS (Modo Examen de GMetrix)?', a: 'Duración de <strong>50 minutos</strong> y puntaje mínimo de <strong>700 puntos</strong> sobre 1,000.' },
+          { q: 'Pregunta 2: En el Administrador de escenarios, ¿qué debes hacer si una instrucción solicita aplicar un escenario específico en la hoja actual?', a: 'Seleccionar el escenario en la lista y presionar el botón <strong>Mostrar</strong>.' },
+          { q: 'Pregunta 3: ¿Qué combinación de funciones reemplaza a <code>BUSCARV</code> cuando el dato a devolver está a la izquierda de la columna buscada?', a: 'La combinación <strong><code>INDICE</code> + <code>COINCIDIR</code></strong>.' },
+          { q: 'Pregunta 4: ¿Cómo se filtran simultáneamente dos Tablas Dinámicas con una sola Segmentación de datos?', a: 'Haciendo clic derecho sobre la segmentación → <strong>Conexiones de informes</strong> → marcando ambas tablas dinámicas.' },
+          { q: 'Pregunta 5: ¿Con qué extensión se debe guardar un libro que contiene macros grabadas o editadas en VBA?', a: 'Con la extensión <strong><code>.xlsm</code></strong> (Libro de Excel habilitado para macros).' }
+        ]
+      }
+    };
+
+    // ==========================================================================
+    // RENDERIZADO DINÁMICO DEL LIENZO DE PIZARRA
+    // ==========================================================================
+    function renderContent() {
+      const container = document.getElementById('pizarra-content');
+      const unitObj = curriculumData[currentUnit];
+      let html = `
+        <div class="mb-4 pb-2 border-b-2 border-[#54887D] flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#1269A8]">${unitObj.title}</h2>
+          <span class="text-xs font-bold uppercase tracking-wider bg-[#F7D615] text-slate-900 px-3 py-1 rounded-full">
+            3° Básico • Curso: TAC
+          </span>
+        </div>
+      `;
+
+      if (currentSection === 'teoria') {
+        html += unitObj.teoria;
+      } 
+      else if (currentSection === 'ejemplos') {
+        html += renderItemsByLevel(unitObj.ejemplos, 'ejemplo', true);
+      } 
+      else if (currentSection === 'ejercicios') {
+        html += renderItemsByLevel(unitObj.ejercicios, 'ejercicio', false);
+      } 
+      else if (currentSection === 'reflexion') {
+        html += unitObj.reflexion;
+      } 
+      else if (currentSection === 'evaluacion') {
+        html += `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>✅ Evaluación Formativa — Comprueba tu Aprendizaje</span>
+              <span class="level-pill level-avanzado">Autoevaluación Interactiva</span>
+            </div>
+            <p class="text-sm text-slate-700 mb-4">Responde mentalmente o en tu cuaderno cada pregunta y luego presiona <strong>"Mostrar solución"</strong> para verificar el procedimiento paso a paso.</p>
+        `;
+        unitObj.evaluacion.forEach((item, idx) => {
+          const solId = `eval-${currentUnit}-${idx}`;
+          html += `
+            <div class="item-box">
+              <p class="font-bold text-[#1269A8]">${item.q}</p>
+              <button class="btn-solution" onclick="toggleSolution('${solId}', this)">👁️ Mostrar solución</button>
+              <div id="${solId}" class="solution-box">
+                <strong class="text-[#1269A8]">Solución paso a paso:</strong><br>${item.a}
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Helper para agrupar los 15 Ejemplos y 15 Ejercicios por Nivel (Básico, Intermedio, Avanzado)
+    function renderItemsByLevel(itemsList, prefix, showOpenByDefault) {
+      const levels = [
+        { name: 'Básico', badgeClass: 'level-basico', desc: 'Fundamentos y comandos esenciales (5 actividades)' },
+        { name: 'Intermedio', badgeClass: 'level-intermedio', desc: 'Análisis multicriterio, tablas dinámicas y simulación (5 actividades)' },
+        { name: 'Avanzado', badgeClass: 'level-avanzado', desc: 'Integración compleja, VBA y casos tipo certificación MOS (5 actividades)' }
+      ];
+
+      let out = '';
+      levels.forEach(lvl => {
+        const filtered = itemsList.filter(i => i.nivel === lvl.name);
+        out += `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Nivel ${lvl.name} <small class="text-xs font-normal text-slate-500 ml-2">${lvl.desc}</small></span>
+              <span class="level-pill ${lvl.badgeClass}">${lvl.name}</span>
+            </div>
+        `;
+
+        filtered.forEach((item, index) => {
+          const uniqueId = `${prefix}-${currentUnit}-${lvl.name}-${index}`;
+          const visibleClass = showOpenByDefault ? 'visible' : '';
+          const activeBtnClass = showOpenByDefault ? 'active' : '';
+          const btnLabel = showOpenByDefault ? '🙈 Ocultar solución' : '👁️ Mostrar solución';
+
+          out += `
+            <div class="item-box">
+              <p class="font-bold text-slate-800">${item.q}</p>
+              <button class="btn-solution ${activeBtnClass}" onclick="toggleSolution('${uniqueId}', this)">${btnLabel}</button>
+              <div id="${uniqueId}" class="solution-box ${visibleClass}">
+                <strong class="text-[#1269A8]">Resolución:</strong><br>${item.a}
+              </div>
+            </div>
+          `;
+        });
+
+        out += `</div>`;
+      });
+      return out;
+    }
+
+    // Inicializar pizarra al cargar el DOM
+    window.addEventListener('DOMContentLoaded', () => {
+      renderContent();
+    });
+  </script>
+</body>
+</html>

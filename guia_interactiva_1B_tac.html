@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva de Estudio - TAC 1° Básico | Colegio Montano</title>
+  <!-- Tailwind CSS para diseño responsivo y utilidades -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       MANUAL DE IDENTIDAD VISUAL - COLEGIO MONTANO
+       Paleta Oficial:
+       - Azul Principal: #1269A8
+       - Amarillo Brillante: #F7D615
+       - Verde Grisáceo: #54887D
+       - Azul Claro: #88B5C7
+       - Verde Oliva Claro: #A6B046
+       - Blanco Suave: #F2F5E9
+       ========================================================================== */
+    :root {
+      --cm-blue: #1269A8;
+      --cm-blue-dark: #0d4f80;
+      --cm-yellow: #F7D615;
+      --cm-teal: #54887D;
+      --cm-light-blue: #88B5C7;
+      --cm-olive: #A6B046;
+      --cm-bg: #F2F5E9;
+      --cm-white: #FFFFFF;
+      --cm-text: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e2e8f0;
+      color: var(--cm-text);
+      margin: 0;
+      padding: 12px;
+      line-height: 1.6;
+    }
+
+    /* Marco Principal tipo Pizarra Digital */
+    #pizarra-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background-color: var(--cm-bg);
+      border: 5px solid var(--cm-yellow);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(18, 105, 168, 0.22), 0 4px 10px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 88vh;
+      transition: all 0.3s ease;
+    }
+
+    /* Modo Pantalla Completa */
+    #pizarra-container:fullscreen {
+      max-width: 100%;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border-width: 6px;
+      overflow-y: auto;
+    }
+
+    /* Encabezado de la Pizarra */
+    .pizarra-header {
+      background: linear-gradient(135deg, var(--cm-blue) 0%, #0e5488 100%);
+      color: var(--cm-white);
+      padding: 16px 24px;
+      border-bottom: 4px solid var(--cm-yellow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-box {
+      background-color: var(--cm-white);
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--cm-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .logo-box img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Botón de Pantalla Completa */
+    .btn-fullscreen {
+      background-color: var(--cm-yellow);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 2px solid #d9b800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-fullscreen:hover {
+      background-color: #ffe234;
+      transform: translateY(-1px);
+    }
+
+    .btn-fullscreen:active {
+      transform: translateY(1px);
+    }
+
+    /* Navegación Nivel 1: 4 Unidades (Pestañas Horizontales Principales) */
+    .unit-tabs-bar {
+      background-color: #0d4f80;
+      padding: 10px 16px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 3px solid var(--cm-teal);
+    }
+
+    .unit-tab {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: none;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1 1 220px;
+    }
+
+    .unit-tab:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .unit-tab.active {
+      background-color: var(--cm-bg);
+      color: var(--cm-blue);
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.12);
+      border-top: 4px solid var(--cm-yellow);
+    }
+
+    .unit-tab .unit-badge {
+      font-size: 0.72rem;
+      background-color: var(--cm-olive);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .unit-tab.active .unit-badge {
+      background-color: var(--cm-teal);
+    }
+
+    /* Navegación Nivel 2: Secciones Pedagógicas dentro de cada Unidad */
+    .section-tabs-bar {
+      background-color: #e6ecd8;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--cm-light-blue);
+    }
+
+    .section-tab {
+      background-color: var(--cm-white);
+      color: var(--cm-blue);
+      border: 2px solid var(--cm-light-blue);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .section-tab:hover {
+      border-color: var(--cm-blue);
+      background-color: #f0f8ff;
+    }
+
+    .section-tab.active {
+      background-color: var(--cm-blue);
+      color: var(--cm-white);
+      border-color: var(--cm-blue);
+      box-shadow: 0 2px 6px rgba(18, 105, 168, 0.3);
+    }
+
+    /* Área de Lienzo / Contenido */
+    .pizarra-body {
+      padding: 24px;
+      flex: 1;
+    }
+
+    /* Tarjetas y Contenedores */
+    .cm-card {
+      background-color: var(--cm-white);
+      border: 2px solid var(--cm-teal);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .cm-card-title {
+      color: var(--cm-blue);
+      font-weight: 700;
+      font-size: 1.25rem;
+      border-bottom: 2px solid var(--cm-yellow);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cm-subtitle {
+      color: var(--cm-teal);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    /* Etiquetas de Nivel */
+    .level-pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .level-basico {
+      background-color: var(--cm-olive);
+      color: #ffffff;
+    }
+    .level-intermedio {
+      background-color: var(--cm-teal);
+      color: #ffffff;
+    }
+    .level-avanzado {
+      background-color: var(--cm-blue);
+      color: #ffffff;
+    }
+
+    /* Tarjetas de Ejemplos / Ejercicios */
+    .item-box {
+      background-color: rgba(136, 181, 199, 0.16);
+      border-left: 5px solid var(--cm-blue);
+      border-top: 1px solid var(--cm-light-blue);
+      border-right: 1px solid var(--cm-light-blue);
+      border-bottom: 1px solid var(--cm-light-blue);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Contenedor de Solución Oculta */
+    .solution-box {
+      display: none;
+      margin-top: 12px;
+      background-color: rgba(136, 181, 199, 0.32);
+      border: 1.5px dashed var(--cm-teal);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #0f172a;
+    }
+
+    .solution-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botón Mostrar/Ocultar Solución */
+    .btn-solution {
+      background-color: var(--cm-blue);
+      color: var(--cm-white);
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-solution:hover {
+      background-color: #0d4f80;
+    }
+
+    .btn-solution.active {
+      background-color: var(--cm-teal);
+    }
+
+    /* Ruta de comandos / Atajos de teclado de Word */
+    .cmd-path {
+      display: inline-block;
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.86em;
+      border-left: 3px solid var(--cm-yellow);
+    }
+
+    /* Pie de pizarra */
+    .pizarra-footer {
+      background-color: var(--cm-blue);
+      color: #f1f5f9;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 0.85rem;
+      border-top: 3px solid var(--cm-yellow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MARCO PRINCIPAL DE PIZARRA DIGITAL -->
+  <div id="pizarra-container">
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="pizarra-header">
+      <div class="flex items-center gap-4">
+        <div class="logo-box">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s"
+            alt="Logo Colegio Montano"
+            onerror="this.src='https://placehold.co/120x52/1269A8/F7D615?text=COLEGIO+MONTANO'"
+          />
+        </div>
+        <div>
+          <span class="inline-block bg-[#A6B046] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1">
+            Primero Básico • Curso: TAC
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight">
+            Pizarra Digital Interactiva de Estudio
+          </h1>
+          <p class="text-xs sm:text-sm text-[#F7D615] font-semibold">
+            Colegio Montano • Microsoft Word, JasperActive y Certificación MOS (GMetrix)
+          </p>
+        </div>
+      </div>
+
+      <!-- BOTÓN DE PANTALLA COMPLETA -->
+      <button id="btn-fullscreen" class="btn-fullscreen" onclick="toggleFullScreen()" title="Ampliar pizarra a pantalla completa">
+        <span id="fs-icon">⛶</span>
+        <span id="fs-text">Pantalla completa</span>
+      </button>
+    </header>
+
+    <!-- NAVEGACIÓN PRINCIPAL: 4 PESTAÑAS POR UNIDAD -->
+    <nav class="unit-tabs-bar" aria-label="Unidades del curso">
+      <button class="unit-tab active" data-unit="u1" onclick="selectUnit('u1')">
+        <span>Unidad I: Microsoft Word</span>
+        <span class="unit-badge">Fundamentos y Diseño</span>
+      </button>
+      <button class="unit-tab" data-unit="u2" onclick="selectUnit('u2')">
+        <span>Unidad II: JasperActive (Lecciones 1–4)</span>
+        <span class="unit-badge">Edición e Impresión</span>
+      </button>
+      <button class="unit-tab" data-unit="u3" onclick="selectUnit('u3')">
+        <span>Unidad III: JasperActive (Lecciones 5–8)</span>
+        <span class="unit-badge">Elementos Avanzados</span>
+      </button>
+      <button class="unit-tab" data-unit="u4" onclick="selectUnit('u4')">
+        <span>Unidad IV: Repaso General y Certificación</span>
+        <span class="unit-badge">Simulador GMetrix</span>
+      </button>
+    </nav>
+
+    <!-- NAVEGACIÓN SECUNDARIA: SECCIONES PEDAGÓGICAS -->
+    <nav class="section-tabs-bar" aria-label="Secciones de la unidad">
+      <button class="section-tab active" data-sec="teoria" onclick="selectSection('teoria')">📖 Teoría</button>
+      <button class="section-tab" data-sec="ejemplos" onclick="selectSection('ejemplos')">💡 Ejemplos Resueltos (15)</button>
+      <button class="section-tab" data-sec="ejercicios" onclick="selectSection('ejercicios')">✍️ Ejercicios Prácticos (15)</button>
+      <button class="section-tab" data-sec="reflexion" onclick="selectSection('reflexion')">🧠 Reflexión Crítica</button>
+      <button class="section-tab" data-sec="evaluacion" onclick="selectSection('evaluacion')">✅ Evaluación Formativa</button>
+    </nav>
+
+    <!-- LIENZO DINÁMICO DE CONTENIDO -->
+    <main id="pizarra-content" class="pizarra-body">
+      <!-- Renderizado dinámico mediante JavaScript -->
+    </main>
+
+    <!-- PIE DE PIZARRA -->
+    <footer class="pizarra-footer">
+      <strong>Colegio Montano</strong> — Guía Interactiva de TAC (1° Básico) • Optimizada para Canvas Education
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       BASE DE DATOS PEDAGÓGICA Y LÓGICA DE INTERACTIVIDAD
+       ========================================================================== -->
+  <script>
+    // Estado actual de navegación
+    let currentUnit = 'u1';
+    let currentSection = 'teoria';
+
+    // Función para alternar Pantalla Completa (Fullscreen API)
+    function toggleFullScreen() {
+      const container = document.getElementById('pizarra-container');
+      try {
+        if (!document.fullscreenElement) {
+          if (container.requestFullscreen) {
+            container.requestFullscreen();
+          } else if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+      } catch (err) {
+        console.warn("No se pudo cambiar el modo de pantalla completa:", err);
+      }
+    }
+
+    // Escuchar cambios de estado en Fullscreen para actualizar etiqueta del botón
+    document.addEventListener('fullscreenchange', () => {
+      const fsText = document.getElementById('fs-text');
+      const fsIcon = document.getElementById('fs-icon');
+      if (document.fullscreenElement) {
+        fsText.textContent = 'Salir de pantalla completa';
+        fsIcon.textContent = '✕';
+      } else {
+        fsText.textContent = 'Pantalla completa';
+        fsIcon.textContent = '⛶';
+      }
+    });
+
+    // Alternar visibilidad de soluciones ocultas
+    function toggleSolution(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const isVisible = box.classList.toggle('visible');
+      btn.classList.toggle('active', isVisible);
+      btn.innerHTML = isVisible ? '🙈 Ocultar solución' : '👁️ Mostrar solución';
+    }
+
+    // Seleccionar Unidad
+    function selectUnit(unitKey) {
+      currentUnit = unitKey;
+      document.querySelectorAll('.unit-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.unit === unitKey);
+      });
+      renderContent();
+    }
+
+    // Seleccionar Sección
+    function selectSection(secKey) {
+      currentSection = secKey;
+      document.querySelectorAll('.section-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.sec === secKey);
+      });
+      renderContent();
+    }
+
+    // ==========================================================================
+    // CONTENIDO COMPLETO DE LAS 4 UNIDADES (1° BÁSICO - TAC - COLEGIO MONTANO)
+    // ==========================================================================
+    const curriculumData = {
+      /* ======================================================================
+         UNIDAD I: MICROSOFT WORD — FUNDAMENTOS Y DISEÑO
+         ====================================================================== */
+      u1: {
+        title: "Unidad I: Microsoft Word — Fundamentos y Diseño",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Pantalla Principal, Formato, Página y Elementos Decorativos (Temas 1–3)</span>
+              <span class="level-pill level-basico">Interfaz y Maquetación</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🖥️ 1. Pantalla Principal y Formato</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Ventana de Word y Cinta de Opciones:</strong> Organizada en pestañas (<em>Inicio, Insertar, Diseño, Disposición</em>), grupos y comandos. Incluye barra de herramientas de acceso rápido, regla y barra de estado.</li>
+                  <li><strong>Formato de fuente:</strong> Tipo de letra (Calibri, Aptos, Arial), tamaño en puntos (pt), color de fuente y color de resaltado.</li>
+                  <li><strong>Estilos de énfasis y caja:</strong> Negrita (<span class="cmd-path">Ctrl + N</span>), Cursiva (<span class="cmd-path">Ctrl + K</span>), Subrayado (<span class="cmd-path">Ctrl + S</span>) y cambio entre <em>MAYÚSCULAS / minúsculas / Tipo oración</em>.</li>
+                  <li><strong>Alineación y guardado:</strong> Izquierda, Centrada, Derecha y Justificada; guardado estándar en formato <code>.docx</code> (<span class="cmd-path">Ctrl + G</span>).</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📄 2. Configuración de Página</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Márgenes personalizados:</strong> Espacio en blanco alrededor del borde de la hoja (Superior, Inferior, Izquierdo, Derecho). Se ajustan desde <span class="cmd-path">Disposición &gt; Márgenes &gt; Márgenes personalizados</span>.</li>
+                  <li><strong>Orientación de página:</strong> <em>Vertical</em> (documentos formales, cartas) u <em>Horizontal</em> (trípticos, tablas anchas, diplomas).</li>
+                  <li><strong>Tamaño de papel:</strong> Carta (8.5" x 11"), Oficio / Legal, A4 o dimensiones personalizadas.</li>
+                  <li><strong>Cuadros de diálogo:</strong> El iniciador de cuadro de diálogo (pequeña flecha en la esquina inferior derecha de cada grupo) abre opciones avanzadas exactas.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🎨 3. WordArt, Viñetas y Columnas</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>WordArt:</strong> Texto decorativo con sombras, reflejos, iluminado y transformaciones desde <span class="cmd-path">Insertar &gt; Texto &gt; WordArt</span>.</li>
+                  <li><strong>Símbolos de viñetas:</strong> Listas desordenadas personalizadas usando símbolos especiales (Wingdings) o imágenes pequeñas.</li>
+                  <li><strong>Distribución en columnas y líneas divisorias:</strong> Dividir texto estilo periódico (2, 3 o más columnas) activando la casilla <em>"Línea entre columnas"</em> en <span class="cmd-path">Disposición &gt; Columnas &gt; Más columnas</span>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Interlineado, Imágenes, Tablas Avanzadas, Organigramas y Bordes (Temas 4–6)</span>
+              <span class="level-pill level-intermedio">Diseño Estructural</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📏 4. Interlineado y Pie de Página</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Espaciado entre líneas:</strong> Controla la distancia vertical entre renglones (1.0 sencillo, 1.15 estándar, 1.5 o 2.0 doble) y el espaciado <em>Anterior / Posterior</em> entre párrafos.</li>
+                  <li><strong>Encabezados y pies de página:</strong> Áreas superior e inferior que se repiten automáticamente en cada página para colocar títulos, logotipos o numeración de página.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🖼️ 5. Imágenes, Letra Capital y Tablas</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Inserción de imágenes y ajuste de texto:</strong> <em>En línea con el texto, Cuadrado, Estrecho, Detrás del texto, Delante del texto</em>.</li>
+                  <li><strong>Letra Capital:</strong> Letra inicial grande al comienzo de un párrafo (<span class="cmd-path">Insertar &gt; Texto &gt; Letra capital</span>), en texto o en margen.</li>
+                  <li><strong>Tablas básicas y combinación:</strong> Creación por cuadrícula, aplicación de <em>Estilos de tabla</em> y unión de varias celdas en una sola (<em>Combinar celdas</em>) para encabezados.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📊 6. Tablas Avanzadas, Organigramas y Bordes</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Dividir celdas e insertar/eliminar filas y columnas:</strong> Estructuración precisa de datos mediante las pestañas contextuales <em>Diseño de tabla</em> y <em>Disposición</em>.</li>
+                  <li><strong>Organigramas SmartArt:</strong> Diagramas jerárquicos (<span class="cmd-path">Insertar &gt; SmartArt &gt; Jerarquía</span>) para representar directivas o clasificaciones.</li>
+                  <li><strong>Bordes de página y marcas de agua:</strong> Marcos decorativos alrededor de toda la hoja y <em>Marcas de agua</em> semitransparentes (texto como "BORRADOR" o logotipo institucional) desde la pestaña <span class="cmd-path">Diseño</span>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Formato y Caja): Tienes un título escrito en minúsculas: <code>"historia de la computación"</code>. ¿Cómo lo conviertes a MAYÚSCULAS sin volver a escribirlo?', a: 'Seleccionas el texto, vas a <span class="cmd-path">Inicio &gt; Fuente &gt; Cambiar mayúsculas y minúsculas (Aa)</span> y eliges <strong>MAYÚSCULAS</strong> (o usas el atajo <span class="cmd-path">Shift + F3</span>).' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Configuración de Página): ¿Cómo cambias la orientación de un documento de Vertical a Horizontal?', a: 'Ve a la pestaña <span class="cmd-path">Disposición &gt; Configurar página &gt; Orientación</span> y selecciona <strong>Horizontal</strong>.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Interlineado): Configura un párrafo con interlineado de 1.5 líneas para facilitar su lectura.', a: 'Selecciona el párrafo → <span class="cmd-path">Inicio &gt; Párrafo &gt; Espaciado entre líneas y párrafos</span> → elige <strong>1.5</strong> (o presiona <span class="cmd-path">Ctrl + 5</span>).' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Insertar Letra Capital): Crea una letra capital que ocupe 3 líneas dentro del primer párrafo de un artículo.', a: 'Haz clic dentro del párrafo → <span class="cmd-path">Insertar &gt; Grupo Texto &gt; Agregar una letra capital &gt; En texto</span>.' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Guardado de Documento): ¿Cuál es la extensión nativa de los documentos creados en versiones modernas de Microsoft Word?', a: 'La extensión nativa es <strong><code>.docx</code></strong> (Documento de Word basado en XML).' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Columnas con Línea Divisoria): Divide el cuerpo de un boletín informativo en 3 columnas con una línea vertical separadora entre ellas.', a: '1. Selecciona solo el texto del cuerpo.<br>2. Ve a <span class="cmd-path">Disposición &gt; Columnas &gt; Más columnas...</span><br>3. Elige <strong>Tres</strong> y marca la casilla <strong>Línea entre columnas</strong> → Aceptar.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Encabezado y Pie de Página): Inserta el nombre "Colegio Montano" en el encabezado y el número de página centrado en el pie.', a: '1. <span class="cmd-path">Insertar &gt; Encabezado</span> → escribe "Colegio Montano".<br>2. Sin salir de la vista, clic en <span class="cmd-path">Pie de página &gt; Número de página &gt; Final de página &gt; Número sin formato 2 (centrado)</span> → Cerrar encabezado y pie.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Combinar Celdas en Tablas): Tienes una tabla de 4 columnas y necesitas que la primera fila sea un único título centrado que abarque todo el ancho.', a: 'Selecciona las 4 celdas de la primera fila → pestaña contextual <span class="cmd-path">Disposición (de tabla) &gt; Combinar celdas</span> → centra el texto.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Viñetas con Símbolos Personalizados): Crea una lista utilizando un símbolo de estrella o flecha en lugar del punto negro tradicional.', a: 'Selecciona la lista → clic en la flecha junto a <span class="cmd-path">Viñetas &gt; Definir nueva viñeta... &gt; Símbolo</span> → elige la fuente <em>Wingdings</em> y selecciona el ícono deseado.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Marca de Agua de Texto): Coloca la palabra "CONFIDENCIAL" en diagonal y semitransparente detrás del texto de todo el documento.', a: 'Ve a <span class="cmd-path">Diseño &gt; Fondo de página &gt; Marca de agua &gt; Marcas de agua personalizadas...</span> → selecciona <em>Marca de agua de texto</em>, escribe "CONFIDENCIAL", elige distribución <em>Diagonal</em> y acepta.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Organigrama SmartArt): Crea un organigrama jerárquico donde "Dirección" tenga debajo a "Coordinación Académica" y "Coordinación Administrativa", y debajo de Académica esté "Docentes".', a: '1. <span class="cmd-path">Insertar &gt; SmartArt &gt; Jerarquía &gt; Organigrama</span>.<br>2. En el panel de texto, escribe "Dirección" en el primer nivel.<br>3. En el segundo nivel escribe las dos coordinaciones.<br>4. Ubícate bajo "Coordinación Académica", presiona Enter y luego la tecla <span class="cmd-path">Tab</span> (o <em>Disminuir nivel</em>) para subordinar "Docentes".' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Dividir Celdas y Ajuste Avanzado): En una tabla de horarios, una celda de la columna "Viernes" debe dividirse en 2 subcolumnas (Teoría y Laboratorio) sin afectar el resto de filas.', a: 'Haz clic únicamente dentro de esa celda → <span class="cmd-path">Disposición (de tabla) &gt; Dividir celdas</span> → indica <strong>Número de columnas: 2</strong> y <strong>Número de filas: 1</strong> → Aceptar.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Márgenes Personalizados + Bordes de Página): Configura márgenes exactos de 2.5 cm en los cuatro lados y aplica un borde de página tipo cuadro de color azul <code>#1269A8</code> con grosor de 3 pt.', a: '1. <span class="cmd-path">Disposición &gt; Márgenes &gt; Márgenes personalizados</span> → escribe <code>2.5 cm</code> en Superior, Inferior, Izquierdo y Derecho.<br>2. <span class="cmd-path">Diseño &gt; Bordes de página</span> → Valor: <strong>Cuadro</strong>, Color: <strong>Azul</strong>, Ancho: <strong>3 pto</strong> → Aplicar a: <em>Todo el documento</em>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Composición Revista: WordArt + Imagen Cuadrada + Letra Capital): Describe el orden correcto para maquetar la portada de una revista escolar sin que los elementos se desordenen.', a: '1. Insertar título principal con <strong>WordArt</strong> centrado en la parte superior.<br>2. Aplicar <strong>Letra Capital</strong> al primer párrafo.<br>3. Insertar la imagen y cambiar su <em>Ajuste de texto</em> a <strong>Cuadrado</strong> o <strong>Estrecho</strong> para que el párrafo rodee limpiamente la fotografía.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Marca de Agua de Imagen Institucional): Inserta el escudo del Colegio Montano como marca de agua centrada y decolorada en todas las hojas.', a: '<span class="cmd-path">Diseño &gt; Marca de agua &gt; Marcas de agua personalizadas &gt; Marca de agua de imagen &gt; Seleccionar imagen</span> → marca la casilla <strong>Decolorar</strong> para que no dificulte la lectura del texto frontal.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: Menciona los 4 tipos de alineación de párrafo disponibles en la pestaña Inicio de Word.', a: '<strong>Alinear a la izquierda, Centrar, Alinear a la derecha y Justificar</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: ¿En qué pestaña de la Cinta de Opciones encuentras las herramientas <em>Márgenes, Orientación, Tamaño y Columnas</em>?', a: 'En la pestaña <strong>Disposición</strong> (llamada <em>Formato</em> en versiones anteriores).' },
+          { nivel: 'Básico', q: 'Ejercicio 3: ¿Qué diferencia visual existe entre aplicar <em>Color de fuente</em> y <em>Color de resaltado de texto</em>?', a: '<strong>Color de fuente</strong> cambia el color de las letras mismas; <strong>Color de resaltado</strong> pinta un fondo fluorescente detrás del texto como un marcador.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Cuál es la ruta para insertar un texto decorativo WordArt?', a: '<span class="cmd-path">Insertar &gt; Grupo Texto &gt; WordArt</span>.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Para qué sirve el botón con una pequeña flecha diagonal en la esquina inferior derecha de los grupos de la Cinta de Opciones?', a: 'Abre el <strong>cuadro de diálogo</strong> completo con todas las configuraciones avanzadas de ese grupo (por ejemplo, configurar medidas exactas de párrafo o página).' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Explica los pasos para agregar una fila nueva debajo de la última fila de una tabla existente.', a: 'Coloca el cursor en la última celda de la derecha y presiona la tecla <strong>Tab</strong>, o ve a <span class="cmd-path">Disposición (de tabla) &gt; Insertar debajo</span>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Si insertas una imagen en Word y no puedes arrastrarla libremente con el mouse por la hoja, ¿qué ajuste de texto tiene por defecto y a cuál debes cambiarlo?', a: 'Por defecto tiene <strong>En línea con el texto</strong> (se comporta como una letra gigante). Debes cambiarlo a <strong>Cuadrado, Estrecho o Delante del texto</strong> desde <em>Opciones de diseño</em>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: ¿En qué pestaña se encuentran tanto los <em>Bordes de página</em> como las <em>Marcas de agua</em>?', a: 'En la pestaña <strong>Diseño</strong> (grupo <em>Fondo de página</em>).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: Tienes un texto dividido en 2 columnas, pero la segunda columna empieza demasiado abajo. ¿Cómo fuerzas a que el texto pase inmediatamente a la segunda columna?', a: 'Ubicando el cursor donde quieres cortar y yendo a <span class="cmd-path">Disposición &gt; Saltos &gt; Salto de columna</span>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: ¿Qué ocurre cuando haces doble clic en el borde superior o inferior de una hoja de Word?', a: 'Se abre automáticamente el modo de edición de <strong>Encabezado y Pie de página</strong> y aparece la pestaña contextual correspondiente.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Diseña la estructura de una tabla de 5 columnas x 4 filas donde la fila 1 esté combinada para el título "CALIFICACIONES 1° BÁSICO" y la celda de la fila 4 columna 5 esté dividida en 2.', a: '1. <span class="cmd-path">Insertar &gt; Tabla &gt; 5x4</span>.<br>2. Seleccionar fila 1 completa → <span class="cmd-path">Disposición &gt; Combinar celdas</span>.<br>3. Clic en celda (4,5) → <span class="cmd-path">Disposición &gt; Dividir celdas &gt; 2 columnas, 1 fila</span>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: En un SmartArt de tipo Organigrama, ¿qué diferencia hay entre agregar una forma <em>"Debajo"</em> y agregar una forma <em>"Asistente"</em>?', a: '<strong>Debajo</strong> crea un subordinado directo en el siguiente nivel jerárquico; <strong>Asistente</strong> crea una caja lateral intermedia conectada por una línea en ángulo recto antes del siguiente nivel.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Un documento tiene márgenes muy estrechos (0.5 cm) y al imprimirlo se corta el borde decorativo de la página. ¿Cómo se soluciona en el cuadro de diálogo Bordes y sombreado?', a: 'En <span class="cmd-path">Bordes de página &gt; Opciones...</span>, cambiar <em>Medir desde: Borde de página</em> a <strong>Texto</strong> (o reducir los puntos de distancia desde el borde).' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Si aplicas 3 columnas en un documento sin seleccionar ningún texto previamente, ¿qué le ocurre al título principal de la hoja?', a: 'El título también se comprime dentro de la primera columna. Para evitarlo, primero se escribe el título, se presiona Enter, se selecciona <strong>únicamente</strong> el texto del cuerpo y luego se aplican las 3 columnas.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Describe cómo crear una marca de agua de texto personalizada con tu nombre completo, fuente Verdana, color azul y disposición horizontal.', a: '<span class="cmd-path">Diseño &gt; Marca de agua &gt; Marcas de agua personalizadas &gt; Marca de agua de texto</span> → Texto: [Nombre completo], Fuente: Verdana, Color: Azul, Distribución: Horizontal → Aplicar y Cerrar.' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad I</span>
+              <span class="level-pill level-avanzado">Diseño Editorial y Comunicación</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Por qué es mejor configurar el interlineado y espaciado entre párrafos desde las herramientas de Word en lugar de presionar la tecla "Enter" varias veces para dejar espacios en blanco?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en qué pasa cuando agregas un párrafo nuevo arriba y todos los "Enter" vacíos empujan el texto hacia abajo desordenando las páginas.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿En qué situaciones académicas o empresariales conviene presentar información en una <strong>tabla</strong> frente a presentarla en un <strong>organigrama SmartArt</strong>?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿Cómo influye la elección de márgenes, alineación justificada y marca de agua en la credibilidad y presentación profesional de un informe escolar?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Qué función cumple la herramienta "Letra Capital" y en qué pestaña se ubica?', a: 'Amplía la primera letra de un párrafo para darle un estilo editorial de revista o libro. Se ubica en <span class="cmd-path">Insertar &gt; Grupo Texto &gt; Letra capital</span>.' },
+          { q: 'Pregunta 2: ¿Cómo se agrega una línea vertical entre columnas en Microsoft Word?', a: 'En <span class="cmd-path">Disposición &gt; Columnas &gt; Más columnas</span>, activando la casilla <strong>"Línea entre columnas"</strong>.' },
+          { q: 'Pregunta 3: Explica la diferencia entre "Combinar celdas" y "Dividir celdas" en una tabla.', a: '<strong>Combinar celdas</strong> une dos o más celdas seleccionadas en una sola celda más grande; <strong>Dividir celdas</strong> fragmenta una celda individual en varias filas o columnas internas.' },
+          { q: 'Pregunta 4: ¿Dónde se configuran los márgenes personalizados y la orientación de página?', a: 'En la pestaña <span class="cmd-path">Disposición &gt; Grupo Configurar página</span>.' },
+          { q: 'Pregunta 5: ¿Para qué se utilizan los encabezados y pies de página en documentos extensos?', a: 'Para mostrar información institucional constante (título del trabajo, nombre del colegio, fecha o número de página) automáticamente en todas las hojas sin tener que escribirla manualmente en cada página.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD II: JASPERACTIVE (LECCIONES 1–4) — EDICIÓN E IMPRESIÓN
+         ====================================================================== */
+      u2: {
+        title: "Unidad II: JasperActive (Lecciones 1–4) — Edición e Impresión",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Lección 1: Introducción y Lección 2: Manipular Texto</span>
+              <span class="level-pill level-basico">Navegación y Edición</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🧭 Lección 1: Introducción</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Desplazarse en el documento:</strong> Uso de barras de desplazamiento, rueda del mouse, teclado (<span class="cmd-path">Ctrl + Inicio</span> al principio, <span class="cmd-path">Ctrl + Fin</span> al final), cuadro <em>Ir a</em> (<span class="cmd-path">Ctrl + I / F5</span>) y el <em>Panel de navegación</em> (<span class="cmd-path">Ctrl + B</span>).</li>
+                  <li><strong>Trabajar, abrir y guardar documentos:</strong> Crear documentos en blanco o desde plantillas, abrir archivos existentes (<span class="cmd-path">Ctrl + A</span>), <em>Guardar</em> vs <em>Guardar como</em> (cambiar nombre, ubicación o formato como PDF).</li>
+                  <li><strong>Cambio de vistas del documento:</strong> <em>Modo de lectura, Diseño de impresión</em> (vista estándar), <em>Diseño web, Esquema</em> y <em>Borrador</em> desde la pestaña <span class="cmd-path">Vista</span> o la barra de estado inferior.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">✂️ Lección 2: Manipular Texto</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Selección y edición de texto:</strong> Doble clic selecciona una palabra; triple clic selecciona un párrafo; clic en el margen izquierdo selecciona una línea; <span class="cmd-path">Ctrl + E</span> selecciona todo el documento.</li>
+                  <li><strong>Usar Cortar, Copiar y Pegar:</strong> Uso del Portapapeles de Office (<span class="cmd-path">Ctrl + X</span> Cortar, <span class="cmd-path">Ctrl + C</span> Copiar, <span class="cmd-path">Ctrl + V</span> Pegar) y opciones de pegado (<em>Mantener formato de origen, Combinar formato, Conservar solo texto</em>).</li>
+                  <li><strong>Buscar y reemplazar texto:</strong> Localizar palabras rápidamente (<span class="cmd-path">Ctrl + B</span>) y sustituirlas masivamente (<span class="cmd-path">Ctrl + L</span>) incluyendo opciones avanzadas como <em>Coincidir mayúsculas y minúsculas</em> o <em>Solo palabras completas</em>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Lección 3: Formato de Texto y Párrafos y Lección 4: Formato para Impresión</span>
+              <span class="level-pill level-intermedio">Estilos, Tabulaciones e Impresión</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔤 Lección 3: Formato de Texto y Párrafos</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Formato de caracteres y espaciado:</strong> Efectos de texto, espaciado entre caracteres (expandido/comprimido) y sangrías (izquierda, derecha, <em>primera línea</em> y <em>sangría francesa</em>).</li>
+                  <li><strong>Establecer tabulaciones:</strong> Marcas en la regla horizontal para alinear columnas de datos sin usar tablas: <em>Izquierda, Centrada, Derecha, Decimal</em> y <em>Barra</em>, con caracteres de relleno (puntos, guiones).</li>
+                  <li><strong>Copiar formato y aplicar estilos:</strong> La brocha <em>Copiar formato</em> (<span class="cmd-path">Ctrl + Shift + C</span> / <span class="cmd-path">V</span>; doble clic para aplicar varias veces) y la galería de <em>Estilos rápidos</em> (Título 1, Título 2, Normal).</li>
+                  <li><strong>Organizar información de lista:</strong> Listas numeradas, viñetas y <em>listas multinivel</em> (aumentar/disminuir sangría con <span class="cmd-path">Tab</span> y <span class="cmd-path">Shift + Tab</span>).</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🖨️ Lección 4: Formato para Impresión</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Configuración de página y saltos:</strong> <em>Salto de página</em> (<span class="cmd-path">Ctrl + Enter</span>) vs <em>Saltos de sección</em> (Página siguiente, Continua) para tener distintas orientaciones o encabezados en un mismo archivo.</li>
+                  <li><strong>Columnas, encabezados y pies:</strong> Activar <em>"Primera página diferente"</em> (para que la portada no lleve encabezado) o <em>"Páginas pares e impares diferentes"</em> (estilo libro).</li>
+                  <li><strong>Fondos de documento:</strong> <em>Color de página</em> (visible en pantalla y exportación digital), bordes de página y marcas de agua.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Vistas del Documento): ¿Qué vista de Word muestra exactamente cómo quedará el documento impreso en papel, incluyendo márgenes y encabezados?', a: 'La vista <strong>Diseño de impresión</strong> (ubicada en <span class="cmd-path">Vista &gt; Vistas</span>).' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Selección Rápida): ¿Cómo seleccionas un párrafo completo usando únicamente el mouse?', a: 'Haciendo <strong>triple clic</strong> rápido sobre cualquier palabra dentro del párrafo (o doble clic en el margen izquierdo junto al párrafo).' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Pegado Especial): Copiaste un texto de una página web con letra gigante y fondo gris, pero quieres pegarlo adoptando exactamente el formato de tu documento de Word. ¿Qué opción de pegado usas?', a: 'Clic derecho → <strong>Conservar solo texto (A)</strong> (elimina todo el formato externo y adapta el texto al estilo del párrafo destino).' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Guardar como PDF): ¿Cómo exportas un archivo de Word a formato PDF para enviarlo sin que se modifique su diseño?', a: '<span class="cmd-path">Archivo &gt; Guardar como</span> (o <em>Exportar</em>) → en <em>Tipo</em> seleccionar <strong>PDF (*.pdf)</strong> → Guardar.' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Salto de Página): ¿Qué combinación de teclas inserta un salto de página inmediato sin necesidad de presionar Enter varias veces?', a: '<span class="cmd-path">Ctrl + Enter</span> (o <span class="cmd-path">Insertar &gt; Salto de página</span>).' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Buscar y Reemplazar Preciso): En un informe aparece 20 veces la palabra "tecno" (y también "tecnología"). Quieres reemplazar SOLO la palabra exacta "tecno" por "TAC" sin dañar "tecnología". ¿Cómo lo configuras?', a: 'Presiona <span class="cmd-path">Ctrl + L</span> → clic en <strong>Más &gt;&gt;</strong> → marca la casilla <strong>"Solo palabras completas"</strong> → Buscar: <code>tecno</code>, Reemplazar con: <code>TAC</code> → Reemplazar todos.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Copiar Formato Múltiple): Necesitas aplicar el mismo formato (negrita, azul 14pt) a 6 subtítulos dispersos en el documento usando Copiar formato una sola vez.', a: 'Selecciona el primer subtítulo formateado → haz <strong>doble clic</strong> sobre el ícono de la brocha <strong>Copiar formato</strong> → haz clic sobre cada uno de los 6 subtítulos → presiona <span class="cmd-path">Esc</span> para desactivar la brocha.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Tabulación Decimal con Relleno): En un menú de precios quieres alinear cantidades como <code>12.50</code> y <code>145.00</code> por su punto decimal a los 12 cm con puntos guía (.......).', a: '1. <span class="cmd-path">Inicio &gt; Párrafo (cuadro de diálogo) &gt; Tabulaciones...</span><br>2. Posición: <code>12 cm</code>, Alineación: <strong>Decimal</strong>, Relleno: <strong>2 (.......)</strong> → Establecer → Aceptar.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Portada sin Encabezado): Ya colocaste un encabezado en tu documento, pero la página 1 es una portada y no debe mostrarlo. ¿Qué opción activas?', a: 'Doble clic en el encabezado → pestaña contextual <span class="cmd-path">Encabezado y pie de página &gt; Opciones</span> → marcar <strong>"Primera página diferente"</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Lista Multinivel): En una lista numerada tienes "1. Hardware" y debajo escribes "Monitor". ¿Cómo conviertes "Monitor" en el subnivel "1.1" o "a)"?', a: 'Coloca el cursor al inicio de "Monitor" y presiona la tecla <strong>Tab</strong> (o clic en el botón <em>Aumentar sangría</em>).' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Salto de Sección para Orientación Mixta): Tienes un documento de 5 páginas verticales, pero la página 3 contiene un mapa ancho y debe ser Horizontal sin cambiar las demás. ¿Cómo se logra en JasperActive?', a: '1. Al final de la página 2 insertar <span class="cmd-path">Disposición &gt; Saltos &gt; Saltos de sección: Página siguiente</span>.<br>2. Al final de la página 3 insertar otro <strong>Salto de sección: Página siguiente</strong>.<br>3. Ubicarse en la página 3 y cambiar <span class="cmd-path">Orientación &gt; Horizontal</span> (solo afectará a la sección 2).' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Sangría Francesa para Bibliografía): Configura un párrafo de referencia bibliográfica en formato APA con sangría francesa de 1.27 cm.', a: 'Selecciona el párrafo → abre cuadro de diálogo <span class="cmd-path">Párrafo</span> → en <em>Sangría &gt; Especial</em> elige <strong>Francesa</strong> y en <em>En:</em> escribe <code>1.27 cm</code> → Aceptar.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Estilos Rápidos y Panel de Navegación): ¿Por qué aplicar los estilos integrados <em>Título 1</em> y <em>Título 2</em> permite navegar instantáneamente por un documento de 40 páginas?', a: 'Porque Word reconoce automáticamente los estilos de título y los enlista en el <strong>Panel de navegación (<span class="cmd-path">Ctrl + B</span> &gt; pestaña Títulos)</strong>, permitiendo saltar a cualquier sección con un clic y reorganizar capítulos arrastrándolos.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Impresión de Color de Página): Aplicaste un <em>Color de página</em> azul claro desde la pestaña Diseño, pero al presionar <span class="cmd-path">Ctrl + P</span> la vista previa sale en blanco. ¿Cómo activas la impresión de colores de fondo?', a: 'Ve a <span class="cmd-path">Archivo &gt; Opciones &gt; Mostrar</span> → en <em>Opciones de impresión</em> marca <strong>"Imprimir colores e imágenes de fondo"</strong>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Portapapeles de Office Múltiple): Necesitas copiar 3 definiciones distintas de diferentes páginas y pegarlas juntas al final del documento en un orden específico.', a: 'Abre el panel del <strong>Portapapeles</strong> haciendo clic en el iniciador del grupo <em>Portapapeles</em> (pestaña Inicio). Copia cada uno de los 3 fragmentos (se almacenarán hasta 24 elementos) y luego haz clic en cada uno en el orden deseado para pegarlos.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: Escribe el atajo de teclado para: (a) Cortar, (b) Copiar, (c) Pegar, (d) Seleccionar todo.', a: '(a) <span class="cmd-path">Ctrl + X</span>, (b) <span class="cmd-path">Ctrl + C</span>, (c) <span class="cmd-path">Ctrl + V</span>, (d) <span class="cmd-path">Ctrl + E</span>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: ¿Qué tecla se presiona para mover el cursor rápidamente hasta el inicio absoluto de un documento largo?', a: '<span class="cmd-path">Ctrl + Inicio</span>.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: Menciona 3 vistas del documento disponibles en la pestaña <em>Vista</em> de Word.', a: '<strong>Modo de lectura, Diseño de impresión, Diseño web, Esquema y Borrador</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Cuál es la diferencia entre <em>Guardar</em> y <em>Guardar como</em>?', a: '<strong>Guardar</strong> actualiza los cambios en el archivo actual con su mismo nombre y ubicación; <strong>Guardar como</strong> permite crear una copia nueva cambiando el nombre, la carpeta o el tipo de archivo (ej. PDF).' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Para qué sirve la herramienta <em>Copiar formato</em> (ícono de brocha)?', a: 'Copia todas las propiedades visuales de un texto o párrafo (fuente, tamaño, color, negrita, sangría) y las aplica idénticas sobre otro texto seleccionado.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Explica la diferencia entre una <em>Sangría de primera línea</em> y una <em>Sangría francesa</em>.', a: 'En la <strong>sangría de primera línea</strong>, solo la primera línea del párrafo se desplaza a la derecha; en la <strong>sangría francesa</strong>, la primera línea queda en el margen y todas las líneas siguientes del párrafo se desplazan a la derecha.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: ¿Qué tipo de tabulación se debe usar si se quiere que una columna de nombres quede centrada exactamente bajo la marca de los 8 cm en la regla?', a: 'Una <strong>Tabulación Centrada (⊥)</strong> ubicada en los 8 cm.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: En la herramienta <em>Buscar y reemplazar</em>, ¿para qué sirve activar la opción "Coincidir mayúsculas y minúsculas"?', a: 'Para que Word distinga entre mayúsculas y minúsculas (por ejemplo, buscar "Sol" como astro sin modificar la palabra "sol" en minúsculas).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: ¿Cómo puedes mostrar los caracteres ocultos de formato (espacios como puntos <code>·</code>, tabulaciones como flechas <code>→</code> y saltos de párrafo <code>¶</code>)?', a: 'Activando el botón <strong>Mostrar todo (¶)</strong> en <span class="cmd-path">Inicio &gt; Párrafo</span> (o presionando <span class="cmd-path">Ctrl + *</span>).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: Si quieres que las páginas impares lleven el título del libro en el encabezado y las páginas pares lleven el nombre del capítulo, ¿qué casilla debes activar?', a: 'La casilla <strong>"Páginas pares e impares diferentes"</strong> en la pestaña contextual de Encabezado y pie de página.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Un estudiante quiere que la Sección 2 tenga un pie de página distinto al de la Sección 1, pero al borrarlo en la Sección 2 también se borra en la Sección 1. ¿Qué botón olvidó desactivar?', a: 'Olvidó desactivar el botón <strong>"Vincular al anterior"</strong> en la pestaña contextual <em>Encabezado y pie de página</em> antes de editar la Sección 2.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Describe los pasos para cambiar el color y el tamaño de fuente de todos los títulos que usan el estilo <em>Título 1</em> simultáneamente sin seleccionarlos uno por uno.', a: 'Clic derecho sobre el estilo <strong>Título 1</strong> en la galería de <span class="cmd-path">Inicio &gt; Estilos</span> → seleccionar <strong>Modificar...</strong> → cambiar fuente/color → Aceptar (todos los párrafos con ese estilo se actualizarán automáticamente).' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: ¿Qué diferencia técnica existe entre insertar un <em>Salto de página</em> y un <em>Salto de sección continuo</em>?', a: 'El <strong>Salto de página</strong> envía el texto a la siguiente hoja manteniendo las mismas propiedades de página; el <strong>Salto de sección continuo</strong> divide el documento en la misma página permitiendo cambiar el número de columnas o márgenes a mitad de hoja.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Tienes una lista multinivel donde un elemento bajó demasiado al nivel 3 (<code>1.1.1</code>) y necesitas regresarlo al nivel 2 (<code>1.2</code>). ¿Qué combinación de teclas usas?', a: '<span class="cmd-path">Shift + Tab</span> (o clic en el botón <em>Disminuir sangría</em>).' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: En el cuadro de diálogo <em>Imprimir (<span class="cmd-path">Ctrl + P</span>)</em>, un documento tiene 12 páginas, pero solo deseas imprimir las páginas 1, 4 y de la 7 a la 10. ¿Cómo lo escribes en el cuadro "Páginas"?', a: 'Se escribe separado por comas y guion para rangos: <strong><code>1, 4, 7-10</code></strong>.' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad II</span>
+              <span class="level-pill level-avanzado">Productividad en JasperActive</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Por qué en los ejercicios cronometrados de JasperActive y exámenes MOS es fundamental dominar los atajos de teclado y el botón "Mostrar todo (¶)"?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en cómo detectar saltos de sección ocultos, espacios dobles o tabulaciones mal colocadas en segundos.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Qué ventajas ofrece estructurar un documento extenso usando <strong>Estilos (Título 1, Título 2)</strong> en vez de dar formato manual (negrita y tamaño grande) a cada título?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿En qué casos elegirías alinear datos mediante <strong>tabulaciones</strong> frente a crear una tabla completa?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuál es la función del botón "Mostrar todo (¶)" en Word?', a: 'Muestra las marcas de formato no imprimibles (espacios, tabulaciones, saltos de párrafo, saltos de página y saltos de sección) para facilitar la edición y depuración del diseño.' },
+          { q: 'Pregunta 2: ¿Qué opción de encabezado/pie permite ocultar el encabezado únicamente en la portada del documento?', a: 'La opción <strong>"Primera página diferente"</strong>.' },
+          { q: 'Pregunta 3: ¿Qué tipo de salto debes insertar para cambiar la orientación de una sola página a Horizontal dentro de un documento vertical?', a: '<strong>Saltos de sección: Página siguiente</strong> (uno antes y otro después de la página que llevará orientación horizontal).' },
+          { q: 'Pregunta 4: ¿Cómo se desactiva la herramienta "Copiar formato" después de haberla activado con doble clic?', a: 'Presionando la tecla <strong>Esc</strong> o volviendo a hacer clic sobre el botón <em>Copiar formato</em>.' },
+          { q: 'Pregunta 5: ¿Para qué sirve la sangría francesa y dónde se utiliza comúnmente?', a: 'Desplaza hacia la derecha todas las líneas de un párrafo excepto la primera. Se utiliza principalmente en <strong>referencias bibliográficas</strong> y glosarios.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD III: JASPERACTIVE (LECCIONES 5–8) — ELEMENTOS AVANZADOS
+         ====================================================================== */
+      u3: {
+        title: "Unidad III: JasperActive (Lecciones 5–8) — Elementos Avanzados",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Lección 5: Distribuir Documentos y Lección 6: Usar Tablas</span>
+              <span class="level-pill level-basico">Inspección y Datos Tabulares</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📤 Lección 5: Distribuir Documentos</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Revisar y navegar con referencias:</strong> Uso de <em>Marcadores</em> (bookmarks) e <em>Hipervínculos</em> internos o externos para saltar a ubicaciones exactas del archivo.</li>
+                  <li><strong>Preparar para impresión e inspeccionar:</strong> Desde <span class="cmd-path">Archivo &gt; Información &gt; Comprobar si hay problemas</span>:
+                    <br>• <em>Inspeccionar documento:</em> Elimina metadatos ocultos o información personal.
+                    <br>• <em>Comprobar accesibilidad:</em> Verifica textos alternativos en imágenes y contraste para lectores de pantalla.
+                    <br>• <em>Comprobar compatibilidad:</em> Asegura que funciones nuevas se vean bien en versiones anteriores de Word.
+                  </li>
+                  <li><strong>Compartir documentos:</strong> Guardar en OneDrive, compartir enlace con permisos de edición o solo lectura, o proteger con contraseña.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📋 Lección 6: Usar Tablas</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Insertar, modificar y aplicar estilos:</strong> Opciones de estilo de tabla (<em>Fila de encabezado, Filas con bandas, Fila de totales</em>) y repetición automática de filas de título cuando una tabla cruza varias páginas.</li>
+                  <li><strong>Modificar celdas y ordenar datos:</strong> Ajuste de ancho/alto exacto, márgenes de celda, dirección del texto y <em>Ordenar</em> filas alfabética o numéricamente (Ascendente/Descendente).</li>
+                  <li><strong>Convertir información tabular:</strong> Convertir texto separado por comas o tabulaciones en una tabla (<span class="cmd-path">Insertar &gt; Tabla &gt; Convertir texto en tabla</span>) y viceversa (<span class="cmd-path">Disposición &gt; Convertir texto a</span>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Lección 7: Imágenes y Formas y Lección 8: Referencias y Colaboración</span>
+              <span class="level-pill level-intermedio">Gráficos 3D, Referencias y Revisión</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🧊 Lección 7: Imágenes y Formas</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Imágenes, capturas de pantalla y formas:</strong> Inserción de recortes de pantalla (<span class="cmd-path">Insertar &gt; Captura</span>), formas geométricas, flechas, llamadas, agrupación de objetos y alineación.</li>
+                  <li><strong>Usar SmartArt:</strong> Diagramas de <em>Proceso, Ciclo, Relación, Matriz</em> y conversión de listas con viñetas en gráficos SmartArt.</li>
+                  <li><strong>Insertar y dar formato a modelos 3D:</strong> Objetos tridimensionales (<span class="cmd-path">Insertar &gt; Modelos 3D</span>) que pueden rotarse 360° en cualquier eje mediante su controlador orbital central.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📚 Lección 8: Referencias y Colaboración</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Notas al pie, notas al final y citas:</strong> Desde la pestaña <span class="cmd-path">Referencias</span>:
+                    <br>• <em>Nota al pie:</em> Aparece al final de la página actual.
+                    <br>• <em>Nota al final:</em> Aparece al concluir todo el documento.
+                    <br>• <em>Citas y Bibliografía:</em> Administración de fuentes en normas APA, MLA o Chicago.
+                  </li>
+                  <li><strong>Crear tabla de contenido (Índice automático):</strong> Se genera en segundos a partir de los estilos <em>Título 1, Título 2</em> mediante <span class="cmd-path">Referencias &gt; Tabla de contenido</span> y se actualiza con un clic.</li>
+                  <li><strong>Comentarios y control de cambios:</strong> Pestaña <span class="cmd-path">Revisar</span> para agregar notas al margen (<em>Nuevo comentario</em>) y registrar cada inserción o eliminación hecha por colaboradores (<em>Control de cambios</em>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Notas al Pie vs Notas al Final): ¿En qué lugar del documento se coloca una <em>Nota al pie</em> y dónde una <em>Nota al final</em>?', a: '• <strong>Nota al pie:</strong> Se ubica en la parte inferior de la misma página donde está la referencia.<br>• <strong>Nota al final:</strong> Se ubica al terminar todo el documento (última página).' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Modelos 3D): ¿Cómo giras un Modelo 3D insertado en Word para observar su vista posterior o superior?', a: 'Haciendo clic sobre el modelo 3D y arrastrando el <strong>ícono de rotación orbital 3D</strong> que aparece en el centro del objeto.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Comentarios de Revisión): Un docente quiere dejar una sugerencia al margen de un párrafo sin modificar el texto del alumno. ¿Qué herramienta usa?', a: 'Selecciona el texto → <span class="cmd-path">Revisar &gt; Comentarios &gt; Nuevo comentario</span>.' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Ordenar Tabla): Tienes una tabla de estudiantes y deseas ordenarlos alfabéticamente de la A a la Z por su apellido.', a: 'Haz clic en la tabla → <span class="cmd-path">Disposición (de tabla) &gt; Datos &gt; Ordenar</span> → elige la columna "Apellido", Tipo: <em>Texto</em>, orden <strong>Ascendente</strong>.' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Captura de Pantalla): ¿Cómo insertas rápidamente la imagen de otra ventana abierta en tu computadora directamente dentro de Word?', a: 'Ve a <span class="cmd-path">Insertar &gt; Ilustraciones &gt; Captura</span> y selecciona la ventana disponible (o usa <em>Recorte de pantalla</em>).' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Convertir Texto en Tabla): Tienes 4 líneas de texto separadas por comas (<code>Nombre,Edad,Grado</code>) y debes convertirlas en una tabla de 3 columnas.', a: 'Selecciona las 4 líneas → <span class="cmd-path">Insertar &gt; Tabla &gt; Convertir texto en tabla...</span> → en <em>Separar texto en</em> elige <strong>Comas</strong> → Aceptar.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Tabla de Contenido Automática): Después de aplicar estilos <em>Título 1</em> y <em>Título 2</em> a tus capítulos, ¿cómo insertas el índice automático en la página 2?', a: 'Ubica el cursor en la página 2 → <span class="cmd-path">Referencias &gt; Tabla de contenido &gt; Tabla automática 1</span>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Repetir Filas de Título en Tabla Larga): Una tabla de 60 filas ocupa dos páginas y en la segunda página no se ven los encabezados de columna. ¿Cómo haces que se repitan automáticamente?', a: 'Selecciona la primera fila (encabezado) → <span class="cmd-path">Disposición (de tabla) &gt; Datos &gt; Repetir filas de título</span>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Marcador e Hipervínculo Interno): Crea un marcador llamado <code>ResumenFinal</code> en la última página y enlázalo desde la página 1.', a: '1. Selecciona el título final → <span class="cmd-path">Insertar &gt; Marcador</span> → escribe <code>ResumenFinal</code> → Agregar.<br>2. En la página 1 selecciona texto → <span class="cmd-path">Ctrl + Alt + K (Vínculo) &gt; Lugar de este documento &gt; Marcadores &gt; ResumenFinal</span>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Texto Alternativo para Accesibilidad): Agrega una descripción accesible a una fotografía para cumplir con el Comprobador de Accesibilidad.', a: 'Clic derecho sobre la imagen → <strong>Ver texto alternativo...</strong> (o <em>Editar texto alternativo</em>) → escribir una descripción clara de lo que muestra la imagen.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Control de Cambios - Aceptar y Rechazar): Recibes un documento revisado con Control de Cambios donde el editor borró una frase importante y corrigió una falta ortográfica. ¿Cómo conservas la corrección ortográfica pero recuperas la frase borrada?', a: 'Ve a <span class="cmd-path">Revisar &gt; Cambios</span>: usa los botones <strong>Siguiente</strong> para navegar entre revisiones; presiona <strong>Rechazar</strong> sobre la eliminación de la frase importante (para restaurarla) y <strong>Aceptar</strong> sobre la corrección ortográfica.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Inspeccionar Documento antes de Publicar): Antes de subir una guía oficial a internet, debes borrar propiedades ocultas del autor y comentarios resueltos. ¿Cuál es la ruta exacta?', a: '<span class="cmd-path">Archivo &gt; Información &gt; Comprobar si hay problemas &gt; Inspeccionar documento</span> → clic en <strong>Inspeccionar</strong> → en los resultados con signo de exclamación hacer clic en <strong>Quitar todo</strong>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Administración de Fuentes y Bibliografía APA): Inserta una cita de libro en formato APA y genera la bibliografía completa al final del trabajo.', a: '1. <span class="cmd-path">Referencias &gt; Citas y bibliografía &gt; Estilo: APA</span>.<br>2. Clic en <span class="cmd-path">Insertar cita &gt; Agregar nueva fuente...</span> → llenar Autor, Título, Año, Editorial.<br>3. Al final del documento: <span class="cmd-path">Bibliografía &gt; Insertar bibliografía</span>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Agrupar y Alinear Formas): Creaste un diagrama compuesto por un rectángulo, un círculo y una flecha. ¿Cómo los unes para moverlos como un solo objeto?', a: 'Mantén presionada la tecla <span class="cmd-path">Shift</span> (o <span class="cmd-path">Ctrl</span>) y haz clic en las 3 formas → pestaña contextual <span class="cmd-path">Formato de forma &gt; Organizar &gt; Agrupar &gt; Agrupar</span>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Actualizar Tabla de Contenido): Agregaste un nuevo capítulo y cambiaron los números de página. ¿Cómo actualizas la tabla de contenido existente?', a: 'Haz clic sobre la tabla de contenido → clic en <strong>Actualizar tabla...</strong> (en la esquina superior del cuadro) → selecciona <strong>"Actualizar toda la tabla"</strong> → Aceptar.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: ¿En qué pestaña de Word se insertan las <em>Notas al pie, Citas y Tabla de contenido</em>?', a: 'En la pestaña <strong>Referencias</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: ¿Qué herramienta registra con marcas de color todas las modificaciones que se realizan en un documento compartido?', a: '<strong>Control de cambios</strong> (en <span class="cmd-path">Revisar &gt; Seguimiento</span>).' },
+          { nivel: 'Básico', q: 'Ejercicio 3: ¿Qué diferencia a un <em>Modelo 3D</em> de una imagen tradicional PNG o JPG?', a: 'El Modelo 3D es un objeto tridimensional con profundidad que puede rotarse 360° desde cualquier ángulo directamente dentro de Word.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: Menciona 2 opciones de estilo que puedes activar en las herramientas de tabla para resaltar visualmente los datos.', a: '<strong>Fila de encabezado, Filas con bandas, Primera columna, Última columna o Fila de totales</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Para qué sirve un <em>Marcador (Bookmark)</em> en Word?', a: 'Marca una ubicación o selección específica dentro del documento con un nombre único para poder saltar a ella rápidamente mediante hipervínculos o el cuadro <em>Ir a</em>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Explica los pasos para convertir una tabla de 3 columnas en texto normal separado por tabulaciones.', a: 'Selecciona la tabla → <span class="cmd-path">Disposición (de tabla) &gt; Datos &gt; Convertir texto a</span> → selecciona <strong>Tabulaciones</strong> → Aceptar.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Si intentas generar una <em>Tabla de contenido automática</em> y Word muestra el mensaje "No se encontraron entradas de tabla de contenido", ¿cuál es la causa?', a: 'No se han aplicado los estilos jerárquicos integrados (<strong>Título 1, Título 2, Título 3</strong>) a los encabezados del documento.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: ¿Qué herramienta ubicada en <em>Archivo &gt; Información</em> detecta si a una imagen le falta texto alternativo para personas con discapacidad visual?', a: 'El <strong>Comprobador de accesibilidad</strong> (<span class="cmd-path">Comprobar si hay problemas &gt; Comprobar accesibilidad</span>).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: ¿Cómo puedes transformar una lista normal con viñetas de 4 pasos en un gráfico SmartArt de proceso sin volver a escribir el texto?', a: 'Copia la lista → inserta un <span class="cmd-path">SmartArt &gt; Proceso</span> → abre el <em>Panel de texto</em> del SmartArt y pega la lista ahí.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: ¿Qué diferencia existe entre <em>Eliminar un comentario</em> y <em>Resolver un comentario</em>?', a: '<strong>Resolver</strong> marca el comentario como atendido (en color atenuado) conservando el historial de conversación; <strong>Eliminar</strong> lo borra definitivamente del documento.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Una tabla contiene precios en la columna 3 (<code>150, 45, 1200, 80</code>). Si al ordenar eliges Tipo: <em>Texto</em> en lugar de <em>Número</em>, ¿por qué <code>1200</code> aparece antes que <code>45</code>?', a: 'Porque en orden alfabético de <strong>Texto</strong> se compara carácter por carácter desde la izquierda (el dígito <code>1</code> va antes que el <code>4</code>). Para ordenarlo por magnitud real debes seleccionar Tipo: <strong>Número</strong>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Describe el flujo completo para proteger un documento compartido dejando el <em>Control de cambios</em> bloqueado con contraseña para que nadie pueda apagarlo.', a: '<span class="cmd-path">Revisar &gt; Seguimiento &gt; flecha de Control de cambios &gt; Bloquear seguimiento</span> → ingresar contraseña y confirmar.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Tienes 5 formas superpuestas y una flecha quedó oculta detrás de un círculo. ¿Cómo la traes al frente sin moverla de lugar?', a: 'Selecciona la flecha → <span class="cmd-path">Formato de forma &gt; Organizar &gt; Traer adelante &gt; Traer al frente</span>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: ¿Por qué los nombres de los <em>Marcadores</em> en Word no pueden contener espacios en blanco (ej. <code>Inicio Capitulo</code> da error)?', a: 'Porque Word utiliza el nombre del marcador como un identificador interno de referencia; debe escribirse unido o con guion bajo (ej. <code>Inicio_Capitulo</code>).' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Explica la diferencia entre el <em>Comprobador de accesibilidad</em> y el <em>Comprobador de compatibilidad</em>.', a: 'El de <strong>accesibilidad</strong> garantiza que personas con discapacidades visuales o motrices puedan leer el archivo; el de <strong>compatibilidad</strong> verifica si elementos modernos (como modelos 3D o ciertos efectos) se perderán al abrirse en versiones antiguas de Word (como Word 2007/2010).' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad III</span>
+              <span class="level-pill level-avanzado">Colaboración e Integridad Académica</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Por qué el uso correcto de <strong>Citas y Bibliografía</strong> en investigaciones escolares es fundamental para respetar los derechos de autor y evitar el plagio?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en el valor del trabajo intelectual de los investigadores y cómo dar crédito fortalece tus propios argumentos.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Cómo transforman los <em>Comentarios</em> y el <em>Control de cambios</em> el trabajo en equipo cuando 4 estudiantes redactan un mismo proyecto desde diferentes computadoras?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿Por qué es una buena práctica ejecutar el <em>Inspector de documento</em> antes de compartir un archivo confidencial fuera del colegio?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Qué requisito indispensable debe cumplir un documento para generar una Tabla de contenido automática?', a: 'Los títulos y subtítulos del documento deben tener aplicados los estilos jerárquicos integrados de Word (<strong>Título 1, Título 2, Título 3</strong>).' },
+          { q: 'Pregunta 2: ¿Cuál es la diferencia entre una Nota al pie y una Nota al final?', a: 'La <strong>Nota al pie</strong> se inserta al final de la misma página donde aparece el llamado; la <strong>Nota al final</strong> se agrupa al final de todo el documento o sección.' },
+          { q: 'Pregunta 3: ¿Qué herramienta permite revisar y aceptar o rechazar modificaciones hechas por otros usuarios en un documento?', a: 'La herramienta <strong>Control de cambios</strong> ubicada en la pestaña <strong>Revisar</strong>.' },
+          { q: 'Pregunta 4: ¿Cómo se convierte un bloque de texto separado por tabulaciones en una tabla estructurada?', a: 'Seleccionando el texto y yendo a <span class="cmd-path">Insertar &gt; Tabla &gt; Convertir texto en tabla</span>.' },
+          { q: 'Pregunta 5: Menciona las tres comprobaciones que ofrece "Comprobar si hay problemas" en Archivo > Información.', a: '<strong>1. Inspeccionar documento, 2. Comprobar accesibilidad y 3. Comprobar compatibilidad</strong>.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD IV: REPASO GENERAL Y CERTIFICACIÓN — SIMULADOR GMETRIX
+         ====================================================================== */
+      u4: {
+        title: "Unidad IV: Repaso General y Certificación — Simulador GMetrix",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Repaso General MS Word (Objetivos Oficiales MOS Lecciones 1–6)</span>
+              <span class="level-pill level-basico">Dominio Integral</span>
+            </div>
+            <p class="mb-3">La certificación internacional <strong>MOS (Microsoft Office Specialist: Word Associate)</strong> evalúa 6 dominios prácticos integrados:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📘 Dominios 1 al 3</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Lección 1 — Administrar documentos:</strong> Navegación por marcadores y estilos, configuración de página (márgenes, orientación, saltos de sección), encabezados/pies de página, propiedades del documento e inspección/accesibilidad.</li>
+                  <li><strong>Lección 2 — Insertar y dar formato a texto, párrafos y secciones:</strong> Buscar y reemplazar avanzado, pegar sin formato, espaciado entre caracteres/líneas, sangrías, tabulaciones, estilos rápidos y columnas.</li>
+                  <li><strong>Lección 3 — Administrar tablas y listas:</strong> Conversión texto-tabla, ordenamiento multicriterio, fórmulas básicas en tablas, repetición de encabezados, combinación/división de celdas y listas multinivel personalizadas.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📗 Dominios 4 al 6</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Lección 4 — Crear y administrar referencias:</strong> Notas al pie y al final, administración de fuentes bibliográficas (APA/MLA), inserción y actualización de tablas de contenido y títulos de ilustraciones.</li>
+                  <li><strong>Lección 5 — Insertar y dar formato a elementos gráficos:</strong> Formas, imágenes, capturas, SmartArt, modelos 3D, estilos artísticos, ajustes de texto, texto alternativo y agrupación.</li>
+                  <li><strong>Lección 6 — Administrar la colaboración:</strong> Inserción, respuesta y resolución de comentarios; activación, bloqueo, aceptación y rechazo en el control de cambios.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Entrenamiento MOS y Simulador GMetrix (Prácticas 1–4)</span>
+              <span class="level-pill level-intermedio">Estrategia de Certificación</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🎯 Modos del Simulador GMetrix</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Modo Entrenamiento (Training Mode):</strong> Sin límite de tiempo; incluye un botón de <em>Ayuda (?)</em> que muestra los pasos exactos para resolver cada tarea si el estudiante se detiene.</li>
+                  <li><strong>Modo Examen (Testing Mode):</strong> Simula las condiciones reales del examen internacional MOS: cronómetro activo de <strong>50 minutos</strong>, sin ayuda y puntaje mínimo de aprobación de <strong>700 / 1000 puntos</strong>.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🏆 Metodología Prácticas de Repaso 1 a 4 (Multiproyecto)</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Estructura Multiproyecto:</strong> Cada examen consta de 5 a 7 proyectos independientes, y cada proyecto contiene de 4 a 6 tareas concretas.</li>
+                  <li><strong>Reglas de oro en GMetrix:</strong>
+                    <br>1. Leer cada instrucción hasta el último detalle (no agregar espacios extra ni cambiar mayúsculas no pedidas).
+                    <br>2. Marcar cada tarea como <em>Completada</em> o <em>Para revisar</em> y reiniciar el proyecto si algo salió mal.
+                    <br>3. No cerrar Word manualmente; usar siempre el botón <strong>Enviar proyecto / Finalizar examen</strong> de la barra GMetrix.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (GMetrix Modo Entrenamiento vs Examen): ¿Cuál es la diferencia principal al usar el Simulador GMetrix en Modo Entrenamiento frente a Modo Examen?', a: 'En <strong>Modo Entrenamiento</strong> no hay límite de tiempo y dispones del ícono de <em>Ayuda</em> paso a paso; en <strong>Modo Examen</strong> tienes un cronómetro estricto de 50 minutos, sin ayudas y calificación oficial sobre 1,000 puntos.' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Puntaje de Certificación MOS): Si obtienes 760 puntos en tu examen MOS de Word en GMetrix, ¿aprobaste la certificación?', a: '<strong>Sí</strong>, porque el puntaje mínimo aprobatorio estándar de Microsoft Office Specialist es de <strong>700 puntos</strong> sobre 1,000.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Propiedades del Documento - Lección 1): En una tarea de GMetrix te piden agregar "Tecnología" como <em>Asunto</em> en las propiedades del archivo. ¿Dónde lo haces?', a: '<span class="cmd-path">Archivo &gt; Información &gt; Propiedades (panel derecho) &gt; Mostrar todas las propiedades</span> → escribir "Tecnología" en el campo <strong>Asunto</strong>.' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Estilo de Tabla - Lección 3): Aplica el estilo "Tabla de cuadrícula 4 - Énfasis 1" a una tabla existente.', a: 'Clic dentro de la tabla → pestaña contextual <span class="cmd-path">Diseño de tabla &gt; Estilos de tabla</span> → desplegar galería y seleccionar <strong>Tabla de cuadrícula 4 - Énfasis 1</strong>.' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Control de Cambios - Lección 6): Activa el seguimiento de cambios para que cualquier edición futura quede registrada.', a: 'Ve a la pestaña <span class="cmd-path">Revisar &gt; Seguimiento</span> y haz clic sobre el botón <strong>Control de cambios</strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Práctica de Repaso 1 — Tabulaciones y Listas): En un proyecto debes continuar la numeración de una segunda lista desde el número <code>5</code> en lugar de reiniciar en <code>1</code>.', a: 'Clic derecho sobre el número <code>1</code> de la segunda lista → <strong>Establecer valor de numeración...</strong> → seleccionar <em>Iniciar nueva lista</em> y fijar <strong>Establecer valor en: 5</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Práctica de Repaso 2 — Salto de Sección y Columnas): Convierte únicamente los dos párrafos bajo el subtítulo "Beneficios" en 2 columnas con un espacio entre columnas de 1 cm.', a: '1. Selecciona exactamente esos dos párrafos.<br>2. <span class="cmd-path">Disposición &gt; Columnas &gt; Más columnas...</span> → <strong>Dos</strong>, Espaciado: <code>1 cm</code>, Aplicar a: <strong>Texto seleccionado</strong> (Word creará los saltos de sección continuos automáticamente).' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Práctica de Repaso 3 — Referencias e Índice): Inserta una nota al pie al final del título "Robótica Educativa" con el texto <code>"Fuente: Colegio Montano 2026"</code>.', a: 'Ubica el cursor justo al final de "Robótica Educativa" → <span class="cmd-path">Referencias &gt; Insertar nota al pie</span> → escribe el texto exacto sin comillas adicionales.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Práctica de Repaso 4 — Elementos Gráficos): Inserta una forma de <em>Pergamino horizontal</em> en la parte inferior de la página y escribe dentro "Certificado Oficial".', a: '<span class="cmd-path">Insertar &gt; Formas &gt; Cintas y estrellas &gt; Pergamino horizontal</span> → dibujar la forma → hacer clic sobre ella y escribir directamente "Certificado Oficial".' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Reinicio de Proyecto en GMetrix): Cometiste un error grave borrando una tabla entera en el Proyecto 3 y no puedes deshacerlo. ¿Qué botón de la barra GMetrix debes usar?', a: 'El botón <strong>Reiniciar proyecto (Reset Project)</strong> en la barra inferior de GMetrix, que restaura el documento del Proyecto 3 a su estado original sin borrar los proyectos anteriores.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Simulación Multiproyecto — Integración Lecciones 1, 3 y 4): En un documento de 3 páginas: (a) configura márgenes estrechos, (b) ordena la tabla de la página 2 por "Puntaje" de mayor a menor, y (c) actualiza la tabla de contenido de la página 1.', a: '1. <span class="cmd-path">Disposición &gt; Márgenes &gt; Estrecho</span>.<br>2. Clic en tabla → <span class="cmd-path">Disposición &gt; Ordenar</span> → Columna: <em>Puntaje</em>, Tipo: <em>Número</em>, orden <strong>Descendente</strong>.<br>3. Clic en Tabla de contenido → <strong>Actualizar tabla &gt; Actualizar toda la tabla</strong>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Trampa Típica de Examen MOS — Espacios Extra): Una instrucción dice: <em>"Reemplaza todas las apariciones de \'PC\' por \'Computadora\'"</em>. ¿Por qué muchos estudiantes pierden puntos en esta tarea?', a: 'Porque escriben un espacio en blanco accidental después de <code>Computadora </code> en el cuadro <em>Reemplazar con</em>, o dejan seleccionado solo un párrafo antes de abrir <em>Buscar y reemplazar</em> (haciendo que Word pregunte si desea buscar en el resto del documento).' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Fórmula en Tabla de Word): En la última celda de una columna de precios en una tabla de Word, calcula la suma automática de los valores superiores sin usar Excel.', a: 'Haz clic en la celda vacía inferior → <span class="cmd-path">Disposición (de tabla) &gt; Datos &gt; Fórmula</span> → verifica que aparezca <code>=SUM(ABOVE)</code> → Aceptar.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Inspección y Accesibilidad Combinada): Antes de entregar el Proyecto Final en GMetrix, debes eliminar únicamente los <em>Comentarios y anotaciones</em> mediante el Inspector de documento, sin borrar las propiedades del documento.', a: '<span class="cmd-path">Archivo &gt; Información &gt; Comprobar si hay problemas &gt; Inspeccionar documento</span> → <strong>Inspeccionar</strong> → hacer clic en <strong>Quitar todo</strong> únicamente en la fila <em>Comentarios, revisiones y versiones</em> (no tocar <em>Propiedades del documento</em>).' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Gestión del Tiempo en Examen de 50 Minutos): Si un examen GMetrix tiene 6 proyectos (30 tareas en total) y dura 50 minutos, ¿cuánto tiempo promedio debes dedicar por proyecto y qué haces si una tarea te toma más de 2 minutos?', a: 'Promedio: ~<strong>8 minutos por proyecto</strong> (1.5 min por tarea). Si una tarea se complica más de 2 minutos, se marca con la casilla <strong>"Marcar para revisión"</strong> en GMetrix y se continúa con las demás para asegurar puntos rápidos antes de volver al final.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: ¿Cuál es la duración oficial de un examen de certificación MOS en Modo Examen de GMetrix y cuál es la nota mínima para aprobar?', a: 'Duración: <strong>50 minutos</strong>. Puntaje mínimo aprobatorio: <strong>700 puntos</strong> (de 1,000).' },
+          { nivel: 'Básico', q: 'Ejercicio 2: Menciona las 6 lecciones o dominios evaluados en el Repaso General de MS Word.', a: '1. Administrar documentos, 2. Insertar y dar formato a texto/párrafos/secciones, 3. Administrar tablas y listas, 4. Crear y administrar referencias, 5. Insertar y dar formato a elementos gráficos, 6. Administrar la colaboración.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: ¿En qué modo de GMetrix puedes consultar la guía paso a paso si olvidas dónde está un comando?', a: 'En el <strong>Modo Entrenamiento (Training Mode)</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Dónde se agregan los metadatos como <em>Título, Etiquetas o Asunto</em> de un documento de Word?', a: 'En <span class="cmd-path">Archivo &gt; Información &gt; Propiedades</span>.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Qué botón de la barra GMetrix debes presionar cuando terminas todas las tareas del proyecto actual para pasar al siguiente?', a: 'El botón <strong>Enviar proyecto (Submit Project)</strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: En una tarea de la Lección 5 te piden aplicar el efecto artístico <em>"Marcador"</em> a una fotografía. ¿Cuál es la ruta exacta?', a: 'Seleccionar la imagen → pestaña contextual <span class="cmd-path">Formato de imagen &gt; Ajustar &gt; Efectos artísticos &gt; Marcador</span>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Si una instrucción pide cambiar el espaciado entre caracteres de un título a <em>"Expandido en 2 pt"</em>, ¿dónde se configura?', a: 'Seleccionar el título → abrir cuadro de diálogo <span class="cmd-path">Fuente (<span class="cmd-path">Ctrl + M</span>) &gt; pestaña Avanzado</span> → en <em>Espaciado</em> elegir <strong>Expandido</strong> y en <em>De:</em> escribir <code>2 pto</code>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: ¿Cómo se inserta un símbolo especial como el signo de Copyright (<code>©</code>) o Marca Registrada (<code>®</code>) al final de un nombre de producto?', a: '<span class="cmd-path">Insertar &gt; Símbolos &gt; Símbolo</span> → elegir <code>©</code> o <code>®</code>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: En un gráfico SmartArt, ¿cómo cambias su combinación de colores a <em>"Multicolor - Colores de énfasis"</em>?', a: 'Seleccionar el SmartArt → pestaña contextual <span class="cmd-path">Diseño de SmartArt &gt; Cambiar colores</span> → seleccionar la paleta solicitada.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: ¿Qué ocurre si cierras Microsoft Word usando la "X" roja de la ventana en medio de un examen GMetrix?', a: 'Interrumpes la comunicación entre el simulador GMetrix y Word, lo que puede provocar errores de calificación. Siempre se debe navegar y finalizar desde la barra inferior de GMetrix.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Simulación Práctica 1 — Tienes una lista de 6 elementos y la tarea pide: <em>"Convierte la lista en una tabla de 2 columnas con ajuste automático al contenido"</em>.', a: 'Seleccionar las 6 líneas → <span class="cmd-path">Insertar &gt; Tabla &gt; Convertir texto en tabla...</span> → Número de columnas: <code>2</code> → marcar <strong>Autoajustar al contenido</strong> → Aceptar.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Simulación Práctica 2 — En un documento con Control de Cambios activo, la tarea pide: <em>"Acepta todas las inserciones y eliminaciones, pero deja los comentarios intactos"</em>.', a: 'Ve a <span class="cmd-path">Revisar &gt; Cambios &gt; flecha debajo de Aceptar &gt; Aceptar todos los cambios</span> (esto acepta todas las ediciones de texto sin eliminar los comentarios).' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Simulación Práctica 3 — La instrucción solicita: <em>"Configura la tabla para que cada fila tenga un margen interno izquierdo y derecho de 0.25 cm"</em>.', a: 'Clic dentro de la tabla → <span class="cmd-path">Disposición (de tabla) &gt; Alineación &gt; Márgenes de celda</span> → Izquierdo: <code>0.25 cm</code>, Derecho: <code>0.25 cm</code> → Aceptar.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Simulación Práctica 4 — Debes insertar un hipervínculo en el texto <code>"Visitar Portal"</code> hacia <code>https://www.colegiomontano.edu.gt</code> con información en pantalla (ScreenTip) que diga <code>"Sitio Oficial"</code>.', a: 'Seleccionar texto → <span class="cmd-path">Insertar &gt; Vínculo</span> → Dirección: <code>https://www.colegiomontano.edu.gt</code> → clic en botón <strong>Info. en pantalla...</strong> → escribir <code>Sitio Oficial</code> → Aceptar dos veces.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Diseña un plan personal de preparación de 4 pasos utilizando las Prácticas de Repaso 1 a 4 en GMetrix para garantizar aprobar la certificación MOS con más de 850 puntos.', a: '1. Realizar Prácticas 1 y 2 en <strong>Modo Entrenamiento</strong> anotando los comandos que costaron más.<br>2. Repetir Prácticas 1 y 2 en <strong>Modo Examen</strong> hasta superar 850 puntos.<br>3. Resolver Prácticas 3 y 4 directamente en <strong>Modo Examen</strong> controlando el tiempo (máx. 8 min por proyecto).<br>4. Revisar el informe de resultados de GMetrix por dominio para reforzar cualquier debilidad específica.' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad IV</span>
+              <span class="level-pill level-avanzado">Certificación Internacional MOS</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Qué valor tiene para un estudiante de Primero Básico obtener una certificación internacional <strong>Microsoft Office Specialist (MOS)</strong> respaldada por Microsoft?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en la diferencia entre decir "sé usar Word" y demostrar con un certificado oficial avalado mundialmente que dominas herramientas profesionales de productividad.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Cómo ayuda entrenar bajo presión de tiempo en el Simulador GMetrix a desarrollar calma, lectura comprensiva y precisión en cualquier otro examen académico?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. Al mirar todo lo aprendido en las 4 unidades de TAC (desde formato básico hasta tablas de contenido, modelos 3D y colaboración), ¿qué herramienta crees que te será más útil en tus otras materias del colegio y por qué?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuáles son los dos modos de ejecución del simulador GMetrix y en qué se diferencian?', a: '<strong>Modo Entrenamiento</strong> (sin límite de tiempo y con ayuda paso a paso) y <strong>Modo Examen</strong> (cronometrado a 50 minutos, sin ayudas y con calificación oficial sobre 1,000 puntos).' },
+          { q: 'Pregunta 2: ¿Cuál es el puntaje mínimo requerido para aprobar el examen de certificación MOS en Microsoft Word?', a: '<strong>700 puntos</strong> sobre un máximo de 1,000.' },
+          { q: 'Pregunta 3: Si cometiste varios errores dentro de un proyecto en GMetrix y quieres empezar ese proyecto desde cero, ¿qué función debes usar?', a: 'La función <strong>Reiniciar proyecto (Reset Project)</strong> de la barra de control de GMetrix.' },
+          { q: 'Pregunta 4: ¿Cómo se inserta una fórmula automática en una tabla de Word para sumar los números que están arriba de una celda?', a: 'Ubicando el cursor en la celda destino y yendo a <span class="cmd-path">Disposición (de tabla) &gt; Datos &gt; Fórmula</span> con la expresión <code>=SUM(ABOVE)</code>.' },
+          { q: 'Pregunta 5: ¿Por qué es crucial leer exactamente las mayúsculas, tildes y puntuación solicitadas en las instrucciones de GMetrix?', a: 'Porque el motor de calificación automática de GMetrix verifica la coincidencia exacta de texto, propiedades y formatos; un carácter diferente o un espacio extra puede marcar la tarea como incorrecta.' }
+        ]
+      }
+    };
+
+    // ==========================================================================
+    // RENDERIZADO DINÁMICO DEL LIENZO DE PIZARRA
+    // ==========================================================================
+    function renderContent() {
+      const container = document.getElementById('pizarra-content');
+      const unitObj = curriculumData[currentUnit];
+      let html = `
+        <div class="mb-4 pb-2 border-b-2 border-[#54887D] flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#1269A8]">${unitObj.title}</h2>
+          <span class="text-xs font-bold uppercase tracking-wider bg-[#F7D615] text-slate-900 px-3 py-1 rounded-full">
+            1° Básico • Curso: TAC
+          </span>
+        </div>
+      `;
+
+      if (currentSection === 'teoria') {
+        html += unitObj.teoria;
+      } 
+      else if (currentSection === 'ejemplos') {
+        html += renderItemsByLevel(unitObj.ejemplos, 'ejemplo', true);
+      } 
+      else if (currentSection === 'ejercicios') {
+        html += renderItemsByLevel(unitObj.ejercicios, 'ejercicio', false);
+      } 
+      else if (currentSection === 'reflexion') {
+        html += unitObj.reflexion;
+      } 
+      else if (currentSection === 'evaluacion') {
+        html += `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>✅ Evaluación Formativa — Comprueba tu Aprendizaje</span>
+              <span class="level-pill level-avanzado">Autoevaluación Interactiva</span>
+            </div>
+            <p class="text-sm text-slate-700 mb-4">Responde mentalmente o en tu cuaderno cada pregunta y luego presiona <strong>"Mostrar solución"</strong> para verificar el procedimiento paso a paso.</p>
+        `;
+        unitObj.evaluacion.forEach((item, idx) => {
+          const solId = `eval-${currentUnit}-${idx}`;
+          html += `
+            <div class="item-box">
+              <p class="font-bold text-[#1269A8]">${item.q}</p>
+              <button class="btn-solution" onclick="toggleSolution('${solId}', this)">👁️ Mostrar solución</button>
+              <div id="${solId}" class="solution-box">
+                <strong class="text-[#1269A8]">Solución paso a paso:</strong><br>${item.a}
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Helper para agrupar los 15 Ejemplos y 15 Ejercicios por Nivel (Básico, Intermedio, Avanzado)
+    function renderItemsByLevel(itemsList, prefix, showOpenByDefault) {
+      const levels = [
+        { name: 'Básico', badgeClass: 'level-basico', desc: 'Fundamentos y comandos esenciales (5 actividades)' },
+        { name: 'Intermedio', badgeClass: 'level-intermedio', desc: 'Aplicación práctica y configuración de herramientas (5 actividades)' },
+        { name: 'Avanzado', badgeClass: 'level-avanzado', desc: 'Integración compleja y casos tipo certificación MOS (5 actividades)' }
+      ];
+
+      let out = '';
+      levels.forEach(lvl => {
+        const filtered = itemsList.filter(i => i.nivel === lvl.name);
+        out += `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Nivel ${lvl.name} <small class="text-xs font-normal text-slate-500 ml-2">${lvl.desc}</small></span>
+              <span class="level-pill ${lvl.badgeClass}">${lvl.name}</span>
+            </div>
+        `;
+
+        filtered.forEach((item, index) => {
+          const uniqueId = `${prefix}-${currentUnit}-${lvl.name}-${index}`;
+          const visibleClass = showOpenByDefault ? 'visible' : '';
+          const activeBtnClass = showOpenByDefault ? 'active' : '';
+          const btnLabel = showOpenByDefault ? '🙈 Ocultar solución' : '👁️ Mostrar solución';
+
+          out += `
+            <div class="item-box">
+              <p class="font-bold text-slate-800">${item.q}</p>
+              <button class="btn-solution ${activeBtnClass}" onclick="toggleSolution('${uniqueId}', this)">${btnLabel}</button>
+              <div id="${uniqueId}" class="solution-box ${visibleClass}">
+                <strong class="text-[#1269A8]">Resolución:</strong><br>${item.a}
+              </div>
+            </div>
+          `;
+        });
+
+        out += `</div>`;
+      });
+      return out;
+    }
+
+    // Inicializar pizarra al cargar el DOM
+    window.addEventListener('DOMContentLoaded', () => {
+      renderContent();
+    });
+  </script>
+</body>
+</html>

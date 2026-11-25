@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizarra Digital Interactiva TAC 3ro Básico - Colegio Montano</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Tipografía institucional legible */
+        body {
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+            background-color: #F2F5E9;
+            color: #1e293b;
+        }
+        /* Animaciones suaves para transiciones de pestañas y acordeones */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Personalización de scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2F5E9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #88B5C7;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1269A8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#F7D615] selection:text-[#1269A8]">
+
+    <!-- ENCABEZADO INSTITUCIONAL COLEGIO MONTANO -->
+    <header class="bg-[#1269A8] text-white shadow-lg border-b-4 border-[#F7D615] sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <!-- Logo y Título Institucional -->
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-1.5 rounded-xl shadow-md flex-shrink-0">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s" 
+                         alt="Logo Colegio Montano" 
+                         onerror="this.src='https://placehold.co/60x60/1269A8/F7D615?text=CM'"
+                         class="w-12 h-12 object-contain rounded-lg">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-[#F7D615] text-[#1269A8] text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Colegio Montano</span>
+                        <span class="text-xs text-[#88B5C7] font-semibold hidden sm:inline">| Pizarra Digital Interactiva</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight mt-0.5">
+                        TAC (Tecnologías del Aprendizaje y la Comunicación) — Tercero Básico
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Datos Rápidos del Docente y Unidad + Botón Pantalla Completa -->
+            <div class="flex items-center gap-3 ml-auto">
+                <div class="hidden md:flex flex-col text-right text-xs bg-[#0e5285] px-3 py-1.5 rounded-xl border border-[#88B5C7]/30">
+                    <span class="font-semibold text-[#F7D615]">Unidad I: Excel Avanzado (Inteligencia de Datos)</span>
+                    <span class="text-white/90">Docente: Prof. Jorge Castañeda</span>
+                </div>
+                <button onclick="toggleFullScreen()" id="fullscreen-btn"
+                        class="bg-[#F7D615] hover:bg-yellow-300 text-[#1269A8] font-bold px-4 py-2.5 rounded-xl shadow-md transition transform active:scale-95 flex items-center gap-2 text-sm cursor-pointer"
+                        title="Ampliar pizarra para proyección en aula">
+                    <i class="fa-solid fa-expand" id="fullscreen-icon"></i>
+                    <span id="fullscreen-text">Pantalla Completa</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MENÚ DE NAVEGACIÓN POR MES Y SEMANA (10 PLANES: 3 ENERO, 4 FEBRERO, 3 MARZO) -->
+        <nav class="bg-[#0d4f80] border-t border-[#88B5C7]/30">
+            <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <!-- Selector de Meses -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#88B5C7] mr-1 flex items-center gap-1">
+                        <i class="fa-regular fa-calendar-days"></i> Mes:
+                    </span>
+                    <button onclick="selectMonth('enero')" id="btn-month-enero"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#F7D615] text-[#1269A8] shadow">
+                        Enero (3 Semanas — Temas 1 y 2)
+                    </button>
+                    <button onclick="selectMonth('febrero')" id="btn-month-febrero"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#1269A8] text-white hover:bg-[#54887D]">
+                        Febrero (4 Semanas — Tema 3)
+                    </button>
+                    <button onclick="selectMonth('marzo')" id="btn-month-marzo"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#1269A8] text-white hover:bg-[#54887D]">
+                        Marzo (3 Semanas — Tema 4)
+                    </button>
+                </div>
+
+                <!-- Selector de Semanas / Planes del Mes Seleccionado -->
+                <div class="flex items-center gap-2 flex-wrap" id="weeks-container">
+                    <!-- Se llena dinámicamente con JS -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL DE LA PIZARRA DIGITAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- TARJETA DE ENCABEZADO DEL PLAN ACTIVO -->
+        <section class="bg-white rounded-2xl shadow-md border-2 border-[#88B5C7] p-5 fade-in" id="plan-header-card">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#F2F5E9] pb-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="badge-plan-num" class="bg-[#1269A8] text-white text-xs font-extrabold px-3 py-1 rounded-full">Plan #1 de 10</span>
+                        <span id="badge-month-week" class="bg-[#54887D] text-white text-xs font-bold px-3 py-1 rounded-full">Enero — Semana 1</span>
+                        <span id="badge-date" class="bg-[#F2F5E9] text-[#1269A8] border border-[#88B5C7] text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-clock mr-1"></i> Fecha: Enero — Semana 1
+                        </span>
+                    </div>
+                    <h2 id="plan-topic" class="text-2xl sm:text-3xl font-extrabold text-[#1269A8]">
+                        1. Funciones Lógicas Anidadas (SI, Y, O, SI.CONJUNTO, SI.ERROR)
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        <strong>Curso:</strong> TAC &bull; <strong>Grado:</strong> Tercero Básico &bull; <strong>Unidad:</strong> 1 (Excel Avanzado) &bull; <strong>Docente:</strong> Jorge Castañeda
+                    </p>
+                </div>
+
+                <!-- Hábito Montano Destacado -->
+                <div class="bg-[#F2F5E9] border-2 border-[#A6B046] rounded-2xl p-3.5 max-w-sm">
+                    <div class="flex items-center gap-2 text-[#54887D] font-extrabold text-xs uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-seedling text-[#A6B046] text-base"></i> Hábito Montano de la Sesión
+                    </div>
+                    <p id="plan-habit-title" class="font-bold text-[#1269A8] text-sm"></p>
+                    <p id="plan-habit-desc" class="text-xs text-slate-700 mt-0.5"></p>
+                </div>
+            </div>
+
+            <!-- Grid de Elementos Pedagógicos CNB e Institucionales -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+                <!-- Competencia CNB -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-bullseye text-[#54887D]"></i> Competencia (CNB)
+                    </h3>
+                    <p id="plan-competence" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Logro de Aprendizaje -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-award text-[#A6B046]"></i> Logro Observable
+                    </h3>
+                    <p id="plan-achievement" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Competencias Clave -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-brain text-[#54887D]"></i> Competencias Clave
+                    </h3>
+                    <div id="plan-key-skills" class="flex flex-wrap gap-1 mt-1"></div>
+                </div>
+
+                <!-- Recursos de la Sesión -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-database text-[#1269A8]"></i> Recursos Necesarios
+                    </h3>
+                    <p id="plan-resources" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVEGACIÓN DE LA SECUENCIA DIDÁCTICA (4 PESTAÑAS INTERACTIVAS) -->
+        <section class="bg-white rounded-2xl shadow-lg border-2 border-[#1269A8] overflow-hidden">
+            <!-- Barra de Pestañas -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 bg-[#1269A8] p-2 gap-2" role="tablist">
+                <button onclick="selectTab(1)" id="tab-btn-1"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#F7D615] text-[#1269A8] shadow-md">
+                    <span class="bg-[#1269A8] text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">I</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Introducción Motivante</div>
+                        <div class="text-[11px] opacity-85 font-semibold">~5 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(2)" id="tab-btn-2"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">II</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Trabajo Individual</div>
+                        <div class="text-[11px] opacity-85 font-semibold">20 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(3)" id="tab-btn-3"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">III</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Trabajo Cooperativo</div>
+                        <div class="text-[11px] opacity-85 font-semibold">30 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(4)" id="tab-btn-4"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">IV</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Plenaria y Cierre</div>
+                        <div class="text-[11px] opacity-85 font-semibold">15 minutos</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Temporizador Visual Rápido para Proyección en Aula -->
+            <div class="bg-[#F2F5E9] border-b border-[#88B5C7] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs font-bold text-[#54887D]">
+                    <i class="fa-solid fa-stopwatch text-[#1269A8] text-base"></i>
+                    <span>Control de Tiempo en Pizarra:</span>
+                    <span id="timer-display" class="bg-white border border-[#88B5C7] text-[#1269A8] font-mono text-sm px-3 py-0.5 rounded-lg font-extrabold">05:00</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="setTimerMinutes(5)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">5m</button>
+                    <button onclick="setTimerMinutes(20)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">20m</button>
+                    <button onclick="setTimerMinutes(30)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">30m</button>
+                    <button onclick="setTimerMinutes(15)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">15m</button>
+                    <button onclick="toggleTimer()" id="timer-toggle-btn" class="text-xs bg-[#54887D] hover:bg-[#1269A8] text-white font-bold px-3 py-1 rounded-lg cursor-pointer ml-1">
+                        <i class="fa-solid fa-play"></i> Iniciar
+                    </button>
+                    <button onclick="resetTimer()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CONTENIDO DINÁMICO DE CADA PESTAÑA -->
+            <div class="p-6 min-h-[340px]" id="tab-content-area">
+                <!-- Se renderiza dinámicamente según el plan y la pestaña seleccionada -->
+            </div>
+        </section>
+
+        <!-- EVALUACIÓN EN TRES MOMENTOS + INSTRUMENTO INTERACTIVO DE PLENARIA -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Tres Momentos de Evaluación -->
+            <div class="lg:col-span-5 bg-white rounded-2xl shadow-md border-2 border-[#54887D] p-5 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold text-[#1269A8] flex items-center gap-2 border-b-2 border-[#F2F5E9] pb-3 mb-4">
+                        <i class="fa-solid fa-clipboard-check text-[#54887D]"></i> Evaluación (Tres Momentos)
+                    </h3>
+                    <div class="space-y-3" id="three-moments-eval">
+                        <!-- Llenado dinámico -->
+                    </div>
+                </div>
+                <div class="mt-4 bg-[#F2F5E9] p-3 rounded-xl border border-[#A6B046] text-xs text-slate-700">
+                    <strong class="text-[#54887D]"><i class="fa-solid fa-circle-info"></i> Nota Pedagógica Montano:</strong> La evaluación formativa verifica la robustez de los modelos en Excel (auditoría de errores `#N/A`, `#¡VALOR!`, referencias estructuradas y actualización dinámica).
+                </div>
+            </div>
+
+            <!-- Lista de Cotejo / Rúbrica Interactiva para Plenaria -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border-2 border-[#1269A8] p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#F2F5E9] pb-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-[#1269A8] flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-[#F7D615] bg-[#1269A8] p-1.5 rounded-lg text-sm"></i>
+                            Instrumento de Evaluación — Plenaria Grupal
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Selecciona el nivel alcanzado por el equipo expositor para calcular el puntaje en vivo.</p>
+                    </div>
+                    <div class="bg-[#1269A8] text-white px-4 py-2 rounded-xl text-center">
+                        <div class="text-[10px] uppercase tracking-wider text-[#F7D615] font-bold">Puntaje Total</div>
+                        <div class="text-xl font-extrabold" id="rubric-score">0 / 100 pts</div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-[#F2F5E9] text-[#1269A8] border-b-2 border-[#88B5C7]">
+                                <th class="p-2.5 rounded-tl-xl font-extrabold">Criterio de Evaluación (25 pts c/u)</th>
+                                <th class="p-2.5 text-center font-bold">Excelente (25)</th>
+                                <th class="p-2.5 text-center font-bold">Satisfactorio (18)</th>
+                                <th class="p-2.5 text-center rounded-tr-xl font-bold">En Proceso (10)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200" id="rubric-body">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    1. Dominio del tema y claridad en la explicación
+                                    <span class="block text-[11px] font-normal text-slate-500">Sustenta la sintaxis avanzada, tablas dinámicas o macros desarrolladas.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    2. Lógica o procedimiento seguido por el equipo
+                                    <span class="block text-[11px] font-normal text-slate-500">Construye modelos limpios, sin errores de búsqueda ni fórmulas rotas.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    3. Trabajo colaborativo y equidad en la participación
+                                    <span class="block text-[11px] font-normal text-slate-500">Todos los integrantes cumplen su rol técnico y argumentan.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    4. Capacidad de respuesta a preguntas de la plenaria
+                                    <span class="block text-[11px] font-normal text-slate-500">Demuestra en vivo la actualización de reportes ante cambios de datos.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+                    <span id="rubric-feedback" class="text-xs font-bold text-[#54887D]">Marca los 4 criterios para obtener la retroalimentación.</span>
+                    <button onclick="resetRubric()" class="bg-[#F2F5E9] hover:bg-[#88B5C7]/40 text-[#1269A8] font-bold text-xs px-3 py-1.5 rounded-xl border border-[#88B5C7] transition cursor-pointer">
+                        <i class="fa-solid fa-eraser mr-1"></i> Reiniciar Rúbrica
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="bg-[#1269A8] text-white/80 text-xs py-4 mt-8 border-t-4 border-[#A6B046]">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p><strong>Colegio Montano</strong> &bull; Modelo Formativo Institucional y CNB Guatemala (TAC — Tercero Básico)</p>
+            <p>Planificación Unidad I: Excel Avanzado &bull; Prof. Jorge Castañeda</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT CON LA BASE DE DATOS DE LOS 10 PLANES DE TAC 3RO BÁSICO Y LÓGICA INTERACTIVA -->
+    <script>
+        // Base de datos estructurada de los 10 planes de Excel Avanzado (3ro Básico):
+        // Enero (3 semanas): Temas 1 y 2 (Funciones Lógicas/Condicionales y Funciones de Búsqueda/Referencia)
+        // Febrero (4 semanas): Tema 3 (Tablas Dinámicas, Gráficos Dinámicos y Segmentación de Datos)
+        // Marzo (3 semanas): Tema 4 (Análisis de Hipótesis, Grabación de Macros y Dashboards Ejecutivos)
+        const plansData = {
+            enero: [
+                {
+                    id: 1,
+                    weekLabel: "Semana 1 (Tema 1)",
+                    dateLabel: "Enero — Semana 1",
+                    topic: "1. Funciones Lógicas Anidadas y Operadores (SI, Y, O, SI.CONJUNTO, SI.ERROR)",
+                    habitTitle: "1. Ser proactivo",
+                    habitDesc: "Anticipar posibles errores de usuario o división por cero encapsulando fórmulas críticas con SI.ERROR y múltiples criterios lógicos.",
+                    competence: "Construye modelos de decisión complejos en hojas de cálculo mediante funciones lógicas compuestas (SI, Y, O, SI.CONJUNTO) y control de errores (SI.ERROR) según el CNB.",
+                    achievement: "Evalúa múltiples condiciones simultáneas para clasificar registros automáticamente y reemplaza mensajes de error técnicos (#N/A, #¡DIV/0!) por salidas limpias.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Comunicación"],
+                    resources: "Laboratorio con Microsoft Excel, base de datos de evaluación crediticia y becas escolares, pizarra digital, cuaderno.",
+                    tab1: {
+                        title: "El Filtro de Becas Montano: ¿Y u O?",
+                        type: "Reto de Lógica Booleana Aplicada",
+                        content: "Se proyecta la regla: 'Para obtener beca académica debes tener Promedio >= 85 Y Conducta = Excelente O haber ganado Olimpiada de Ciencias'. En 3 minutos, los equipos evalúan 4 perfiles de estudiantes en pizarra para decidir quién califica.",
+                        questions: [
+                            "¿Cuál es la diferencia fundamental entre combinar condiciones con la función Y(...) frente a la función O(...)?",
+                            "¿Por qué es importante envolver una fórmula de división con =SI.ERROR(fórmula; 0) en un reporte gerencial?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Diseño de Árboles de Decisión en Excel",
+                        instruction: "Dibuja en tu cuaderno el diagrama de flujo lógico y escribe la fórmula exacta de Excel para cada caso:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Una tienda aplica 15% de descuento solo si el cliente compra más de Q500 (celda B2) Y paga en efectivo (celda C2 = \"Efectivo\"). Si no cumple ambas, el descuento es 0%. Escribe la fórmula.",
+                                a: "Orientación: =SI(Y(B2>500; C2=\"Efectivo\"); 0.15; 0)"
+                            },
+                            {
+                                q: "Reto 2: Clasifica una calificación en D2 en 3 niveles: 'Sobresaliente' si es >=90, 'Satisfactorio' si es >=70, y 'En Proceso' si es <70. Escribe la solución con SI anidado o SI.CONJUNTO.",
+                                a: "Orientación: =SI(D2>=90; \"Sobresaliente\"; SI(D2>=70; \"Satisfactorio\"; \"En Proceso\")) o =SI.CONJUNTO(D2>=90; \"Sobresaliente\"; D2>=70; \"Satisfactorio\"; D2<70; \"En Proceso\")."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Motor Automatizado de Bonificaciones y Becas",
+                        roles: [
+                            "Arquitecto Lógico: Diseña las expresiones con Y(...) y O(...) para criterios compuestos.",
+                            "Especialista en Categorización: Implementa SI anidado / SI.CONJUNTO para escalas de desempeño.",
+                            "Auditor de Errores: Aplica SI.ERROR para blindar divisiones y celdas vacías.",
+                            "Relator: Explica el árbol lógico ante la clase."
+                        ],
+                        product: "Hoja de cálculo con matriz de 20 registros evaluados automáticamente mediante funciones SI, Y, O y blindada con SI.ERROR."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué en un SI anidado de mayor a menor debemos evaluar primero el límite más alto (>=90) antes que el intermedio (>=70)?",
+                            "¿Qué ventaja de legibilidad ofrece SI.CONJUNTO frente a 4 funciones SI anidadas?"
+                        ],
+                        interactiveTool: {
+                            name: "Depurador de Fórmulas en Pizarra",
+                            desc: "El docente proyecta 3 fórmulas con paréntesis mal cerrados o comillas faltantes y los equipos compiten por repararlas."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Caso 'El Filtro de Becas Montano' para distinguir conectores Y / O.",
+                        formative: "Formativa: Revisión de paréntesis y orden de evaluación en fórmulas anidadas.",
+                        summative: "Sumativa: Motor de decisiones blindado con SI.ERROR y sustentación en plenaria."
+                    }
+                },
+                {
+                    id: 2,
+                    weekLabel: "Semana 2 (Tema 2 - Parte A)",
+                    dateLabel: "Enero — Semana 2",
+                    topic: "2. Funciones Condicionales de Resumen (SUMAR.SI.CONJUNTO, CONTAR.SI.CONJUNTO, PROMEDIO.SI.CONJUNTO)",
+                    habitTitle: "3. Poner primero lo primero",
+                    habitDesc: "Extraer métricas clave segmentadas por múltiples criterios (región, categoría y fecha) sin alterar ni desordenar la base de datos original.",
+                    competence: "Sintetiza indicadores estadísticos multicriterio utilizando funciones condicionales de resumen (SUMAR.SI.CONJUNTO, CONTAR.SI.CONJUNTO, PROMEDIO.SI.CONJUNTO).",
+                    achievement: "Calcula totales, conteos y promedios filtrados por dos o más condiciones simultáneas usando referencias de celda y comodines (*, ?).",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Trabajo en equipo"],
+                    resources: "Computadoras con Excel, base de datos comercial de Guatemala (500 transacciones por departamento, vendedor y mes), pizarra digital.",
+                    tab1: {
+                        title: "El Reto del Gerente Comercial",
+                        type: "Situación Problema Empresarial",
+                        content: "Se proyecta una tabla de 500 ventas. El gerente pregunta: '¿Cuánto vendió exactamente el vendedor Carlos en el departamento de Quetzaltenango durante Febrero?'. Se analiza por qué =SUMA() no sirve y cómo las funciones .CONJUNTO resuelven esto en segundos.",
+                        questions: [
+                            "¿Por qué en =SUMAR.SI.CONJUNTO el 'rango_suma' siempre va como PRIMER argumento, a diferencia de =SUMAR.SI?",
+                            "¿Para qué sirven los comodines asterisco (*) e interrogación (?) dentro de los criterios de texto?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Sintaxis Multicriterio y Operadores de Comparación",
+                        instruction: "Analiza la estructura de las funciones .CONJUNTO y escribe en tu cuaderno la fórmula exacta para cada consulta:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En una tabla de ventas, la columna D tiene los montos, la columna B tiene la Sucursal y la columna C tiene el Estado ('Pagado'/'Pendiente'). Escribe la fórmula para sumar solo las ventas 'Pagado' de la sucursal 'Central' que superen los Q1,000.",
+                                a: "Orientación: =SUMAR.SI.CONJUNTO(D2:D100; B2:B100; \"Central\"; C2:C100; \"Pagado\"; D2:D100; \">1000\")"
+                            },
+                            {
+                                q: "Reto 2: Si el criterio numérico está guardado en una celda (ej. G1 = 1000), ¿cómo se concatena el operador '>' con la referencia de celda G1?",
+                                a: "Orientación: Usando comillas para el operador y el símbolo ampersand (&): \">\"&G1"
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Matriz Ejecutiva de KPIs por Sucursal y Categoría",
+                        roles: [
+                            "Ingeniero de Rangos: Fija referencias absolutas ($) en la base de datos de 500 filas.",
+                            "Analista de Ingresos: Implementa SUMAR.SI.CONJUNTO cruzando Sucursal y Categoría.",
+                            "Especialista de Frecuencia: Aplica CONTAR.SI.CONJUNTO y PROMEDIO.SI.CONJUNTO.",
+                            "Auditor de Totales: Verifica que la suma de la matriz coincida exactamente con el total general."
+                        ],
+                        product: "Tabla resumen de doble entrada automatizada con SUMAR.SI.CONJUNTO, CONTAR.SI.CONJUNTO y PROMEDIO.SI.CONJUNTO."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué error devuelve Excel (#¡VALOR!) si el rango_suma tiene 100 filas y un rango_criterios tiene 99 filas?",
+                            "¿Cómo podemos arrastrar una fórmula de matriz cruzada fijando filas en encabezados ($B$1) y columnas en etiquetas ($A2)?"
+                        ],
+                        interactiveTool: {
+                            name: "Consulta Relámpago sobre Base de Datos",
+                            desc: "El docente lanza 3 preguntas de negocio en vivo y los equipos modifican los criterios en celdas conectadas para dictar el KPI exacto."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Situación problema 'El Reto del Gerente Comercial' en pizarra.",
+                        formative: "Formativa: Comprobación de igualdad de longitud en rangos y uso de referencias mixtas.",
+                        summative: "Sumativa: Matriz ejecutiva de KPIs cuadrada al centavo y defensa en plenaria."
+                    }
+                },
+                {
+                    id: 3,
+                    weekLabel: "Semana 3 (Tema 2 - Parte B)",
+                    dateLabel: "Enero — Semana 3",
+                    topic: "2. Funciones de Búsqueda y Referencia Avanzadas (BUSCARV, BUSCARX, INDICE y COINCIDIR)",
+                    habitTitle: "7. Afilar la sierra",
+                    habitDesc: "Relacionar bases de datos relacionales en Excel evitando la duplicación manual de información y superando las limitaciones de búsquedas tradicionales.",
+                    competence: "Relaciona tablas de datos mediante funciones de búsqueda exacta y aproximada (BUSCARV, BUSCARX, INDICE/COINCIDIR) para automatizar consultas.",
+                    achievement: "Extrae registros desde catálogos maestros hacia formularios de facturación o consulta, resolviendo búsquedas hacia la izquierda con BUSCARX o INDICE/COINCIDIR.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Flexibilidad"],
+                    resources: "Computadoras con Excel, catálogo maestro de 100 productos/estudiantes y plantilla de consulta dinámica, pizarra digital.",
+                    tab1: {
+                        title: "El Caja Rápida del Supermercado",
+                        type: "Analogía de Bases de Datos",
+                        content: "Al escanear un código de barras (ID único), la caja no tiene escritos todos los precios en la factura; busca ese código en una tabla maestra y trae el nombre y precio al instante. Se analiza qué pasa si buscamos por 'Nombre' en vez de por 'Código único'.",
+                        questions: [
+                            "¿Por qué el último argumento de BUSCARV siempre debe ser FALSO (0 - Coincidencia exacta) cuando buscamos códigos o NIT?",
+                            "¿Cuál es la mayor limitación de BUSCARV cuando la columna que queremos traer está a la IZQUIERDA de la columna buscada?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Dominando BUSCARV, BUSCARX e INDICE + COINCIDIR",
+                        instruction: "Analiza la tabla maestra [A2:E50] donde A=Código, B=Producto, C=Categoría, D=Precio, E=Stock, y resuelve en tu cuaderno:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En la celda H2 escribes el código de un producto. Escribe la fórmula con BUSCARV (envuelta en SI.ERROR) para traer el 'Precio' (columna 4) desde la matriz $A$2:$E$50.",
+                                a: "Orientación: =SI.ERROR(BUSCARV(H2; $A$2:$E$50; 4; FALSO); \"Código no encontrado\")"
+                            },
+                            {
+                                q: "Reto 2: Si el usuario escribe el nombre del 'Producto' (Columna B) y quiere obtener su 'Código' (Columna A, a la izquierda), ¿cómo se resuelve con BUSCARX o INDICE/COINCIDIR?",
+                                a: "Orientación: Con BUSCARX: =BUSCARX(H2; $B$2:$B$50; $A$2:$A$50; \"No existe\"). Con INDICE/COINCIDIR: =INDICE($A$2:$A$50; COINCIDIR(H2; $B$2:$B$50; 0))."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Sistema de Consulta y Facturación Relacional",
+                        roles: [
+                            "Administrador de Catálogo: Estructura la tabla maestra con clave primaria única sin duplicados.",
+                            "Ingeniero de Búsquedas: Implementa BUSCARV y BUSCARX para autocompletar descripción y precio.",
+                            "Especialista INDICE/COINCIDIR: Construye buscador inverso (de nombre a código).",
+                            "Tester de Validación: Conecta una lista desplegable de códigos con las fórmulas de búsqueda."
+                        ],
+                        product: "Formulario de consulta/factura inteligente conectado a un catálogo maestro de 50 artículos con búsquedas bidireccionales y control SI.ERROR."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué falla BUSCARV si alguien inserta una columna nueva en medio de la tabla maestra, y cómo lo evitan BUSCARX o INDICE/COINCIDIR?",
+                            "¿En qué caso real sí utilizamos coincidencia aproximada (VERDADERO) en una búsqueda (ej. tablas de rangos de comisiones o impuestos)?"
+                        ],
+                        interactiveTool: {
+                            name: "Trivia de Cierre Enero: Funciones Avanzadas",
+                            desc: "Repaso interactivo de los Temas 1 y 2 (SI anidado, SUMAR.SI.CONJUNTO, BUSCARV, BUSCARX e INDICE/COINCIDIR)."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Analogía del escáner de código de barras y claves únicas.",
+                        formative: "Formativa: Verificación de referencias absolutas en matrices de búsqueda y prueba de búsqueda inversa.",
+                        summative: "Sumativa: Sistema de consulta relacional funcional y exposición en plenaria."
+                    }
+                }
+            ],
+            febrero: [
+                {
+                    id: 4,
+                    weekLabel: "Semana 1 (Tema 3 - Parte A)",
+                    dateLabel: "Febrero — Semana 1",
+                    topic: "3. Tablas Dinámicas I: Arquitectura, áreas (Filas, Columnas, Valores, Filtros) y resumen de datos",
+                    habitTitle: "2. Comenzar con un fin en mente",
+                    habitDesc: "Definir qué pregunta de negocio deseamos responder antes de arrastrar campos a las áreas de una Tabla Dinámica.",
+                    competence: "Resume y explora grandes volúmenes de datos tabulares mediante la creación y estructuración de Tablas Dinámicas.",
+                    achievement: "Construye Tablas Dinámicas desde datos normalizados (Ctrl+T), distribuyendo campos en Filas, Columnas, Valores y Filtros para generar reportes instantáneos.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Comunicación"],
+                    resources: "Computadoras con Excel, base de datos transaccional de 1,000 filas (Ventas Nacionales), pizarra digital.",
+                    tab1: {
+                        title: "1,000 Filas Analizadas en 10 Segundos",
+                        type: "Demostración de Impacto",
+                        content: "El docente proyecta una base de datos de 1,000 registros y sin escribir una sola fórmula crea un reporte cruzado por Departamento y Trimestre en 10 segundos usando una Tabla Dinámica. Se reflexiona sobre cómo los analistas de datos transforman tablas crudas en conocimiento.",
+                        questions: [
+                            "¿Qué reglas debe cumplir una tabla de origen para poder convertirse en Tabla Dinámica (encabezados únicos, sin celdas combinadas ni filas vacías)?",
+                            "¿Por qué es recomendable convertir primero los datos en Tabla de Excel (Ctrl+T) antes de insertar la Tabla Dinámica?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Los 4 Cuadrantes de la Tabla Dinámica",
+                        instruction: "Dibuja en tu cuaderno los 4 cuadrantes (Filtros, Columnas, Filas, Valores) y resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Quieres ver los 'Vendedores' hacia abajo, los 'Meses' hacia la derecha, el 'Total Vendido' en el centro y poder filtrar todo el reporte por 'Región'. ¿En qué cuadrante va cada campo?",
+                                a: "Orientación: Filas: Vendedores | Columnas: Meses | Valores: Suma de Total Vendido | Filtros: Región."
+                            },
+                            {
+                                q: "Reto 2: Al arrastrar un campo numérico al área de Valores, Excel a veces dice 'Cuenta de Ventas' en lugar de 'Suma de Ventas'. ¿Por qué ocurre esto y cómo se cambia?",
+                                a: "Orientación: Ocurre cuando hay alguna celda vacía o con texto en esa columna. Se cambia haciendo clic en el campo -> 'Configuración de campo de valor' -> seleccionar 'Suma' y aplicar formato de moneda."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Laboratorio de Inteligencia Comercial con Tablas Dinámicas",
+                        roles: [
+                            "Ingeniero de Origen: Depura la base de datos y la convierte en Tabla estructurada (Ctrl+T).",
+                            "Arquitecto de Reporte 1: Crea Tabla Dinámica de ventas por Categoría y Trimestre.",
+                            "Arquitecto de Reporte 2: Crea Tabla Dinámica de rendimiento por Vendedor con configuración de moneda.",
+                            "Analista Ejecutivo: Redacta 3 hallazgos clave descubiertos en los datos."
+                        ],
+                        product: "Libro de Excel con 2 Tablas Dinámicas complementarias formateadas con contabilidad (Q) y 3 conclusiones gerenciales."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué debemos hacer obligatoriamente en la pestaña 'Analizar tabla dinámica' cuando agregamos o modificamos números en la hoja de datos original?",
+                            "¿Por qué es mejor poner campos con muchas categorías (ej. 50 productos) en 'Filas' en lugar de 'Columnas'?"
+                        ],
+                        interactiveTool: {
+                            name: "Reto de Arrastre en Vivo",
+                            desc: "El docente pide 3 vistas distintas sobre la base de datos proyectada y el primer equipo en reorganizar los cuadrantes y dar el dato gana."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Demostración de velocidad de análisis sobre 1,000 registros.",
+                        formative: "Formativa: Supervisión de limpieza de datos de origen y configuración de campos de valor.",
+                        summative: "Sumativa: Libro con 2 Tablas Dinámicas funcionales y exposición de hallazgos."
+                    }
+                },
+                {
+                    id: 5,
+                    weekLabel: "Semana 2 (Tema 3 - Parte B)",
+                    dateLabel: "Febrero — Semana 2",
+                    topic: "3. Tablas Dinámicas II: Agrupación de fechas/números, porcentajes (% del total) y campos calculados",
+                    habitTitle: "4. Buscar primero entender, luego ser entendido",
+                    habitDesc: "Presentar los datos tanto en valores absolutos (Quetzales) como en participación porcentual (% del total) para dar contexto real a cada cifra.",
+                    competence: "Aplica técnicas avanzadas en Tablas Dinámicas: agrupación temporal, cálculo de porcentajes relativos y creación de campos calculados.",
+                    achievement: "Agrupa fechas automáticamente por Años, Trimestres y Meses, muestra valores como '% del total general' y crea fórmulas internas mediante Campos Calculados.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Comunicación"],
+                    resources: "Computadoras con Excel, base de datos histórica de 2 años con fechas exactas, costos y precios de venta, pizarra digital.",
+                    tab1: {
+                        title: "De 730 Fechas Diarias a Resumen Trimestral",
+                        type: "Transformación Analítica",
+                        content: "Se muestra una Tabla Dinámica donde aparecen 730 fechas individuales una debajo de otra, haciéndola ilegible. Con clic derecho -> 'Agrupar' por Meses y Años, toda la tabla se compacta en 24 filas ordenadas al instante.",
+                        questions: [
+                            "¿Por qué en ocasiones el botón 'Agrupar selección' aparece desactivado en una columna de fechas?",
+                            "¿Qué diferencia hay entre añadir una columna calculada en la tabla de origen frente a crear un 'Campo calculado' dentro de la Tabla Dinámica?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Porcentajes Dinámicos y Campos Calculados",
+                        instruction: "Responde en tu cuaderno las siguientes situaciones técnicas de análisis dinámico:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Quieres mostrar al mismo tiempo cuánto vendió cada departamento en Quetzales (Q) Y qué porcentaje representa del total nacional (ej. Guatemala 42%, Escuintla 18%). ¿Cómo lo haces sin escribir fórmulas afuera?",
+                                a: "Orientación: Arrastrar dos veces el campo 'Ventas' al cuadrante Valores; al segundo hacerle clic derecho -> 'Mostrar valores como' -> '% del total general'."
+                            },
+                            {
+                                q: "Reto 2: La tabla tiene los campos 'Ingresos' y 'Costos', pero no tiene la columna 'Utilidad'. ¿Dónde se crea la fórmula '= Ingresos - Costos' directamente dentro de la Tabla Dinámica?",
+                                a: "Orientación: Pestaña 'Analizar tabla dinámica' -> Cálculos -> 'Campos, elementos y conjuntos' -> 'Campo calculado...' -> Nombre: Utilidad -> Fórmula: =Ingresos - Costos."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Análisis Financiero Temporal y Participación de Mercado",
+                        roles: [
+                            "Especialista Temporal: Agrupa fechas diarias en Años y Trimestres.",
+                            "Analista Porcentual: Configura columnas paralelas de Valor (Q) y '% del total general'.",
+                            "Ingeniero de Campos Calculados: Crea el campo calculado 'Comisión (5%)' o 'Margen de Utilidad'.",
+                            "Vocero Financiero: Interpreta la evolución trimestral ante el grupo."
+                        ],
+                        product: "Tabla Dinámica financiera agrupada por Años/Trimestres, con participación porcentual y Campo Calculado personalizado."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué diferencia existe entre 'Mostrar valores como: % del total general' y '% del total de columnas'?",
+                            "¿Cómo se ordena una Tabla Dinámica de mayor a menor según los valores totales?"
+                        ],
+                        interactiveTool: {
+                            name: "Reto de Interpretación Porcentual",
+                            desc: "Proyección de reporte cruzado donde los equipos responden preguntas de participación de mercado en menos de 15 segundos."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Observación de desorden por fechas sin agrupar y solución en vivo.",
+                        formative: "Formativa: Verificación de configuración 'Mostrar valores como' y sintaxis de Campo Calculado.",
+                        summative: "Sumativa: Reporte financiero temporal con porcentajes y campos calculados en plenaria."
+                    }
+                },
+                {
+                    id: 6,
+                    weekLabel: "Semana 3 (Tema 3 - Parte C)",
+                    dateLabel: "Febrero — Semana 3",
+                    topic: "3. Gráficos Dinámicos y Diseño de Reportes Interactivos",
+                    habitTitle: "6. Sinergizar",
+                    habitDesc: "Vincular tablas dinámicas con gráficos dinámicos limpios para que las tendencias visuales respondan al instante a cualquier filtro.",
+                    competence: "Construye Gráficos Dinámicos vinculados a Tablas Dinámicas, personalizando su diseño y depurando botones de campo para presentaciones ejecutivas.",
+                    achievement: "Inserta Gráficos Dinámicos (columnas, líneas, barras), oculta botones de campo innecesarios y sincroniza cambios entre tabla y gráfico.",
+                    keySkills: ["Creatividad", "Comunicación", "Pensamiento crítico", "Trabajo en equipo"],
+                    resources: "Computadoras con Excel, libro de Tablas Dinámicas de la semana anterior, pizarra digital.",
+                    tab1: {
+                        title: "Gráfico Normal vs. Gráfico Dinámico",
+                        type: "Comparación Interactiva",
+                        content: "Se proyecta un gráfico dinámico donde al filtrar un trimestre en la tabla, el gráfico cambia automáticamente de forma y escala sin volver a seleccionar rangos. Se observa cómo los botones grises dentro del gráfico permiten filtrar directamente desde la imagen.",
+                        questions: [
+                            "¿Qué ocurre en la Tabla Dinámica si filtramos una categoría usando los botones integrados en el Gráfico Dinámico?",
+                            "¿Por qué en presentaciones ejecutivas solemos ocultar los botones grises de campo del Gráfico Dinámico?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Arquitectura de Visualización Dinámica",
+                        instruction: "Responde en tu cuaderno las siguientes cuestiones sobre gráficos dinámicos:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Has creado un Gráfico Dinámico muy limpio, pero los botones grises ('Suma de Ventas', 'Vendedor', 'Mes') tapan parte del título. ¿Cómo ocultas todos esos botones de campo?",
+                                a: "Orientación: Clic derecho sobre cualquiera de los botones grises -> 'Ocultar todos los botones de campo en el gráfico' (o en Pestaña Analizar gráfico dinámico -> Botones de campo)."
+                            },
+                            {
+                                q: "Reto 2: Si deseas mostrar la evolución mensual de ventas de 3 sucursales a lo largo de 12 meses, ¿qué tipo de Gráfico Dinámico es más legible: Circular (pastel) o Líneas?",
+                                a: "Orientación: Gráfico de Líneas (con marcadores), porque muestra claramente la tendencia temporal de múltiples series sin saturar."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Suite Visual de Inteligencia de Negocios",
+                        roles: [
+                            "Diseñador de Gráfico 1: Crea Gráfico Dinámico de Barras/Columnas para ranking de vendedores.",
+                            "Diseñador de Gráfico 2: Crea Gráfico Dinámico de Líneas para tendencia mensual.",
+                            "Estilista Visual: Oculta botones de campo, aplica paleta institucional y agrega etiquetas.",
+                            "Presentador: Demuestra la interactividad entre tabla y gráficos."
+                        ],
+                        product: "Hoja de visualización con 2 Gráficos Dinámicos estilizados, sin botones invasivos, vinculados a sus respectivas Tablas Dinámicas."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué limitaciones de tipos de gráfico existen en los Gráficos Dinámicos frente a los gráficos estándar (ej. dispersión XY o histogramas)?",
+                            "¿Cómo se logra que un Gráfico Dinámico se vea limpio y profesional?"
+                        ],
+                        interactiveTool: {
+                            name: "Inspección Visual de Gráficos Dinámicos",
+                            desc: "Cada equipo proyecta su pareja de gráficos dinámicos y realiza un filtrado en vivo ante la clase."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Comparación en vivo entre gráfico estático y gráfico dinámico filtrado.",
+                        formative: "Formativa: Revisión de limpieza visual (ocultar botones de campo y títulos claros).",
+                        summative: "Sumativa: Suite de 2 Gráficos Dinámicos sincronizados y defensa en plenaria."
+                    }
+                },
+                {
+                    id: 7,
+                    weekLabel: "Semana 4 (Tema 3 - Parte D)",
+                    dateLabel: "Febrero — Semana 4",
+                    topic: "3. Segmentación de Datos (Slicers), Escala de Tiempo y Conexiones de Informe",
+                    habitTitle: "5. Pensar ganar-ganar",
+                    habitDesc: "Diseñar controles visuales intuitivos (Slicers y Escalas de Tiempo) para que cualquier usuario pueda explorar los datos con un solo clic.",
+                    competence: "Integra Segmentadores de Datos (Slicers) y Escalas de Tiempo conectados simultáneamente a múltiples Tablas y Gráficos Dinámicos.",
+                    achievement: "Configura botones de segmentación de datos multicolumna, inserta escalas de tiempo cronológicas y vincula un mismo filtro a varios reportes mediante 'Conexiones de informes'.",
+                    keySkills: ["Creatividad", "Toma de decisiones", "Resolución de problemas", "Trabajo en equipo"],
+                    resources: "Computadoras con Excel, libro con múltiples Tablas y Gráficos Dinámicos, pizarra digital.",
+                    tab1: {
+                        title: "Control Remoto para tus Datos",
+                        type: "Demostración Interactiva",
+                        content: "El docente presiona un botón azul llamado 'Guatemala' en un panel lateral y al instante cambian 3 tablas y 3 gráficos distintos a la vez. Se pregunta: ¿cómo sabe un solo botón de segmentación que debe controlar varias tablas al mismo tiempo?",
+                        questions: [
+                            "¿Qué ventaja visual tiene una 'Segmentación de datos' frente al filtro desplegable tradicional de una celda?",
+                            "¿Qué requisito indispensable debe tener un campo para poder crear una 'Escala de tiempo' (Timeline)?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Sincronización Multi-Tabla con Conexiones de Informes",
+                        instruction: "Responde en tu cuaderno las siguientes preguntas técnicas sobre segmentadores:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Insertaste una Segmentación de Datos por 'Departamento', pero notas que al hacer clic solo cambia la Tabla Dinámica 1 y NO cambia la Tabla Dinámica 2. ¿Cuál es el comando exacto para vincularla a ambas?",
+                                a: "Orientación: Clic derecho sobre el Segmentador -> 'Conexiones de informes...' -> marcar las casillas de todas las Tablas Dinámicas que comparten ese origen de datos."
+                            },
+                            {
+                                q: "Reto 2: Si un segmentador tiene 8 botones uno debajo de otro y ocupa demasiado espacio vertical, ¿cómo lo conviertes en una barra horizontal de 4 columnas?",
+                                a: "Orientación: Seleccionar el segmentador -> Pestaña contextual 'Segmentación' -> grupo Botones -> cambiar 'Columnas' de 1 a 4."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Panel Interactivo Controlado por Slicers y Escala de Tiempo",
+                        roles: [
+                            "Especialista en Slicers: Inserta 2 segmentadores de datos y los configura en diseño multicolumna.",
+                            "Ingeniero Cronológico: Agrega una Escala de Tiempo (Timeline) filtrable por Trimestres/Meses.",
+                            "Arquitecto de Conexiones: Vincula todos los controles mediante 'Conexiones de informes'.",
+                            "Tester de Interactividad: Verifica que cada clic actualice todo el tablero simultáneamente."
+                        ],
+                        product: "Tablero interactivo de Tablas y Gráficos Dinámicos sincronizados mediante Segmentadores de Datos y Escala de Tiempo."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cómo se selecciona más de un botón a la vez dentro de un Segmentador de Datos (Selección múltiple o tecla Ctrl)?",
+                            "¿Qué hemos logrado construir a lo largo de las 4 semanas de Febrero sobre análisis dinámico de datos?"
+                        ],
+                        interactiveTool: {
+                            name: "Trivia de Cierre Febrero: Maestros de Tablas Dinámicas",
+                            desc: "Cierre de Febrero con 6 retos rápidos sobre áreas dinámicas, agrupación, campos calculados y conexiones de slicers."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Demostración del 'Control Remoto de Datos' en pizarra.",
+                        formative: "Formativa: Comprobación de 'Conexiones de informes' y diseño multicolumna de slicers.",
+                        summative: "Sumativa: Tablero sincronizado con Slicers y Escala de Tiempo expuesto en plenaria."
+                    }
+                }
+            ],
+            marzo: [
+                {
+                    id: 8,
+                    weekLabel: "Semana 1 (Tema 4 - Parte A)",
+                    dateLabel: "Marzo — Semana 1",
+                    topic: "4. Análisis de Hipótesis (Buscar Objetivo, Administrador de Escenarios y Tablas de Datos)",
+                    habitTitle: "4. Buscar primero entender, luego ser entendido",
+                    habitDesc: "Simular múltiples escenarios financieros (Pesimista, Realista, Optimista) antes de tomar decisiones estratégicas en un proyecto.",
+                    competence: "Evalúa proyecciones y metas financieras utilizando las herramientas de Análisis de Hipótesis (Buscar Objetivo y Administrador de Escenarios).",
+                    achievement: "Calcula valores de entrada necesarios para alcanzar una meta mediante 'Buscar objetivo' y compara múltiples escenarios en un resumen automatizado.",
+                    keySkills: ["Pensamiento crítico", "Toma de decisiones", "Resolución de problemas", "Trabajo en equipo"],
+                    resources: "Computadoras con Excel, modelo financiero de emprendimiento estudiantil (punto de equilibrio y notas), pizarra digital.",
+                    tab1: {
+                        title: "¿Qué nota necesito en el examen final para llegar a 85?",
+                        type: "Situación Problema Cotidiana",
+                        content: "Se proyecta el registro de notas de un estudiante con 3 bimestres ya calificados y el 4to bimestre vacío. En vez de adivinar probando números al azar para que el promedio dé 85.0, el docente usa 'Buscar objetivo' y Excel calcula la nota exacta en 1 segundo.",
+                        questions: [
+                            "¿Qué condición obligatoria debe cumplir la 'Celda objetivo' en la herramienta Buscar Objetivo (debe contener una fórmula)?",
+                            "¿Para qué sirve crear tres escenarios (Pesimista, Base, Optimista) en un presupuesto de negocio?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Ingeniería Inversa con Buscar Objetivo y Escenarios",
+                        instruction: "Analiza los parámetros de las herramientas de Análisis de Hipótesis y responde en tu cuaderno:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En un modelo de ventas, B1 es 'Precio (Q50)', B2 es 'Cantidad vendida (100)' y B3 es la fórmula '=B1*B2' (Ingresos = Q5,000). Si deseas saber cuántas unidades debes vender para lograr Q8,500 de ingresos manteniendo el precio en Q50, completa los 3 campos de Buscar Objetivo.",
+                                a: "Orientación: Definir la celda: B3 | Con el valor: 8500 | Cambiando la celda: B2. (Resultado: 170 unidades)."
+                            },
+                            {
+                                q: "Reto 2: En el 'Administrador de escenarios' (Pestaña Datos -> Previsión -> Análisis de hipótesis), ¿qué botón genera automáticamente una hoja nueva con una tabla comparativa de todos tus escenarios?",
+                                a: "Orientación: El botón 'Resumen...' (Resumen de escenario), seleccionando las celdas de resultado que deseas comparar."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Simulación Financiera de Emprendimiento Montano",
+                        roles: [
+                            "Modelador Base: Construye la estructura de Ingresos, Costos Fijos, Costos Variables y Utilidad.",
+                            "Analista de Punto de Equilibrio: Usa 'Buscar objetivo' para hallar cuántas unidades hacen Utilidad = Q0.",
+                            "Estratega de Escenarios: Configura Escenario Pesimista, Realista y Optimista.",
+                            "Relator Ejecutivo: Genera la hoja 'Resumen de escenario' y expone conclusiones."
+                        ],
+                        product: "Modelo financiero de emprendimiento con cálculo de Punto de Equilibrio (Buscar Objetivo) y hoja automatizada de Resumen de Escenarios."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué es indispensable asignar 'Nombres definidos' a las celdas antes de generar un Resumen de Escenarios?",
+                            "¿En qué situaciones empresariales o académicas usarían Buscar Objetivo?"
+                        ],
+                        interactiveTool: {
+                            name: "Duelo de Punto de Equilibrio",
+                            desc: "El docente cambia los costos fijos en pizarra y los equipos compiten por calcular el nuevo punto de equilibrio con Buscar Objetivo."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Cálculo de meta académica usando Buscar Objetivo en vivo.",
+                        formative: "Formativa: Revisión de fórmulas en celdas objetivo y nombres definidos de celdas.",
+                        summative: "Sumativa: Modelo financiero con Resumen de Escenarios y defensa en plenaria."
+                    }
+                },
+                {
+                    id: 9,
+                    weekLabel: "Semana 2 (Tema 4 - Parte B)",
+                    dateLabel: "Marzo — Semana 2",
+                    topic: "4. Automatización de Tareas: Grabadora de Macros y Botones de Ejecución",
+                    habitTitle: "7. Afilar la sierra",
+                    habitDesc: "Automatizar procesos repetitivos mediante macros grabadas con disciplina y seguridad para multiplicar la productividad.",
+                    competence: "Automatiza secuencias repetitivas de formato, limpieza y navegación en Excel mediante la Grabadora de Macros y controles de botón.",
+                    achievement: "Graba macros limpias sin pasos redundantes, las asigna a botones gráficos personalizados y guarda el libro habilitado para macros (.xlsm).",
+                    keySkills: ["Resolución de problemas", "Pensamiento crítico", "Creatividad", "Toma de decisiones"],
+                    resources: "Computadoras con Excel (pestaña Programador/Desarrollador habilitada), guía de buenas prácticas de grabación de macros, pizarra digital.",
+                    tab1: {
+                        title: "El Robot Invisible Dentro de Excel",
+                        type: "Demostración de Automatización",
+                        content: "El docente tiene una tabla desordenada. Presiona un botón azul llamado 'Formatear Reporte' y en 0.5 segundos Excel aplica bordes, colores, moneda, ajusta columnas y ordena los datos solo. Se explica que detrás hay una Macro grabada.",
+                        questions: [
+                            "¿Por qué un archivo que contiene macros DEBE guardarse con extensión '.xlsm' y NO como '.xlsx'?",
+                            "¿Qué pasa si mientras estamos grabando una macro nos equivocamos y hacemos 10 clics innecesarios?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Protocolo de Grabación Segura y Referencias en Macros",
+                        instruction: "Responde en tu cuaderno las siguientes preguntas clave antes de grabar tu primera macro:",
+                        challenges: [
+                            {
+                                q: "Reto 1: ¿Cuál es la regla de oro de las 3 P antes de presionar 'Grabar macro'?",
+                                a: "Orientación: 1) Planificar cada paso antes de grabar. 2) Posicionarse en la celda correcta antes de iniciar (o hacer clic en ella al empezar). 3) Parar (Detener grabación) inmediatamente al terminar el último paso."
+                            },
+                            {
+                                q: "Reto 2: Si guardas un libro con macros como '.xlsx' estándar, ¿qué advertencia muestra Excel y qué ocurre con tus macros?",
+                                a: "Orientación: Excel advierte que las características de VBA/Macros no se pueden guardar en libros libres de macros; si aceptas guardar como .xlsx, todas las macros se eliminan permanentemente."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Panel de Botones Automatizados para Reportes",
+                        roles: [
+                            "Diseñador de Guion: Escribe la secuencia exacta de pasos antes de grabar.",
+                            "Grabador de Macro 1: Graba macro 'Aplicar_Formato_Institucional'.",
+                            "Grabador de Macro 2: Graba macro 'Limpiar_Formulario' y 'Navegar_Dashboard'.",
+                            "Diseñador de Interfaz: Inserta formas/botones estilizados y les asigna las macros; guarda en .xlsm."
+                        ],
+                        product: "Libro habilitado para macros ('Automatizacion_Montano.xlsm') con al menos 3 botones funcionales que formatean, limpian datos y navegan entre hojas."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cómo se habilita la pestaña 'Programador' (o 'Desarrollador') en la cinta de opciones de Excel?",
+                            "¿Qué precauciones de ciberseguridad debemos tener al abrir archivos .xlsm descargados de internet?"
+                        ],
+                        interactiveTool: {
+                            name: "Prueba en Vivo de Botones Automatizados",
+                            desc: "Cada equipo proyecta su libro .xlsm y ejecuta sus botones frente a la clase comprobando que no aparezcan errores."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Demostración del botón 'Formatear Reporte' en 0.5 segundos.",
+                        formative: "Formativa: Supervisión de detención oportuna de grabación y extensión .xlsm.",
+                        summative: "Sumativa: Libro .xlsm con 3 macros funcionales asignadas a botones y exposición en plenaria."
+                    }
+                },
+                {
+                    id: 10,
+                    weekLabel: "Semana 3 (Tema 4 - Cierre Unidad I)",
+                    dateLabel: "Marzo — Semana 3",
+                    topic: "4. Proyecto Integrador Final: Dashboard Ejecutivo Automatizado de Unidad I",
+                    habitTitle: "6. Sinergizar",
+                    habitDesc: "Integrar todas las competencias de Excel Avanzado (funciones lógicas/búsqueda, tablas dinámicas, slicers, escenarios y macros) en un sistema de inteligencia de negocios.",
+                    competence: "Diseña e implementa un Dashboard Ejecutivo integral en Excel que transforma datos complejos en indicadores visuales interactivos y automatizados.",
+                    achievement: "Entrega y sustenta un libro .xlsm completo con arquitectura de 3 capas (Datos Maestros, Motor Dinámico/Cálculos y Dashboard Ejecutivo interactivo).",
+                    keySkills: ["Trabajo en equipo", "Pensamiento crítico", "Creatividad", "Resolución de problemas", "Toma de decisiones", "Comunicación"],
+                    resources: "Computadoras con Excel, caso de estudio integral 'Inteligencia Comercial Colegio Montano', rúbrica de evaluación final de Unidad I.",
+                    tab1: {
+                        title: "Arquitectura de 3 Capas en Inteligencia de Negocios",
+                        type: "Planificación Estratégica",
+                        content: "Se proyecta el esquema profesional de todo proyecto BI en Excel: Capa 1 (Base de Datos limpia en Ctrl+T), Capa 2 (Motor de Cálculos, Tablas Dinámicas y Escenarios) y Capa 3 (Dashboard Ejecutivo visual con KPIs, Gráficos Dinámicos, Slicers y Botones Macro).",
+                        questions: [
+                            "¿Por qué nunca debemos mezclar los datos crudos en la misma hoja donde está el Dashboard ejecutivo?",
+                            "¿Cómo ayudan las tarjetas de KPIs superiores a que un directivo entienda el estado del negocio en 5 segundos?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Diseño del Wireframe (Boceto) del Dashboard",
+                        instruction: "Dibuja en tu cuaderno la distribución espacial de tu Dashboard (Tarjetas KPI arriba, Gráficos Dinámicos al centro, Slicers y Botones Macro a la izquierda) y verifica:",
+                        challenges: [
+                            {
+                                q: "Reto 1: ¿Cómo vinculas el valor calculado dentro de una Tabla Dinámica (ej. Total de Ventas en celda B5 de la hoja 'Motor') hacia una tarjeta visual grande en la hoja 'Dashboard'?",
+                                a: "Orientación: Insertar una forma rectangular estilizada -> hacer clic en la barra de fórmulas -> escribir '=' -> seleccionar la celda de la Tabla Dinámica (ej. =Motor!B5) y presionar Enter."
+                            },
+                            {
+                                q: "Reto 2: ¿Qué pasos finales de acabado ejecutivo (Vista -> Mostrar) convierten una hoja de Excel en un tablero tipo aplicación web?",
+                                a: "Orientación: Desmarcar 'Líneas de cuadrícula' y 'Encabezados' en la pestaña Vista, ocultar las hojas intermedias de cálculo si se desea, y dejar visibles solo los botones de navegación."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Construcción del Dashboard Ejecutivo Integrador (Unidad I)",
+                        roles: [
+                            "Ingeniero de Datos y Búsquedas: Estructura tablas maestras con Ctrl+T, BUSCARX/BUSCARV y SI.ERROR.",
+                            "Analista Dinámico: Construye Tablas y Gráficos Dinámicos con campos calculados.",
+                            "Especialista en Interactividad y Macros: Configura Slicers conectados, Escala de tiempo y botones Macro (.xlsm).",
+                            "Director de Diseño Ejecutivo: Maqueta tarjetas KPI, oculta cuadrícula y lidera la sustentación."
+                        ],
+                        product: "Libro 'Dashboard_Ejecutivo_Unidad1_3roBasico.xlsm' de 3 capas completamente funcional, estético, interactivo y libre de errores."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué decisiones estratégicas permite tomar su Dashboard al interactuar con los segmentadores y escalas de tiempo?",
+                            "¿Cómo se complementan las funciones lógicas, tablas dinámicas y macros en el mundo universitario y profesional?"
+                        ],
+                        interactiveTool: {
+                            name: "Expo-BI Tercero Básico: Sustentación Final de Dashboards",
+                            desc: "Cada equipo proyecta su Dashboard en pantalla completa, demuestra sus filtros y macros en vivo, y es evaluado con la rúbrica de cierre de Unidad I."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Revisión del esquema de 3 capas (Datos -> Motor -> Dashboard).",
+                        formative: "Formativa: Auditoría técnica de conexiones de slicers, tarjetas KPI dinámicas y botones macro.",
+                        summative: "Sumativa: Evaluación integral del Dashboard Ejecutivo (.xlsm) y sustentación final en plenaria."
+                    }
+                }
+            ]
+        };
+
+        // Estado actual de la pizarra
+        let currentMonth = 'enero';
+        let currentPlanIndex = 0;
+        let currentTab = 1;
+
+        // Variables del temporizador
+        let timerSeconds = 300;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        // Inicialización al cargar la página
+        window.onload = function() {
+            selectMonth('enero');
+        };
+
+        // Función de Pantalla Completa para proyección en aula
+        function toggleFullScreen() {
+            const docEl = document.documentElement;
+            const icon = document.getElementById('fullscreen-icon');
+            const text = document.getElementById('fullscreen-text');
+
+            if (!document.fullscreenElement) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen().catch(err => {
+                        showToast("El navegador bloqueó pantalla completa automática; usa F11 si estás en ventana embebida.");
+                    });
+                }
+                icon.classList.replace('fa-expand', 'fa-compress');
+                text.textContent = "Salir Pantalla Completa";
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+                icon.classList.replace('fa-compress', 'fa-expand');
+                text.textContent = "Pantalla Completa";
+            }
+        }
+
+        // Escuchar cambios de fullscreen con tecla ESC
+        document.addEventListener('fullscreenchange', () => {
+            const icon = document.getElementById('fullscreen-icon');
+            const text = document.getElementById('fullscreen-text');
+            if (!document.fullscreenElement) {
+                icon.classList.replace('fa-compress', 'fa-expand');
+                text.textContent = "Pantalla Completa";
+            }
+        });
+
+        // Seleccionar Mes (Enero, Febrero, Marzo)
+        function selectMonth(month) {
+            currentMonth = month;
+            currentPlanIndex = 0;
+
+            // Actualizar estilos de botones de mes
+            document.querySelectorAll('.month-btn').forEach(btn => {
+                btn.classList.remove('bg-[#F7D615]', 'text-[#1269A8]', 'shadow');
+                btn.classList.add('bg-[#1269A8]', 'text-white');
+            });
+            const activeMonthBtn = document.getElementById(`btn-month-${month}`);
+            activeMonthBtn.classList.remove('bg-[#1269A8]', 'text-white');
+            activeMonthBtn.classList.add('bg-[#F7D615]', 'text-[#1269A8]', 'shadow');
+
+            // Renderizar botones de semanas correspondientes al mes
+            renderWeekButtons();
+            loadPlan(0);
+        }
+
+        // Renderizar menú de semanas dentro del mes activo
+        function renderWeekButtons() {
+            const container = document.getElementById('weeks-container');
+            const monthPlans = plansData[currentMonth];
+            
+            let html = `<span class="text-xs font-bold uppercase tracking-wider text-[#88B5C7] mr-1 flex items-center gap-1">
+                            <i class="fa-solid fa-layer-group"></i> Semana:
+                        </span>`;
+
+            monthPlans.forEach((plan, idx) => {
+                const isActive = idx === currentPlanIndex;
+                const activeClasses = isActive 
+                    ? 'bg-[#A6B046] text-white border-2 border-[#F7D615] shadow-md' 
+                    : 'bg-[#1269A8]/80 text-white hover:bg-[#54887D] border border-[#88B5C7]/40';
+                
+                html += `
+                    <button onclick="loadPlan(${idx})" 
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${activeClasses}">
+                        <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px]">Plan ${plan.id}</span>
+                        <span>${plan.weekLabel}</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Cargar toda la información del Plan seleccionado
+        function loadPlan(index) {
+            currentPlanIndex = index;
+            renderWeekButtons();
+
+            const plan = plansData[currentMonth][index];
+
+            // Actualizar Encabezado del Plan
+            document.getElementById('badge-plan-num').textContent = `Plan #${plan.id} de 10`;
+            document.getElementById('badge-month-week').textContent = `${capitalize(currentMonth)} — ${plan.weekLabel}`;
+            document.getElementById('badge-date').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> Fecha: ${plan.dateLabel}`;
+            document.getElementById('plan-topic').textContent = plan.topic;
+
+            // Hábito Montano
+            document.getElementById('plan-habit-title').textContent = plan.habitTitle;
+            document.getElementById('plan-habit-desc').textContent = plan.habitDesc;
+
+            // Elementos CNB
+            document.getElementById('plan-competence').textContent = plan.competence;
+            document.getElementById('plan-achievement').textContent = plan.achievement;
+            document.getElementById('plan-resources').textContent = plan.resources;
+
+            // Competencias Clave (Badges)
+            const skillsContainer = document.getElementById('plan-key-skills');
+            skillsContainer.innerHTML = plan.keySkills.map(skill => 
+                `<span class="bg-[#88B5C7]/30 text-[#1269A8] font-bold text-[11px] px-2 py-0.5 rounded-lg border border-[#88B5C7]">${skill}</span>`
+            ).join('');
+
+            // Evaluación en Tres Momentos
+            document.getElementById('three-moments-eval').innerHTML = `
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#F7D615]">
+                    <div class="text-xs font-extrabold text-[#1269A8] uppercase">1. Evaluación Inicial (Diagnóstica)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.initial}</p>
+                </div>
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#54887D]">
+                    <div class="text-xs font-extrabold text-[#54887D] uppercase">2. Evaluación Formativa (Proceso)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.formative}</p>
+                </div>
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#1269A8]">
+                    <div class="text-xs font-extrabold text-[#1269A8] uppercase">3. Evaluación Sumativa (Producto)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.summative}</p>
+                </div>
+            `;
+
+            // Reiniciar rúbrica al cambiar de plan y abrir Pestaña I
+            resetRubric();
+            selectTab(1);
+        }
+
+        // Seleccionar Pestaña de la Secuencia Didáctica (I, II, III, IV)
+        function selectTab(tabNum) {
+            currentTab = tabNum;
+
+            // Actualizar botones de pestañas
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const badge = btn.querySelector('span');
+                if (i === tabNum) {
+                    btn.classList.remove('bg-[#0e5285]', 'text-white', 'hover:bg-[#54887D]');
+                    btn.classList.add('bg-[#F7D615]', 'text-[#1269A8]', 'shadow-md');
+                    badge.classList.remove('bg-white/20', 'text-white');
+                    badge.classList.add('bg-[#1269A8]', 'text-white');
+                } else {
+                    btn.classList.remove('bg-[#F7D615]', 'text-[#1269A8]', 'shadow-md');
+                    btn.classList.add('bg-[#0e5285]', 'text-white', 'hover:bg-[#54887D]');
+                    badge.classList.remove('bg-[#1269A8]', 'text-white');
+                    badge.classList.add('bg-white/20', 'text-white');
+                }
+            }
+
+            // Ajustar tiempo sugerido en el temporizador según la pestaña
+            const defaultTimes = { 1: 5, 2: 20, 3: 30, 4: 15 };
+            setTimerMinutes(defaultTimes[tabNum]);
+
+            // Renderizar contenido de la pestaña
+            const plan = plansData[currentMonth][currentPlanIndex];
+            const area = document.getElementById('tab-content-area');
+            area.classList.remove('fade-in');
+            void area.offsetWidth;
+            area.classList.add('fade-in');
+
+            if (tabNum === 1) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#F7D615] text-[#1269A8] text-xs font-extrabold px-3 py-1 rounded-full uppercase">${plan.tab1.type}</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab1.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: ~5 minutos
+                            </span>
+                        </div>
+                        <div class="bg-[#F2F5E9] p-5 rounded-2xl border-2 border-[#88B5C7] text-slate-800 text-base leading-relaxed">
+                            ${plan.tab1.content}
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-2 border-[#A6B046]">
+                            <h4 class="font-extrabold text-sm text-[#54887D] uppercase mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-comments"></i> Preguntas Exploratorias para Activar Conocimientos:
+                            </h4>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                                ${plan.tab1.questions.map(q => `<li class="font-medium">${q}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 2) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#54887D] text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Producción Propia &bull; Sin Copy-Paste</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab2.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 20 minutos
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-700 bg-[#F2F5E9] p-4 rounded-xl border border-[#88B5C7] font-medium">
+                            <i class="fa-solid fa-pen-to-square text-[#1269A8] mr-1"></i> ${plan.tab2.instruction}
+                        </p>
+                        <div class="space-y-4">
+                            ${plan.tab2.challenges.map((item, i) => `
+                                <div class="bg-white border-2 border-[#88B5C7] rounded-2xl p-4 shadow-sm">
+                                    <p class="font-bold text-[#1269A8] text-sm sm:text-base mb-3">${item.q}</p>
+                                    <button onclick="toggleSolution('sol-${i}')" 
+                                            class="bg-[#1269A8] hover:bg-[#54887D] text-white text-xs font-bold px-4 py-2 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-eye"></i> Mostrar / Ocultar Orientación de Autoevaluación
+                                    </button>
+                                    <div id="sol-${i}" class="hidden mt-3 bg-[#F2F5E9] border-l-4 border-[#A6B046] p-3.5 rounded-r-xl text-xs sm:text-sm text-slate-800 fade-in">
+                                        <strong class="text-[#54887D]"><i class="fa-solid fa-lightbulb text-[#A6B046] mr-1"></i> Guía de Verificación:</strong> ${item.a}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 3) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#A6B046] text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Aprendizaje Cooperativo por Roles</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab3.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 30 minutos
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-[#F2F5E9] p-4 rounded-2xl border-2 border-[#88B5C7]">
+                                <h4 class="font-extrabold text-sm text-[#1269A8] uppercase mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-users-gear text-[#54887D]"></i> Asignación de Roles en el Equipo:
+                                </h4>
+                                <ul class="space-y-2 text-xs sm:text-sm text-slate-800">
+                                    ${plan.tab3.roles.map(r => `
+                                        <li class="bg-white p-2.5 rounded-xl border border-[#88B5C7]/50 flex items-start gap-2">
+                                            <i class="fa-solid fa-check-circle text-[#A6B046] mt-0.5"></i>
+                                            <span>${r}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border-2 border-[#54887D] flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-extrabold text-sm text-[#54887D] uppercase mb-2 flex items-center gap-2">
+                                        <i class="fa-solid fa-trophy text-[#F7D615] bg-[#1269A8] p-1 rounded"></i> Producto Concreto Esperado:
+                                    </h4>
+                                    <p class="text-sm sm:text-base text-slate-800 font-semibold leading-relaxed mt-2">
+                                        ${plan.tab3.product}
+                                    </p>
+                                </div>
+                                <div class="mt-4 bg-[#F2F5E9] p-3 rounded-xl text-xs text-[#1269A8] font-semibold">
+                                    <i class="fa-solid fa-handshake mr-1"></i> Recuerda aplicar el Hábito Montano: <em>Sinergizar</em> y <em>Pensar ganar-ganar</em> durante el modelado en Excel.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 4) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#1269A8] text-[#F7D615] text-xs font-extrabold px-3 py-1 rounded-full uppercase">Socialización y Síntesis</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">Plenaria de Rutas de Solución y Cierre</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 15 minutos
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-[#F2F5E9] p-4 rounded-2xl border-2 border-[#1269A8]">
+                                <h4 class="font-extrabold text-sm text-[#1269A8] uppercase mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-microphone-lines"></i> Preguntas Dirigidas de Verificación:
+                                </h4>
+                                <p class="text-xs text-slate-600 mb-3">Cada equipo expone brevemente su modelo y responde:</p>
+                                <ul class="space-y-2 text-sm text-slate-800 list-disc pl-5">
+                                    ${plan.tab4.plenaryQuestions.map(pq => `<li class="font-semibold">${pq}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="bg-gradient-to-br from-[#1269A8] to-[#54887D] text-white p-5 rounded-2xl shadow-md flex flex-col justify-between">
+                                <div>
+                                    <span class="bg-[#F7D615] text-[#1269A8] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+                                        <i class="fa-solid fa-gamepad mr-1"></i> Dinámica / Simulador de Cierre
+                                    </span>
+                                    <h4 class="text-lg font-extrabold mt-2 text-[#F7D615]">${plan.tab4.interactiveTool.name}</h4>
+                                    <p class="text-sm text-white/95 mt-2 leading-relaxed">${plan.tab4.interactiveTool.desc}</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-white/20 text-xs text-[#F2F5E9] flex items-center justify-between">
+                                    <span>Evalúa al equipo expositor en la rúbrica inferior</span>
+                                    <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Acordeón para soluciones ocultas en Pestaña II
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        // Lógica del Temporizador de Aula
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function setTimerMinutes(mins) {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerSeconds = mins * 60;
+            updateTimerDisplay();
+            const btn = document.getElementById('timer-toggle-btn');
+            btn.innerHTML = `<i class="fa-solid fa-play"></i> Iniciar`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btn.innerHTML = `<i class="fa-solid fa-play"></i> Continuar`;
+            } else {
+                isTimerRunning = true;
+                btn.innerHTML = `<i class="fa-solid fa-pause"></i> Pausar`;
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        btn.innerHTML = `<i class="fa-solid fa-check"></i> Tiempo`;
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            const defaultTimes = { 1: 5, 2: 20, 3: 30, 4: 15 };
+            setTimerMinutes(defaultTimes[currentTab] || 5);
+        }
+
+        // Cálculo interactivo de la Rúbrica de Plenaria
+        function calculateRubric() {
+            let total = 0;
+            let answered = 0;
+            for (let i = 1; i <= 4; i++) {
+                const selected = document.querySelector(`input[name="crit${i}"]:checked`);
+                if (selected) {
+                    total += parseInt(selected.value, 10);
+                    answered++;
+                }
+            }
+            document.getElementById('rubric-score').textContent = `${total} / 100 pts`;
+
+            const fb = document.getElementById('rubric-feedback');
+            if (answered < 4) {
+                fb.textContent = `Faltan ${4 - answered} criterio(s) por evaluar.`;
+                fb.className = "text-xs font-bold text-[#54887D]";
+            } else {
+                if (total >= 85) {
+                    fb.textContent = "¡Desempeño Sobresaliente! Dominio avanzado de Excel e inteligencia de datos ejemplar.";
+                    fb.className = "text-xs font-extrabold text-[#1269A8]";
+                } else if (total >= 65) {
+                    fb.textContent = "Buen desempeño. Se recomienda reforzar la argumentación técnica en plenaria.";
+                    fb.className = "text-xs font-extrabold text-[#54887D]";
+                } else {
+                    fb.textContent = "En desarrollo. Acompañar al equipo en la auditoría de fórmulas y conexiones dinámicas.";
+                    fb.className = "text-xs font-extrabold text-amber-700";
+                }
+            }
+        }
+
+        function resetRubric() {
+            document.querySelectorAll('#rubric-body input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('rubric-score').textContent = "0 / 100 pts";
+            const fb = document.getElementById('rubric-feedback');
+            fb.textContent = "Marca los 4 criterios para obtener la retroalimentación.";
+            fb.className = "text-xs font-bold text-[#54887D]";
+        }
+
+        function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        // Notificación visual no intrusiva (sin alert)
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 right-5 bg-[#1269A8] text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border-2 border-[#F7D615] z-50 fade-in";
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+    </script>
+</body>
+</html>

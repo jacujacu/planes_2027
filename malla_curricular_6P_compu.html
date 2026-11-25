@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malla Curricular Computación - 6.° Primaria (Ciclo 2027)</title>
+<style>
+  :root {
+    --azul-principal: #1269A8;
+    --amarillo-brillante: #F7D615;
+    --verde-grisaceo: #54887D;
+    --azul-claro: #88B5C7;
+    --verde-oliva: #A6B046;
+    --blanco-suave: #F2F5E9;
+    --texto-oscuro: #1E293B;
+    --blanco: #FFFFFF;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--blanco-suave);
+    color: var(--texto-oscuro);
+    padding: 16px;
+    line-height: 1.5;
+  }
+
+  #pizarra-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    background-color: var(--blanco-suave);
+    border: 4px solid var(--amarillo-brillante);
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(18, 105, 168, 0.16);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #pizarra-container:fullscreen {
+    max-width: 100%;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
+  /* Encabezado */
+  .header-pizarra {
+    background: linear-gradient(135deg, var(--azul-principal) 0%, #0d4f80 100%);
+    color: var(--blanco);
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 4px solid var(--amarillo-brillante);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-institucional {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background-color: var(--blanco);
+    border-radius: 10px;
+    padding: 4px;
+    border: 2px solid var(--amarillo-brillante);
+  }
+
+  .titulo-bloque h1 {
+    font-size: 1.32rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+  }
+
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.84rem;
+  }
+
+  .badge-meta {
+    background-color: rgba(255, 255, 255, 0.16);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .badge-ciclo {
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .btn-fullscreen {
+    background-color: var(--amarillo-brillante);
+    color: var(--texto-oscuro);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .btn-fullscreen:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+
+  /* Navegación por pestañas */
+  .tabs-bar {
+    background-color: #e4ead5;
+    padding: 12px 24px 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 3px solid var(--azul-principal);
+  }
+
+  .tab-btn {
+    background-color: var(--blanco);
+    color: var(--azul-principal);
+    border: 2px solid var(--verde-grisaceo);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    background-color: #dce9ef;
+  }
+
+  .tab-btn.active {
+    background-color: var(--azul-principal);
+    color: var(--blanco);
+    border-color: var(--azul-principal);
+  }
+
+  /* Contenido principal */
+  .content-area {
+    padding: 24px;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Tarjeta de Unidad y Competencia */
+  .competencia-card {
+    background: linear-gradient(135deg, var(--blanco) 0%, #f7f9f2 100%);
+    border: 2px solid var(--verde-grisaceo);
+    border-left: 8px solid var(--azul-principal);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(84, 136, 125, 0.1);
+  }
+
+  .competencia-tag {
+    display: inline-block;
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .unidad-titulo {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--azul-principal);
+    margin-bottom: 6px;
+  }
+
+  .competencia-texto {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+  }
+
+  /* Barra de controles globales por pestaña */
+  .toolbar-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn-accion-secundaria {
+    background-color: var(--verde-grisaceo);
+    color: var(--blanco);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .btn-accion-secundaria:hover {
+    opacity: 0.9;
+  }
+
+  /* Tarjetas de Indicador de Logro y Contenidos */
+  .indicador-card {
+    background-color: var(--blanco);
+    border: 2px solid var(--verde-grisaceo);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .indicador-header {
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: var(--blanco);
+  }
+
+  .indicador-info {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .indicador-codigo {
+    display: inline-block;
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 2px 9px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+
+  .indicador-titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--verde-grisaceo);
+  }
+
+  .btn-toggle-saberes {
+    background-color: var(--azul-principal);
+    color: var(--blanco);
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .btn-toggle-saberes:hover {
+    background-color: #0e5386;
+  }
+
+  .saberes-panel {
+    display: none;
+    background-color: rgba(136, 181, 199, 0.28);
+    border-top: 2px solid var(--azul-claro);
+    padding: 18px 22px;
+  }
+
+  .saberes-panel.open {
+    display: block;
+  }
+
+  .grid-contenidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .bloque-contenido {
+    background-color: var(--blanco);
+    border: 1px solid var(--verde-grisaceo);
+    border-top: 4px solid var(--azul-principal);
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  .bloque-contenido.proc {
+    border-top-color: var(--verde-grisaceo);
+  }
+
+  .bloque-contenido.act {
+    border-top-color: var(--verde-oliva);
+  }
+
+  .bloque-titulo {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--azul-principal);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.4px;
+  }
+
+  .bloque-contenido.proc .bloque-titulo {
+    color: var(--verde-grisaceo);
+  }
+
+  .bloque-contenido.act .bloque-titulo {
+    color: #6d7524;
+  }
+
+  .saberes-lista {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .saberes-lista li {
+    background-color: var(--blanco-suave);
+    border-left: 3px solid var(--azul-principal);
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+  }
+
+  .bloque-contenido.proc .saberes-lista li {
+    border-left-color: var(--verde-grisaceo);
+  }
+
+  .bloque-contenido.act .saberes-lista li {
+    border-left-color: var(--verde-oliva);
+  }
+
+  /* Tarjeta de Proyecto Integrador */
+  .proyecto-box {
+    margin-top: 14px;
+    background-color: var(--blanco);
+    border: 2px dashed var(--verde-grisaceo);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.93rem;
+  }
+
+  .proyecto-box strong {
+    color: var(--azul-principal);
+  }
+
+  /* Contextualización y Evaluación */
+  .context-note {
+    background-color: var(--blanco);
+    border-left: 6px solid var(--verde-oliva);
+    border: 1px solid var(--verde-grisaceo);
+    border-left-width: 6px;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+  }
+
+  /* Pie institucional */
+  .footer-pizarra {
+    background-color: #e4ead5;
+    border-top: 2px solid var(--verde-grisaceo);
+    padding: 12px 24px;
+    font-size: 0.82rem;
+    color: var(--verde-grisaceo);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div id="pizarra-container">
+  <!-- Encabezado Institucional -->
+  <header class="header-pizarra">
+    <div class="header-left">
+      <img class="logo-institucional" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s" alt="Logo Colegio Montano">
+      <div class="titulo-bloque">
+        <h1>Malla Curricular Interactiva — Sexto Primaria</h1>
+        <div class="meta-badges">
+          <span class="badge-meta">Colegio Montano</span>
+          <span class="badge-meta">Curso: Computación</span>
+          <span class="badge-meta">Área Base CNB: Productividad y Desarrollo</span>
+          <span class="badge-meta">Docente: Prof. Jorge Castañeda</span>
+          <span class="badge-ciclo">Ciclo Escolar 2027</span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn-fullscreen" id="btnFullscreen" onclick="toggleFullScreen()">
+      ⛶ Pantalla completa
+    </button>
+  </header>
+
+  <!-- Pestañas Horizontales -->
+  <nav class="tabs-bar" role="tablist">
+    <button type="button" class="tab-btn active" onclick="openTab(event, 'unidad1')">Unidad 1</button>
+    <button type="button" class="tab-btn" onclick="openTab(event, 'unidad2')">Unidad 2</button>
+    <button type="button" class="tab-btn" onclick="openTab(event, 'unidad3')">Unidad 3</button>
+    <button type="button" class="tab-btn" onclick="openTab(event, 'unidad4')">Unidad 4</button>
+    <button type="button" class="tab-btn" onclick="openTab(event, 'evaluacion')">Enfoque y Evaluación</button>
+  </nav>
+
+  <!-- Contenido de Unidades -->
+  <main class="content-area">
+
+    <!-- UNIDAD 1 -->
+    <section id="unidad1" class="tab-panel active">
+      <div class="competencia-card">
+        <span class="competencia-tag">Unidad 1 • Competencia CNB (Productividad y Desarrollo - Comp. 3)</span>
+        <div class="unidad-titulo">Unidad 1: Arquitectura del Computador y Gestión de Archivos</div>
+        <div class="competencia-texto">
+          Identifica la presencia de tecnología como alternativa innovadora para la solución de problemas de su entorno inmediato.
+        </div>
+      </div>
+
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 1.1</span>
+            <h2 class="indicador-titulo">Utiliza los recursos tecnológicos a su alcance organizando su entorno digital de trabajo.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel open">
+          <div class="grid-contenidos">
+            <div class="bloque-contenido">
+              <div class="bloque-titulo">Contenidos Declarativos</div>
+              <ul class="saberes-lista">
+                <li>Historia y evolución de las computadoras.</li>
+                <li>Hardware interno y externo (periféricos de entrada, salida y almacenamiento).</li>
+                <li>Unidades de medida de almacenamiento (Byte, KB, MB, GB, TB).</li>
+                <li>Sistemas operativos y entorno gráfico.</li>
+              </ul>
+            </div>
+            <div class="bloque-contenido proc">
+              <div class="bloque-titulo">Contenidos Procedimentales</div>
+              <ul class="saberes-lista">
+                <li>Clasificación de dispositivos periféricos según su función.</li>
+                <li>Organización jerárquica de carpetas, subcarpetas y extensiones de archivo.</li>
+                <li>Configuración básica del sistema, accesos directos y mantenimiento preventivo.</li>
+              </ul>
+            </div>
+            <div class="bloque-contenido act">
+              <div class="bloque-titulo">Contenidos Actitudinales</div>
+              <ul class="saberes-lista">
+                <li>Cuidado, higiene y ergonomía en el uso del equipo de cómputo.</li>
+                <li>Orden y responsabilidad en la gestión de archivos personales.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proyecto-box">
+            <strong>Proyecto Integrador (Evaluación Sumativa Unidad 1):</strong> Mapa conceptual digital sobre las partes de la computadora y estructura de carpetas organizada.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- UNIDAD 2 -->
+    <section id="unidad2" class="tab-panel">
+      <div class="competencia-card">
+        <span class="competencia-tag">Unidad 2 • Competencia CNB (Productividad y Desarrollo - Comp. 1)</span>
+        <div class="unidad-titulo">Unidad 2: Producción de Documentos y Presentaciones Multimedia</div>
+        <div class="competencia-texto">
+          Plantea opciones de solución a problemas que inciden en las situaciones críticas de la comunidad, a partir de la información disponible.
+        </div>
+      </div>
+
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 2.1</span>
+            <h2 class="indicador-titulo">Elabora documentos estructurados y presentaciones visuales para comunicar información de forma clara y creativa.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel open">
+          <div class="grid-contenidos">
+            <div class="bloque-contenido">
+              <div class="bloque-titulo">Contenidos Declarativos</div>
+              <ul class="saberes-lista">
+                <li>Procesador de textos: formato avanzado, estilos, tablas, encabezados y pies de página.</li>
+                <li>Herramientas de revisión ortográfica y diseño de página.</li>
+                <li>Presentaciones digitales: diseño de diapositivas, transiciones, animaciones e hipervínculos.</li>
+              </ul>
+            </div>
+            <div class="bloque-contenido proc">
+              <div class="bloque-titulo">Contenidos Procedimentales</div>
+              <ul class="saberes-lista">
+                <li>Redacción y maquetación de informes escolares aplicando normas básicas de presentación.</li>
+                <li>Inserción y edición de imágenes, formas y gráficos SmartArt.</li>
+                <li>Creación de presentaciones interactivas integrando audio, video y enlaces internos.</li>
+              </ul>
+            </div>
+            <div class="bloque-contenido act">
+              <div class="bloque-titulo">Contenidos Actitudinales</div>
+              <ul class="saberes-lista">
+                <li>Valoración de la estética, claridad y buena ortografía al comunicar ideas.</li>
+                <li>Respeto por la autoría de los textos e imágenes utilizados.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proyecto-box">
+            <strong>Proyecto Integrador (Evaluación Sumativa Unidad 2):</strong> Revista o trifoliar informativo sobre una problemática ambiental o cultural de su comunidad.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- UNIDAD 3 -->
+    <section id="unidad3" class="tab-panel">
+      <div class="competencia-card">
+        <span class="competencia-tag">Unidad 3 • Competencia CNB (Productividad y Desarrollo - Comp. 2)</span>
+        <div class="unidad-titulo">Unidad 3: Análisis de Datos con Hojas de Cálculo</div>
+        <div class="competencia-texto">
+          Establece la relación entre la aplicación de normas de calidad y el mejoramiento continuo en los procesos productivos y de servicio.
+        </div>
+      </div>
+
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 3.1</span>
+            <h2 class="indicador-titulo">Organiza datos numéricos y aplica fórmulas y gráficos básicos para interpretar información.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel open">
+          <div class="grid-contenidos">
+            <div class="bloque-contenido">
+              <div class="bloque-titulo">Contenidos Declarativos</div>
+              <ul class="saberes-lista">
+                <li>Entorno de la hoja de cálculo: libros, hojas, filas, columnas y celdas.</li>
+                <li>Tipos de datos (texto, número, fecha, moneda) y formato de celdas.</li>
+                <li>Operadores aritméticos y fórmulas básicas.</li>
+                <li>Funciones elementales (SUMA, PROMEDIO, MAX, MIN, CONTAR).</li>
+                <li>Gráficos estadísticos (barras, columnas y circular).</li>
+              </ul>
+            </div>
+            <div class="bloque-contenido proc">
+              <div class="bloque-titulo">Contenidos Procedimentales</div>
+              <ul class="saberes-lista">
+                <li>Diseño de tablas de presupuestos escolares, inventarios o control de gastos.</li>
+                <li>Construcción de fórmulas utilizando referencias de celda.</li>
+                <li>Representación visual de datos mediante gráficos comparativos.</li>
+              </ul>
+            </div>
+            <div class="bloque-contenido act">
+              <div class="bloque-titulo">Contenidos Actitudinales</div>
+              <ul class="saberes-lista">
+                <li>Precisión y rigor lógico en el ingreso y validación de datos.</li>
+                <li>Interés por el uso de herramientas matemáticas para la toma de decisiones.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proyecto-box">
+            <strong>Proyecto Integrador (Evaluación Sumativa Unidad 3):</strong> Presupuesto familiar o escolar automatizado con fórmulas y gráficas.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- UNIDAD 4 -->
+    <section id="unidad4" class="tab-panel">
+      <div class="competencia-card">
+        <span class="competencia-tag">Unidad 4 • Competencia CNB (Productividad y Desarrollo - Comp. 4)</span>
+        <div class="unidad-titulo">Unidad 4: Ciudadanía Digital, Internet y Pensamiento Computacional</div>
+        <div class="competencia-texto">
+          Ejecuta actividades orientadas a innovar procesos productivos y de servicio en la comunidad.
+        </div>
+      </div>
+
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 4.1</span>
+            <h2 class="indicador-titulo">Emplea servicios de Internet de forma segura y aplica lógica de programación en la creación de proyectos sencillos.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel open">
+          <div class="grid-contenidos">
+            <div class="bloque-contenido">
+              <div class="bloque-titulo">Contenidos Declarativos</div>
+              <ul class="saberes-lista">
+                <li>Navegadores, motores de búsqueda y criterios de confiabilidad de fuentes.</li>
+                <li>Seguridad digital: contraseñas seguras, huella digital y prevención de riesgos (phishing, ciberbullying).</li>
+                <li>Correo electrónico y almacenamiento en la nube.</li>
+                <li>Introducción a la programación por bloques (algoritmos, secuencias, bucles y condicionales en Scratch o MakeCode).</li>
+              </ul>
+            </div>
+            <div class="bloque-contenido proc">
+              <div class="bloque-titulo">Contenidos Procedimentales</div>
+              <ul class="saberes-lista">
+                <li>Búsqueda filtrada de información académica y citación básica de fuentes.</li>
+                <li>Redacción formal de correos electrónicos y compartición de archivos en la nube.</li>
+                <li>Diseño y programación de una animación interactiva o videojuego educativo básico.</li>
+              </ul>
+            </div>
+            <div class="bloque-contenido act">
+              <div class="bloque-titulo">Contenidos Actitudinales</div>
+              <ul class="saberes-lista">
+                <li>Actitud crítica, ética y responsable al interactuar en entornos digitales.</li>
+                <li>Perseverancia y creatividad en la resolución de problemas mediante algoritmos.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proyecto-box">
+            <strong>Proyecto Integrador (Evaluación Sumativa Unidad 4):</strong> Juego o historia interactiva programada por bloques sobre seguridad en Internet.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ENFOQUE Y EVALUACIÓN -->
+    <section id="evaluacion" class="tab-panel">
+      <div class="context-note">
+        <strong>Contextualización Curricular (CNB Guatemala — Articulación a TAC 1.° Básico):</strong><br>
+        En el Currículo Nacional Base (CNB) oficial del Nivel Primario de Guatemala, los contenidos tecnológicos se integran dentro del área de <strong>Productividad y Desarrollo</strong> (componentes Manejo de la Información y Tecnología) y sirven como puente hacia el área de <strong>Tecnologías del Aprendizaje y la Comunicación (TAC)</strong> del Ciclo Básico.
+      </div>
+
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Momento 1</span>
+            <h2 class="indicador-titulo">Evaluación Diagnóstica</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Ocultar detalle</button>
+        </div>
+        <div class="saberes-panel open">
+          <ul class="saberes-lista">
+            <li>Prueba práctica corta al inicio de cada unidad para identificar el dominio previo de herramientas (uso del teclado, manejo del ratón y navegación básica).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Momento 2</span>
+            <h2 class="indicador-titulo">Evaluación Formativa</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Ocultar detalle</button>
+        </div>
+        <div class="saberes-panel open">
+          <ul class="saberes-lista">
+            <li>Listas de cotejo y escalas de rango aplicadas durante las prácticas de laboratorio (limpieza en el formato de documentos, estructura de carpetas o sintaxis de fórmulas).</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Momento 3</span>
+            <h2 class="indicador-titulo">Evaluación Sumativa (Proyectos integradores por unidad)</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Ocultar detalle</button>
+        </div>
+        <div class="saberes-panel open">
+          <ul class="saberes-lista">
+            <li><strong>Unidad 1:</strong> Mapa conceptual digital sobre las partes de la computadora y estructura de carpetas organizada.</li>
+            <li><strong>Unidad 2:</strong> Revista o trifoliar informativo sobre una problemática ambiental o cultural de su comunidad.</li>
+            <li><strong>Unidad 3:</strong> Presupuesto familiar o escolar automatizado con fórmulas y gráficas.</li>
+            <li><strong>Unidad 4:</strong> Juego o historia interactiva programada por bloques sobre seguridad en Internet.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Pie Institucional -->
+  <footer class="footer-pizarra">
+    <span>Colegio Montano • Desarrollamos competencias para triunfar</span>
+    <span>Nivel Educativo: Educación Primaria (Ciclo II) • Sexto Primaria • Computación</span>
+  </footer>
+</div>
+
+<script>
+  function openTab(evt, tabId) {
+    const panels = document.querySelectorAll('.tab-panel');
+    panels.forEach(p => p.classList.remove('active'));
+
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(b => b.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  function toggleSaber(btn) {
+    const card = btn.closest('.indicador-card');
+    const panel = card.querySelector('.saberes-panel');
+    const isOpen = panel.classList.toggle('open');
+    const isEval = btn.closest('#evaluacion') !== null;
+    if (isEval) {
+      btn.textContent = isOpen ? 'Ocultar detalle' : 'Mostrar detalle';
+    } else {
+      btn.textContent = isOpen ? 'Ocultar contenidos' : 'Mostrar contenidos';
+    }
+  }
+
+  function toggleFullScreen() {
+    const container = document.getElementById('pizarra-container');
+    const btn = document.getElementById('btnFullscreen');
+    if (!document.fullscreenElement) {
+      container.requestFullscreen().then(() => {
+        btn.textContent = '✕ Salir de pantalla completa';
+      }).catch(() => {});
+    } else {
+      document.exitFullscreen().then(() => {
+        btn.textContent = '⛶ Pantalla completa';
+      }).catch(() => {});
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    const btn = document.getElementById('btnFullscreen');
+    if (!document.fullscreenElement) {
+      btn.textContent = '⛶ Pantalla completa';
+    }
+  });
+</script>
+</body>
+</html>

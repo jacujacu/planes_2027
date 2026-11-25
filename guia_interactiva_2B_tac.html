@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guías de Estudio Interactivas - TAC 2° Básico | Colegio Montano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Tipografía Institucional y Estilos Base */
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            margin: 0;
+            padding: 12px;
+            color: #1e293b;
+        }
+
+        /* Paleta Oficial Colegio Montano */
+        :root {
+            --cm-azul-principal: #1269A8;
+            --cm-amarillo: #F7D615;
+            --cm-verde-grisaceo: #54887D;
+            --cm-azul-claro: #88B5C7;
+            --cm-verde-oliva: #A6B046;
+            --cm-blanco-suave: #F2F5E9;
+        }
+
+        /* Marco Principal de la Pizarra Digital */
+        #pizarra-frame {
+            background-color: var(--cm-blanco-suave);
+            border: 5px solid var(--cm-amarillo);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(18, 105, 168, 0.22);
+            max-width: 1380px;
+            margin: 0 auto;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 92vh;
+        }
+
+        /* Modo Pantalla Completa */
+        #pizarra-frame:fullscreen {
+            max-width: 100%;
+            width: 100vw;
+            height: 100vh;
+            border-radius: 0;
+            overflow-y: auto;
+        }
+
+        /* Encabezado Institucional */
+        .pizarra-header {
+            background: linear-gradient(135deg, #1269A8 0%, #0d4f80 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--cm-amarillo);
+        }
+
+        /* Pestañas de Unidades (Nivel 1) */
+        .unit-tab {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 2px solid transparent;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .unit-tab:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+        .unit-tab.active {
+            background-color: var(--cm-amarillo);
+            color: #1269A8;
+            font-weight: 700;
+            border-color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Pestañas de Secciones Pedagógicas (Nivel 2) */
+        .sec-tab {
+            background-color: #ffffff;
+            color: #1269A8;
+            border: 2px solid var(--cm-verde-grisaceo);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .sec-tab:hover {
+            background-color: #e6f0f5;
+        }
+        .sec-tab.active {
+            background-color: var(--cm-azul-principal);
+            color: #ffffff;
+            border-color: var(--cm-azul-principal);
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(18, 105, 168, 0.25);
+        }
+
+        /* Botón Pantalla Completa */
+        .btn-fullscreen {
+            background-color: var(--cm-amarillo);
+            color: #1269A8;
+            font-weight: 700;
+            border: 2px solid #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-fullscreen:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(247, 214, 21, 0.45);
+        }
+
+        /* Tarjetas y Contenedores */
+        .cm-card {
+            background-color: #ffffff;
+            border: 2px solid var(--cm-verde-grisaceo);
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .cm-card-exercise {
+            background-color: rgba(136, 181, 199, 0.22);
+            border: 2px solid var(--cm-azul-claro);
+            border-radius: 12px;
+        }
+
+        .cm-solution-box {
+            background-color: rgba(136, 181, 199, 0.35);
+            border-left: 5px solid var(--cm-azul-principal);
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .cm-solution-box.visible {
+            display: block;
+        }
+
+        /* Etiquetas de Nivel */
+        .badge-basico {
+            background-color: var(--cm-verde-oliva);
+            color: #ffffff;
+        }
+        .badge-intermedio {
+            background-color: var(--cm-verde-grisaceo);
+            color: #ffffff;
+        }
+        .badge-avanzado {
+            background-color: var(--cm-azul-principal);
+            color: #ffffff;
+        }
+
+        /* Botón Mostrar/Ocultar Solución */
+        .btn-toggle-sol {
+            background-color: var(--cm-azul-principal);
+            color: #ffffff;
+            transition: background-color 0.2s ease;
+        }
+        .btn-toggle-sol:hover {
+            background-color: #0e5285;
+        }
+        .btn-toggle-sol.open {
+            background-color: var(--cm-verde-grisaceo);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Ocultar scrollbar en pestañas horizontales móviles */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+
+    <!-- MARCO PRINCIPAL DE PIZARRA DIGITAL -->
+    <div id="pizarra-frame">
+        
+        <!-- BARRA SUPERIOR INSTITUCIONAL -->
+        <header class="pizarra-header px-4 sm:px-6 py-4">
+            <div class="flex flex-col lg:flex-row justify-between items-center gap-4">
+                
+                <!-- Identidad Institucional y Datos del Curso -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <div class="bg-white p-1.5 rounded-xl shadow-md shrink-0">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s" 
+                             alt="Logo Colegio Montano" 
+                             class="h-12 w-auto object-contain rounded-lg"
+                             onerror="this.src='https://placehold.co/120x50/1269A8/F7D615?text=MONTANO'">
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap justify-center sm:justify-start items-center gap-2">
+                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full uppercase tracking-wider" style="background-color: #A6B046; color: #fff;">
+                                Pizarra Digital Interactiva
+                            </span>
+                            <span class="text-xs font-semibold text-yellow-200">Colegio Montano</span>
+                        </div>
+                        <h1 class="text-lg sm:text-2xl font-bold tracking-tight mt-0.5">
+                            Guías de Estudio • TAC (Microsoft Excel &amp; Certificación MOS)
+                        </h1>
+                        <p class="text-xs sm:text-sm text-blue-100">
+                            <strong>Grado:</strong> Segundo Básico &nbsp;|&nbsp; <strong>Docente:</strong> Prof. Jorge Castañeda
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botón Fullscreen -->
+                <button id="btn-fs" onclick="toggleFullscreen()" class="btn-fullscreen px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 shrink-0 cursor-pointer">
+                    <span>[ ⛶ Pantalla completa ]</span>
+                </button>
+            </div>
+
+            <!-- PESTAÑAS DE UNIDADES (Extraídas de la Pestaña Contenidos del Plan Anual 2° Básico) -->
+            <div class="mt-4 pt-3 border-t border-white/20">
+                <div class="text-xs uppercase tracking-wider text-yellow-200 font-bold mb-2">
+                    Selecciona la Unidad Curricular:
+                </div>
+                <div id="unit-tabs-container" class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
+                    <button onclick="selectUnit(0)" id="utab-0" class="unit-tab active px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        Unidad I: Microsoft Excel (Fundamentos)
+                    </button>
+                    <button onclick="selectUnit(1)" id="utab-1" class="unit-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        Unidad II: JasperActive (Módulo 1: Lec. 1-4)
+                    </button>
+                    <button onclick="selectUnit(2)" id="utab-2" class="unit-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        Unidad III: JasperActive (Módulo 2: Lec. 5-8)
+                    </button>
+                    <button onclick="selectUnit(3)" id="utab-3" class="unit-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        Unidad IV: Repaso General y GMetrix MOS
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- BARRA DE NAVEGACIÓN DE SECCIONES PEDAGÓGICAS -->
+        <nav class="bg-white/80 backdrop-blur-sm border-b-2 px-4 sm:px-6 py-3 sticky top-0 z-20" style="border-color: #54887D;">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex overflow-x-auto no-scrollbar gap-2 w-full md:w-auto">
+                    <button onclick="selectSection('teoria')" id="stab-teoria" class="sec-tab active px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        📘 Teoría
+                    </button>
+                    <button onclick="selectSection('ejemplos')" id="stab-ejemplos" class="sec-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        💡 Ejemplos (15)
+                    </button>
+                    <button onclick="selectSection('ejercicios')" id="stab-ejercicios" class="sec-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        ✍️ Ejercicios (15)
+                    </button>
+                    <button onclick="selectSection('reflexion')" id="stab-reflexion" class="sec-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        🧠 Reflexión
+                    </button>
+                    <button onclick="selectSection('evaluacion')" id="stab-evaluacion" class="sec-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        ✅ Evaluación
+                    </button>
+                </div>
+                <div id="unit-badge-indicator" class="text-xs font-bold px-3 py-1.5 rounded-lg hidden sm:block" style="background-color: #1269A8; color: #F7D615;">
+                    Unidad I • Fundamentos Excel
+                </div>
+            </div>
+        </nav>
+
+        <!-- LIENZO DE CONTENIDO DE LA PIZARRA -->
+        <main id="pizarra-canvas" class="flex-grow p-4 sm:p-6 lg:p-8 space-y-6">
+            <!-- Renderizado dinámico mediante JavaScript -->
+        </main>
+
+        <!-- PIE DE PIZARRA -->
+        <footer class="px-6 py-3 text-xs flex flex-col sm:flex-row justify-between items-center gap-2 border-t-2" style="background-color: #ffffff; border-color: #54887D; color: #54887D;">
+            <span class="font-bold">Colegio Montano • Desarrollamos competencias para triunfar</span>
+            <span>Guía Interactiva TAC • Segundo Básico • Lista para Canvas Education</span>
+        </footer>
+
+    </div>
+
+    <script>
+        // ============================================================================
+        // BASE DE DATOS PEDAGÓGICA COMPLETA POR UNIDAD (4 UNIDADES - TAC 2° BÁSICO)
+        // ============================================================================
+        const curriculumData = [
+            // ========================================================================
+            // UNIDAD I: MICROSOFT EXCEL (FUNDAMENTOS, FÓRMULAS, REFERENCIAS Y GRÁFICOS)
+            // ========================================================================
+            {
+                id: 0,
+                codigo: "Unidad I • Fundamentos y Fórmulas",
+                titulo: "UNIDAD I: Microsoft Excel — Estructura, Fórmulas, Referencias y Gráficos",
+                subtitulo: "Pantalla Principal, Operadores, Funciones Matemáticas y de Conteo, Tipos de Referencias, Formato Condicional y Gráficos",
+                teoria: {
+                    introduccion: "Microsoft Excel es una aplicación de hoja de cálculo diseñada para organizar, calcular, analizar y visualizar datos numéricos y textuales. En Segundo Básico iniciamos nuestro camino hacia la certificación Microsoft Office Specialist (MOS) dominando su interfaz, la sintaxis de fórmulas, los tipos de referencias y la representación gráfica de resultados.",
+                    bloques: [
+                        {
+                            titulo: "1. Pantalla Principal, Componentes, Punteros y Series",
+                            contenido: "Un archivo de Excel se denomina Libro (.xlsx) y está compuesto por una o más Hojas de cálculo. Cada hoja es una cuadrícula formada por Columnas (identificadas por letras: A, B, C...) y Filas (identificadas por números: 1, 2, 3...). La intersección de una columna y una fila forma una Celda (ej. B4), y un conjunto de celdas contiguas se llama Rango (ej. B4:D10).",
+                            puntosClave: [
+                                "Formas del puntero: Cruz blanca gruesa (seleccionar celdas), flecha de 4 puntas en el borde (mover contenido) y cruz negra delgada en la esquina inferior derecha (controlador de relleno para crear series).",
+                                "Atajos esenciales: Ctrl + Inicio (ir a A1), Ctrl + Flechas (saltar al extremo de los datos), F2 (editar celda activa) y F4 (alternar tipo de referencia)."
+                            ]
+                        },
+                        {
+                            titulo: "2. Estructura de Fórmulas, Operadores y Funciones Matemáticas",
+                            contenido: "Toda fórmula o función en Excel debe iniciar obligatoriamente con el signo igual (=). Los operadores aritméticos siguen la jerarquía matemática: paréntesis (), potencia (^), multiplicación (*) y división (/), suma (+) y resta (-). Además, Excel ofrece funciones integradas que simplifican cálculos repetitivos.",
+                            puntosClave: [
+                                "Funciones matemáticas esenciales: =SUMA(rango), =PRODUCTO(rango), =RESIDUO(número; divisor), =MAX(rango) para el valor más alto y =MIN(rango) para el valor más bajo.",
+                                "Nota sobre resta: No existe una función =RESTA(); se realiza directamente con el operador menos, por ejemplo: =B2-C2."
+                            ]
+                        },
+                        {
+                            titulo: "3. Referencias de Celda y Formato Condicional",
+                            contenido: "Al copiar o arrastrar una fórmula, Excel ajusta las coordenadas según el tipo de referencia utilizada. Por otro lado, el Formato Condicional permite aplicar colores, iconos o barras automáticamente a las celdas que cumplen una regla lógica específica.",
+                            puntosClave: [
+                                "Referencia Relativa (A1): Cambia tanto la columna como la fila al arrastrar.",
+                                "Referencia Absoluta ($A$1): Mantiene fija la columna y la fila mediante el signo de dólar ($).",
+                                "Referencias Mixtas: Mixta de columna ($A1: fija la columna A) y Mixta de fila (A$1: fija la fila 1)."
+                            ]
+                        },
+                        {
+                            titulo: "4. Funciones de Conteo y Anatomía de los Gráficos",
+                            contenido: "Para analizar listas de datos usamos funciones de conteo: =CONTAR() cuenta solo celdas con números; =CONTARA() cuenta todas las celdas no vacías (texto o números); =CONTAR.BLANCO() cuenta celdas vacías; y =CONTAR.SI(rango; criterio) cuenta celdas que cumplen una condición. Para visualizar datos, elegimos gráficos según el objetivo: Columnas/Barras (comparar categorías), Líneas (tendencias en el tiempo), Circular (porcentajes de un total), Área y Dispersión.",
+                            puntosClave: [
+                                "Partes de un gráfico: Área del gráfico, área de trazado, título del gráfico, ejes (horizontal X y vertical Y), series de datos, leyenda y etiquetas de datos."
+                            ]
+                        }
+                    ]
+                },
+                ejemplos: {
+                    basico: [
+                        {
+                            titulo: "Ejemplo Básico 1: Creación de Series Automáticas con el Controlador de Relleno",
+                            enunciado: "Generar los meses de 'Enero' a 'Junio' en la columna A y los números pares del 2 al 12 en la columna B.",
+                            resolucion: "1. Escribir 'Enero' en A1, ubicar el puntero en la esquina inferior derecha hasta ver la cruz negra delgada (controlador de relleno) y arrastrar hasta A6.\n2. Escribir 2 en B1 y 4 en B2. Seleccionar el rango B1:B2 y arrastrar el controlador de relleno hasta B6 para que Excel detecte el incremento de +2."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 2: Uso de =SUMA(), =MAX() y =MIN() en Notas de Clase",
+                            enunciado: "Las calificaciones de un estudiante en 4 laboratorios están en C2:C5 (85, 92, 78, 95). Calcular el total de puntos, la nota más alta y la más baja.",
+                            resolucion: "• Total de puntos en C6: =SUMA(C2:C5) -> Resultado: 350.\n• Nota más alta en C7: =MAX(C2:C5) -> Resultado: 95.\n• Nota más baja en C8: =MIN(C2:C5) -> Resultado: 78."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 3: Cálculo de Residuo con la Función =RESIDUO()",
+                            enunciado: "Se tienen 47 libros (celda A2) y se empacan en cajas de 5 libros cada una (celda B2). Calcular cuántos libros sobran fuera de las cajas.",
+                            resolucion: "1. En la celda C2 escribir: =RESIDUO(A2, B2).\n2. Excel divide 47 entre 5 (cociente 9) y devuelve el residuo exacto: 2 libros sobrantes."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 4: Diferencia entre =CONTAR(), =CONTARA() y =CONTAR.BLANCO()",
+                            enunciado: "En el rango A1:A5 hay los siguientes datos: A1='Juan', A2=15, A3=(vacía), A4=20, A5='Ana'. Calcular cada función de conteo.",
+                            resolucion: "• =CONTAR(A1:A5) -> Devuelve 2 (solo cuenta los números 15 y 20).\n• =CONTARA(A1:A5) -> Devuelve 4 (cuenta textos y números no vacíos).\n• =CONTAR.BLANCO(A1:A5) -> Devuelve 1 (solo la celda A3 está vacía)."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 5: Inserción de un Gráfico Circular de Porcentajes",
+                            enunciado: "Representar la distribución de votos para presidente de aula: Candidato A (45 votos), Candidato B (35 votos), Candidato C (20 votos).",
+                            resolucion: "1. Seleccionar el rango de nombres y votos (A1:B4).\n2. Ir a la pestaña 'Insertar' -> 'Gráficos' -> 'Insertar gráfico circular o de anillos' -> 'Circular 2D'.\n3. Editar el título del gráfico a 'Resultados Elección Directiva 2° Básico'."
+                        }
+                    ],
+                    intermedio: [
+                        {
+                            titulo: "Ejemplo Intermedio 1: Referencia Absoluta para Conversión de Dólares a Quetzales",
+                            enunciado: "En la celda F1 está el tipo de cambio Q7.75. En B2:B6 están los precios en dólares de 5 accesorios. Calcular su valor en Quetzales en C2:C6.",
+                            resolucion: "1. En C2 escribir: =B2*$F$1 (o presionar F4 después de hacer clic en F1 para fijar columna y fila).\n2. Arrastrar la fórmula de C2 hasta C6.\n3. En C6 la fórmula será =B6*$F$1, manteniendo fijo el tipo de cambio."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 2: Función =CONTAR.SI() para Control de Asistencia",
+                            enunciado: "En el rango D2:D25 se registró 'P' (Presente) o 'A' (Ausente). Contar cuántos estudiantes estuvieron presentes.",
+                            resolucion: "1. En la celda D26 escribir: =CONTAR.SI(D2:D25, \"P\").\n2. Los criterios de texto siempre van entre comillas dobles.\n3. Excel devuelve el número exacto de asistencias."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 3: Aplicación de Formato Condicional con Reglas de Resaltado",
+                            enunciado: "Resaltar automáticamente con relleno rojo claro y texto rojo oscuro las celdas del rango E2:E20 que tengan una nota menor a 60.",
+                            resolucion: "1. Seleccionar el rango E2:E20.\n2. Ir a 'Inicio' -> 'Formato condicional' -> 'Reglas para resaltar celdas' -> 'Es menor que...'.\n3. Escribir 60 en el cuadro de valor, elegir 'Relleno rojo claro con texto rojo oscuro' y aceptar."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 4: Uso de =PRODUCTO() y Jerarquía de Operadores",
+                            enunciado: "Calcular el volumen de una caja cuyas dimensiones están en A2 (largo=10), B2 (ancho=4) y C2 (alto=3), y luego restarle un margen fijo de 5 unidades.",
+                            resolucion: "1. En D2 escribir: =PRODUCTO(A2:C2)-5.\n2. Excel multiplica 10 × 4 × 3 = 120 y luego resta 5, dando como resultado 115."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 5: Personalización de Partes de un Gráfico de Columnas",
+                            enunciado: "A un gráfico de ventas mensuales agregarle título en el eje vertical ('Ventas en Quetzales'), leyenda abajo y etiquetas de datos.",
+                            resolucion: "1. Hacer clic sobre el gráfico y pulsar el botón '+' (Elementos de gráfico) en la esquina superior derecha.\n2. Marcar 'Títulos del eje' y escribir 'Ventas en Quetzales' en el eje Y.\n3. Marcar 'Etiquetas de datos' y en 'Leyenda' elegir la posición 'Inferior'."
+                        }
+                    ],
+                    avanzado: [
+                        {
+                            titulo: "Ejemplo Avanzado 1: Tabla de Multiplicar Completa con Referencias Mixtas",
+                            enunciado: "Crear una matriz de multiplicar del 1 al 5 escribiendo UNA SOLA FÓRMULA en B2 y arrastrándola hacia la derecha y hacia abajo (B2:F6). Los encabezados de fila están en A2:A6 y los de columna en B1:F1.",
+                            resolucion: "1. En la celda B2 escribir: =$A2*B$1.\n2. Explicación: '$A2' fija la columna A al arrastrar hacia la derecha, mientras 'B$1' fija la fila 1 al arrastrar hacia abajo.\n3. Arrastrar B2 hasta F2 y luego hasta F6 para completar las 25 multiplicaciones."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 2: Combinación de =CONTAR.SI() y Porcentaje de Aprobación",
+                            enunciado: "En una lista de 30 calificaciones (B2:B31), calcular en una sola fórmula el porcentaje de estudiantes que aprobaron con nota mayor o igual a 60.",
+                            resolucion: "1. Escribir la fórmula: =CONTAR.SI(B2:B31, \">=60\") / CONTAR(B2:B31).\n2. Aplicar el estilo Porcentual (%) desde la pestaña 'Inicio' -> grupo 'Número'."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 3: Formato Condicional con Barras de Datos y Escalas de Color",
+                            enunciado: "Visualizar visualmente el rendimiento de 15 vendedores (C2:C16) sin crear un gráfico aparte.",
+                            resolucion: "1. Seleccionar C2:C16.\n2. Ir a 'Inicio' -> 'Formato condicional' -> 'Barras de datos' -> 'Relleno degradado azul'.\n3. Cada celda mostrará una barra proporcional a su valor numérico."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 4: Gráfico Combinado de Líneas para Comparar Dos Series Temporales",
+                            enunciado: "Comparar los ingresos vs. gastos mensuales (enero a junio) identificando claramente en qué mes los gastos superaron a los ingresos.",
+                            resolucion: "1. Seleccionar las 3 columnas: Mes, Ingresos y Gastos (A1:C7).\n2. Ir a 'Insertar' -> 'Gráfico de líneas con marcadores'.\n3. Cambiar el color de la línea de Ingresos a Azul (#1269A8) y la de Gastos a Rojo, activando la leyenda superior."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 5: Modelo de Presupuesto Escolar con Referencias Absolutas y Conteos",
+                            enunciado: "Administrar un presupuesto de excursión con cuota fija en $H$1, listado de 20 alumnos, cálculo de saldo pendiente y conteo de alumnos solventes.",
+                            resolucion: "1. Saldo pendiente por alumno en D2: =$H$1-C2 (donde C2 es el abono realizado).\n2. Alumnos solventes (saldo 0): =CONTAR.SI(D2:D21, 0).\n3. Alumnos que aún no abonan nada (celda vacía en C): =CONTAR.BLANCO(C2:C21)."
+                        }
+                    ]
+                },
+                ejercicios: {
+                    basico: [
+                        { enunciado: "1. Abre un libro nuevo de Excel, nombra la Hoja1 como 'Series' y genera en la columna A los días de la semana y en la columna B los múltiplos de 5 del 5 al 50 usando el controlador de relleno." },
+                        { enunciado: "2. Ingresa 6 precios cualquiera en el rango C2:C7 y calcula en C8 el total con =SUMA(), en C9 el mayor precio con =MAX() y en C10 el menor con =MIN()." },
+                        { enunciado: "3. Utiliza la función =RESIDUO() para determinar cuántas galletas sobran si repartes 134 galletas en bolsas de 12 unidades." },
+                        { enunciado: "4. En un rango de 10 celdas mezcla números, nombres y 3 celdas vacías. Aplica =CONTAR(), =CONTARA() y =CONTAR.BLANCO() y compara los resultados." },
+                        { enunciado: "5. Crea una tabla pequeña con tus 5 materias favoritas y tu nota esperada; inserta un gráfico de columnas 2D con título personalizado." }
+                    ],
+                    intermedio: [
+                        { enunciado: "1. Crea una lista de 8 productos con su precio en dólares y utiliza una referencia absoluta ($E$1) con el tipo de cambio actual para convertirlos a Quetzales." },
+                        { enunciado: "2. En una tabla de 15 estudiantes con su departamento de origen ('Guatemala', 'Sacatepéquez', 'Escuintla'), usa =CONTAR.SI() para saber cuántos son de 'Guatemala'." },
+                        { enunciado: "3. Aplica Formato Condicional a una columna de temperaturas para que las mayores a 30°C se pinten de naranja y las menores a 15°C de azul claro." },
+                        { enunciado: "4. Elabora un gráfico circular sobre el uso de tu tiempo diario (Dormir, Estudiar, Deporte, Ocio) mostrando los porcentajes en las etiquetas de datos." },
+                        { enunciado: "5. Utiliza la función =PRODUCTO() junto con operadores de suma y resta para calcular el área total de 3 terrenos rectangulares descontando 15 m² de jardín." }
+                    ],
+                    avanzado: [
+                        { enunciado: "1. Construye una tabla de porcentajes de descuento (5%, 10%, 15%, 20% en B1:E1) aplicados a 6 precios (A2:A7) utilizando referencias mixtas ($A2*B$1) en una sola fórmula." },
+                        { enunciado: "2. Diseña una hoja de control de inventario de 12 artículos con existencias mínimas y actuales, aplicando formato condicional de 'Conjunto de iconos' (semáforos)." },
+                        { enunciado: "3. Calcula mediante una fórmula combinada qué porcentaje de celdas de una encuesta de 25 preguntas quedaron sin responder (=CONTAR.BLANCO / total)." },
+                        { enunciado: "4. Crea un gráfico de líneas comparando la temperatura máxima y mínima de una semana en la Ciudad de Guatemala, rotulando ambos ejes y personalizando marcadores." },
+                        { enunciado: "5. Integra en una hoja llamada 'Resumen_U1' todos los conceptos: series, =SUMA, =MAX, =MIN, =CONTAR.SI, referencia absoluta y un gráfico de barras horizontales." }
+                    ]
+                },
+                reflexion: [
+                    "1. ¿Por qué es más eficiente y seguro utilizar referencias de celda (ej. =B2+C2) en lugar de escribir los números directamente dentro de una fórmula (ej. =45+30)?",
+                    "2. ¿En qué situaciones laborales o escolares resulta indispensable dominar la diferencia entre una referencia relativa (A1) y una referencia absoluta ($A$1)?",
+                    "3. ¿Cómo ayuda el Formato Condicional a detectar errores o alertas críticas en una tabla de 500 registros sin tener que leer fila por fila?"
+                ],
+                evaluacion: [
+                    {
+                        pregunta: "Problema 1 (Referencias de Celda): Estás en la celda C2 y necesitas multiplicar el valor de B2 por el impuesto fijo ubicado en la celda H1. Si luego arrastrarás esa fórmula hasta C50, ¿qué fórmula debes escribir en C2 y qué tecla rápida convierte H1 en referencia absoluta?",
+                        solucion: "Fórmula en C2: =B2*$H$1\nTecla rápida: La tecla F4 (en algunas laptops Fn + F4) coloca automáticamente los signos de dólar ($) alrededor de la columna y la fila."
+                    },
+                    {
+                        pregunta: "Problema 2 (Funciones de Conteo): En el rango A1:A8 tienes los datos: 10, 'Hola', 25, (vacía), 0, 'Excel', (vacía), 100. ¿Qué resultado numérico devolverá cada una de estas tres fórmulas? a) =CONTAR(A1:A8)  b) =CONTARA(A1:A8)  c) =CONTAR.BLANCO(A1:A8)",
+                        solucion: "a) =CONTAR(A1:A8) -> 4 (cuenta 10, 25, 0 y 100; el cero sí es un número válido).\nb) =CONTARA(A1:A8) -> 6 (cuenta los 4 números más las 2 palabras 'Hola' y 'Excel').\nc) =CONTAR.BLANCO(A1:A8) -> 2 (cuenta las 2 celdas completamente vacías)."
+                    },
+                    {
+                        pregunta: "Problema 3 (Jerarquía de Operadores): ¿Cuál es el resultado que devuelve Excel al evaluar la fórmula =10+5*2^2 y por qué?",
+                        solucion: "Resultado: 30.\nPaso a paso según jerarquía de operadores: Primero se resuelve la potencia (2^2 = 4), luego la multiplicación (5 * 4 = 20) y por último la suma (10 + 20 = 30)."
+                    },
+                    {
+                        pregunta: "Problema 4 (Elección de Gráficos): Deseas mostrar cómo ha cambiado el precio del dólar mes a mes durante todo el año 2026. ¿Qué tipo de gráfico debes seleccionar y cuáles son al menos 4 partes esenciales que debe incluir?",
+                        solucion: "Tipo de gráfico: Gráfico de Líneas.\nPartes esenciales: 1) Título del gráfico, 2) Eje horizontal (Meses), 3) Eje vertical (Valor en Quetzales), 4) Serie de datos / Línea de tendencia y 5) Etiquetas de datos."
+                    }
+                ]
+            },
+
+            // ========================================================================
+            // UNIDAD II: JASPERACTIVE (MÓDULO 1: LECCIONES 1 A 4)
+            // ========================================================================
+            {
+                id: 1,
+                codigo: "Unidad II • JasperActive Lec. 1-4",
+                titulo: "UNIDAD II: JasperActive (Módulo 1) — Edición, Fórmulas y Formato",
+                subtitulo: "Lección 1: Presentando Excel | Lección 2: Construir Datos | Lección 3: Usar Fórmulas | Lección 4: Aplicar Formato",
+                teoria: {
+                    introduccion: "En esta unidad trabajamos con la metodología oficial de entrenamiento MOS mediante JasperActive (Lecciones 1 a 4). El objetivo es adquirir velocidad, precisión técnica y dominio en la introducción y edición de datos, herramientas inteligentes de relleno, funciones estadísticas y de texto, auditoría de fórmulas y formateo profesional de hojas.",
+                    bloques: [
+                        {
+                            titulo: "Lección 1 y Lección 2: Gestión de Libros y Construcción de Datos",
+                            contenido: "Además de navegar por la Cinta de Opciones, Barra de Fórmulas y Cuadro de Nombres, el usuario MOS debe manipular la estructura de la hoja insertando o eliminando filas y columnas completas, ajustando anchos de columna y altos de fila con precisión exacta, y acelerando la captura de datos mediante Autorrelleno y Relleno Rápido (Flash Fill).",
+                            puntosClave: [
+                                "Relleno Rápido (Ctrl + E): Detecta patrones automáticamente (por ejemplo, extraer solo el primer nombre o unir nombre y apellido en una nueva columna) sin usar fórmulas.",
+                                "Autoajustar: Doble clic en el límite derecho del encabezado de columna ajusta el ancho automáticamente al contenido más largo."
+                            ]
+                        },
+                        {
+                            titulo: "Lección 3: Fórmulas, Funciones Estadísticas, Funciones de Texto y Auditoría",
+                            contenido: "Excel incorpora funciones estadísticas como =PROMEDIO(), =MEDIANA(), =MODA.UNO(), y funciones de texto fundamentales para limpiar bases de datos: =MAYUSC(), =MINUSC(), =NOMPROPIO(), =CONCAT() / =CONCATENAR(), =IZQUIERDA(), =DERECHA() y =ESPACIOS().",
+                            puntosClave: [
+                                "Mostrar Fórmulas (Ctrl + `): Alterna la vista de la hoja para inspeccionar todas las fórmulas escritas en lugar de sus resultados, ideal para depurar errores en exámenes MOS."
+                            ]
+                        },
+                        {
+                            titulo: "Lección 4: Formato de Celda, Alineación, Estilos y Borrado Selectivo",
+                            contenido: "El formato transforma datos crudos en informes ejecutivos: formatos numéricos (Moneda, Contabilidad, Fecha corta/larga, Porcentaje), alineación (Combinar y centrar, Ajustar texto, sangría), Estilos de celda predefinidos (Título, Énfasis, Total) y opciones de borrado diferenciado (Borrar todo, Borrar formatos, Borrar contenido).",
+                            puntosClave: [
+                                "Diferencia clave MOS: Presionar la tecla 'Supr' solo borra el contenido, dejando intacto el color y borde; para limpiar estética se usa 'Inicio -> Borrar -> Borrar formatos'."
+                            ]
+                        }
+                    ]
+                },
+                ejemplos: {
+                    basico: [
+                        {
+                            titulo: "Ejemplo Básico 1: Uso de Relleno Rápido (Flash Fill) para Separar Nombres",
+                            enunciado: "En A2:A5 están los nombres completos ('Carlos López', 'María Gómez', etc.). Extraer solo los primeros nombres en B2:B5.",
+                            resolucion: "1. En B2 escribir 'Carlos' y presionar Enter.\n2. En B3 empezar a escribir 'María' o presionar Ctrl + E (Pestaña 'Datos' -> 'Relleno rápido').\n3. Excel rellena automáticamente todos los primeros nombres."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 2: Estandarización de Nombres con =NOMPROPIO()",
+                            enunciado: "En la celda A2 el nombre de un cliente fue escrito como 'jUAN cARLOS mÉNDEZ'. Corregirlo a mayúscula inicial en cada palabra.",
+                            resolucion: "1. En B2 escribir: =NOMPROPIO(A2).\n2. El resultado devuelto es 'Juan Carlos Méndez'."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 3: Cálculo Estadístico con =PROMEDIO() y =MEDIANA()",
+                            enunciado: "Dadas las edades de 5 estudiantes en A2:A6 (13, 14, 14, 15, 19), calcular el promedio y la mediana.",
+                            resolucion: "• =PROMEDIO(A2:A6) -> Devuelve 15 (suma 75 dividido entre 5).\n• =MEDIANA(A2:A6) -> Devuelve 14 (el valor central al ordenar los datos)."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 4: Aplicación de 'Ajustar Texto' y 'Combinar y Centrar'",
+                            enunciado: "Centrar el título 'REPORTE MENSUAL DE GASTOS' a lo ancho de las columnas A hasta E (rango A1:E1).",
+                            resolucion: "1. Seleccionar el rango A1:E1.\n2. Ir a la pestaña 'Inicio' -> grupo 'Alineación' -> hacer clic en 'Combinar y centrar'.\n3. Aplicar estilo de celda 'Título' desde 'Estilos de celda'."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 5: Borrar Formatos sin Perder los Datos Numéricos",
+                            enunciado: "La celda C4 tiene un fondo amarillo chillón y borde grueso que no coincide con el diseño, pero contiene el número 450 que debe conservarse.",
+                            resolucion: "1. Seleccionar la celda C4.\n2. Ir a 'Inicio' -> grupo 'Edición' -> icono de borrador ('Borrar') -> elegir 'Borrar formatos'.\n3. El número 450 permanece intacto con el formato estándar."
+                        }
+                    ],
+                    intermedio: [
+                        {
+                            titulo: "Ejemplo Intermedio 1: Extracción de Códigos con =IZQUIERDA() y =DERECHA()",
+                            enunciado: "El código de estudiante en A2 es '2027-GT-0845'. Extraer el año (primeros 4 caracteres) en B2 y el correlativo (últimos 4) en C2.",
+                            resolucion: "• Año en B2: =IZQUIERDA(A2, 4) -> Devuelve '2027'.\n• Correlativo en C2: =DERECHA(A2, 4) -> Devuelve '0845'."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 2: Unión de Textos con =CONCAT() para Crear Correos",
+                            enunciado: "En A2 está el usuario 'jperez' y en B2 el dominio '@colegiomontano.edu.gt'. Unir ambos en C2.",
+                            resolucion: "1. En C2 escribir: =CONCAT(A2, B2).\n2. Resultado: 'jperez@colegiomontano.edu.gt'."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 3: Ajuste Exacto de Ancho de Columna y Alto de Fila",
+                            enunciado: "En un ejercicio tipo MOS, se solicita establecer el ancho de las columnas B:E exactamente en 14 y el alto de la fila 1 en 28.",
+                            resolucion: "1. Seleccionar las columnas B hasta E, clic derecho en el encabezado -> 'Ancho de columna' -> escribir 14 y aceptar.\n2. Clic derecho en el número de fila 1 -> 'Alto de fila' -> escribir 28 y aceptar."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 4: Auditoría Rápida con 'Mostrar Fórmulas'",
+                            enunciado: "Verificar si en una tabla de 15 filas todas las celdas tienen fórmulas dinámicas o si algún compañero escribió números fijos a mano.",
+                            resolucion: "1. Ir a la pestaña 'Fórmulas' -> grupo 'Auditoría de fórmulas' -> activar 'Mostrar fórmulas'.\n2. Inspeccionar visualmente que todas las celdas comiencen con '=' y volver a pulsar el botón para regresar a la vista normal."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 5: Diferencia entre Formato Moneda y Formato Contabilidad",
+                            enunciado: "Aplicar formato de Contabilidad en Quetzales (Q) al rango D2:D10.",
+                            resolucion: "1. Seleccionar D2:D10.\n2. En 'Inicio' -> 'Número', abrir el selector desplegable y elegir 'Contabilidad' (alinea el símbolo 'Q' al borde izquierdo de la celda y los decimales a la derecha)."
+                        }
+                    ],
+                    avanzado: [
+                        {
+                            titulo: "Ejemplo Avanzado 1: Limpieza y Generación Automática de Códigos de Usuario",
+                            enunciado: "En A2 está el nombre '  ana   sofía  ' con espacios extra. Limpiar espacios, convertir a mayúsculas y generar un código tomando las 3 primeras letras seguidas de '-27'.",
+                            resolucion: "1. Limpiar espacios y poner en mayúsculas: =MAYUSC(ESPACIOS(A2)) -> 'ANA SOFÍA'.\n2. Generar código en B2: =CONCAT(IZQUIERDA(MAYUSC(ESPACIOS(A2)), 3), \"-27\") -> Resultado: 'ANA-27'."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 2: Inserción de Celdas Desplazando Datos sin Dañar Otras Tablas",
+                            enunciado: "Falta un registro en B4:C4, pero a la derecha (columnas E:G) hay otra tabla que no debe moverse hacia abajo.",
+                            resolucion: "1. Seleccionar únicamente B4:C4 (no toda la fila 4).\n2. Clic derecho -> 'Insertar...' -> elegir 'Desplazar las celdas hacia abajo'.\n3. La tabla de la derecha permanece alineada sin alteraciones."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 3: Aplicación de Estilos de Celda Estandarizados MOS",
+                            enunciado: "Formatear una fila de totales (A15:F15) aplicando el estilo oficial 'Total' y formato numérico sin decimales.",
+                            resolucion: "1. Seleccionar A15:F15.\n2. Ir a 'Inicio' -> 'Estilos de celda' -> sección 'Títulos y encabezados' -> elegir 'Total' (coloca borde superior simple y borde inferior doble).\n3. Pulsar dos veces 'Disminuir decimales'."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 4: Análisis Estadístico Completo (Promedio, Mediana, Moda y Rango)",
+                            enunciado: "Evaluar los tiempos (en segundos) de 10 corredores en C2:C11 determinando el tiempo promedio, el central, el más repetido y la diferencia entre el más lento y el más rápido.",
+                            resolucion: "• Promedio: =PROMEDIO(C2:C11)\n• Mediana: =MEDIANA(C2:C11)\n• Moda: =MODA.UNO(C2:C11)\n• Rango estadístico: =MAX(C2:C11)-MIN(C2:C11)"
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 5: Formato Condicional Basado en Promedio ('Por encima del promedio')",
+                            enunciado: "Destacar en verde a los estudiantes cuya calificación en E2:E25 supere el promedio general del grupo.",
+                            resolucion: "1. Seleccionar E2:E25.\n2. 'Inicio' -> 'Formato condicional' -> 'Reglas para valores superiores e inferiores' -> 'Por encima del promedio'.\n3. Elegir 'Relleno verde con texto verde oscuro'."
+                        }
+                    ]
+                },
+                ejercicios: {
+                    basico: [
+                        { enunciado: "1. Escribe 6 nombres completos en la columna A en minúsculas (ej. 'pedro castillo') y usa =NOMPROPIO() en la columna B para corregirlos." },
+                        { enunciado: "2. Utiliza Relleno Rápido (Ctrl + E) para extraer los apellidos de una lista de 6 compañeros hacia una columna adyacente." },
+                        { enunciado: "3. Calcula =PROMEDIO(), =MEDIANA() y =MODA.UNO() de las siguientes edades: 13, 14, 13, 15, 14, 13, 16." },
+                        { enunciado: "4. Combina y centra el rango A1:F1, escribe 'INVENTARIO DE LABORATORIO' y aplica el estilo de celda 'Énfasis 1'." },
+                        { enunciado: "5. Practica la diferencia entre 'Supr' y 'Borrar formatos' sobre una celda con borde, color de relleno y valor numérico." }
+                    ],
+                    intermedio: [
+                        { enunciado: "1. Dada la clave de producto 'GT-2027-TEC' en A2, extrae 'GT' con =IZQUIERDA() en B2 y 'TEC' con =DERECHA() en C2." },
+                        { enunciado: "2. Usa =CONCAT() para unir Nombre (A2), un espacio (\" \") y Apellido (B2) en la celda C2 para 8 registros." },
+                        { enunciado: "3. Configura el ancho de las columnas A:D exactamente en 16.5 y el alto de las filas 2:10 en 22." },
+                        { enunciado: "4. Activa el modo 'Mostrar fórmulas' en una hoja con cálculos, verifica que no existan errores #¿NOMBRE? o #¡VALOR! y vuelve a la vista normal." },
+                        { enunciado: "5. Aplica formato de Contabilidad en Quetzales (Q) a una columna de salarios y formato de Fecha larga a una columna de fechas de ingreso." }
+                    ],
+                    avanzado: [
+                        { enunciado: "1. Crea un generador automático de usuarios institucionales: toma las 2 primeras letras del nombre en minúscula + el apellido completo en minúscula + '@montano.edu.gt'." },
+                        { enunciado: "2. Limpia una lista de 10 textos desordenados con espacios dobles y mayúsculas mezcladas combinando =NOMPROPIO(ESPACIOS(celda))." },
+                        { enunciado: "3. Aplica formato condicional 'Por debajo del promedio' en rojo a una tabla de 15 tiempos de entrega de tareas." },
+                        { enunciado: "4. Formatea un estado financiero sencillo aplicando estilos de celda MOS ('Título', 'Encabezado 2', 'Total') y 'Ajustar texto' en los encabezados largos." },
+                        { enunciado: "5. Resuelve una simulación cronometrada de 10 minutos integrando inserción de filas, Relleno Rápido, =PROMEDIO, =IZQUIERDA y =CONCAT." }
+                    ]
+                },
+                reflexion: [
+                    "1. ¿En qué se diferencia el 'Relleno Rápido (Flash Fill)' de una función de texto como =IZQUIERDA() cuando los datos originales de la columna A se modifican posteriormente?",
+                    "2. ¿Por qué los exámenes de certificación internacional (MOS) evalúan el uso de 'Estilos de celda' y 'Borrar formatos' en lugar de cambiar colores manualmente?",
+                    "3. ¿Qué ventaja ofrece activar 'Mostrar fórmulas' cuando estás revisando un libro complejo compartido por otra persona?"
+                ],
+                evaluacion: [
+                    {
+                        pregunta: "Problema 1 (Funciones de Texto): En la celda A2 se encuentra el texto '  guatemala  ' (con espacios al inicio y al final). Escribe una sola fórmula anidada que elimine los espacios innecesarios y convierta todo el texto a MAYÚSCULAS ('GUATEMALA').",
+                        solucion: "Fórmula: =MAYUSC(ESPACIOS(A2))\nExplicación: ESPACIOS(A2) elimina los espacios sobrantes dejando 'guatemala', y MAYUSC() lo transforma a 'GUATEMALA'."
+                    },
+                    {
+                        pregunta: "Problema 2 (Funciones de Extracción): El código de inventario en B5 es 'MON-4589-27'. Escribe la fórmula para obtener únicamente los últimos 2 dígitos ('27').",
+                        solucion: "Fórmula: =DERECHA(B5, 2)\nExplicación: La función DERECHA extrae el número indicado de caracteres contando desde el extremo derecho de la cadena de texto."
+                    },
+                    {
+                        pregunta: "Problema 3 (Estadística Básica): En un conjunto de datos donde existe un valor extremadamente alto (atípico), ¿qué medida de tendencia central representa mejor al grupo: =PROMEDIO() o =MEDIANA()? Justifica.",
+                        solucion: "Respuesta: =MEDIANA().\nJustificación: El promedio se ve fuertemente distorsionado por valores extremos, mientras que la mediana identifica el punto medio exacto de los datos ordenados."
+                    },
+                    {
+                        pregunta: "Problema 4 (Edición MOS): Si seleccionas una celda con formato monetario, borde y color amarillo, y presionas la tecla 'Supr' (Delete), ¿qué ocurre con el formato de esa celda?",
+                        solucion: "Respuesta: El formato (moneda, borde y color amarillo) se mantiene intacto; la tecla 'Supr' únicamente borra el contenido o valor almacenado en la celda."
+                    }
+                ]
+            },
+
+            // ========================================================================
+            // UNIDAD III: JASPERACTIVE (MÓDULO 2: LECCIONES 5 A 8)
+            // ========================================================================
+            {
+                id: 2,
+                codigo: "Unidad III • JasperActive Lec. 5-8",
+                titulo: "UNIDAD III: JasperActive (Módulo 2) — Impresión, Gráficos, Tablas y Herramientas",
+                subtitulo: "Lección 5: Ver e Imprimir Libros | Lección 6: Gráficos y Minigráficos | Lección 7: Organizar Datos | Lección 8: Herramientas de Datos",
+                teoria: {
+                    introduccion: "La segunda mitad del programa JasperActive (Lecciones 5 a 8) prepara al estudiante para administrar volúmenes grandes de información, preparar libros profesionales para impresión sin cortes de página, diseñar minigráficos y análisis rápido, estructurar Tablas oficiales de Excel, usar rangos con nombre e inspeccionar propiedades y accesibilidad del documento.",
+                    bloques: [
+                        {
+                            titulo: "Lección 5: Vistas del Libro y Configuración de Impresión",
+                            contenido: "Excel dispone de tres vistas principales: Normal, Diseño de página (muestra encabezados, pies de página y márgenes reales) y Vista previa de salto de página (permite arrastrar líneas azules para controlar dónde corta cada hoja). En 'Disposición de página' se configuran márgenes, orientación, área de impresión, impresión de títulos (repetir filas superiores en cada página) y ajuste de escala ('Ajustar todas las columnas en una página').",
+                            puntosClave: [
+                                "Imprimir títulos: Permite que la fila de encabezados de una tabla larga se imprima automáticamente al inicio de todas las hojas."
+                            ]
+                        },
+                        {
+                            titulo: "Lección 6: Gráficos Avanzados, Minigráficos y Análisis Rápido",
+                            contenido: "Además de mover gráficos a su propia hoja dedicada ('Mover gráfico -> Hoja nueva'), Excel ofrece Minigráficos (Sparklines): pequeños gráficos insertados dentro de una sola celda (Línea, Columna, Ganancia o pérdida) para mostrar tendencias fila por fila. La herramienta Análisis Rápido (Ctrl + Q) permite aplicar formatos, totales y gráficos con un solo clic.",
+                            puntosClave: [
+                                "Minigráficos: No son objetos flotantes; viven dentro de una celda específica junto a los datos que resumen."
+                            ]
+                        },
+                        {
+                            titulo: "Lección 7: Rangos con Nombre, Tablas de Excel, Ordenar y Filtrar",
+                            contenido: "Asignar un Nombre definido a un rango (ej. 'Tasa_IVA' en lugar de '$F$1') hace que las fórmulas sean legibles (=B2*Tasa_IVA) y facilita la navegación rápida desde el Cuadro de Nombres. Convertir un rango en Tabla de Excel (Ctrl + T) activa filtros automáticos, filas con bandas, fila de totales dinámica y expansión automática de fórmulas.",
+                            puntosClave: [
+                                "Ordenamiento multinivel: Ordenar primero por 'Grado' (A-Z) y luego agregar nivel para ordenar por 'Promedio' (De mayor a menor)."
+                            ]
+                        },
+                        {
+                            titulo: "Lección 8: Herramientas de Datos, Importación, Propiedades e Inspección",
+                            contenido: "Incluye Buscar y reemplazar (Ctrl + B / Ctrl + L), inserción de hipervínculos, importación de archivos externos (.csv o .txt delimitadas por comas/tabulaciones), exportación a PDF, edición de propiedades del libro (Autor, Título, Etiquetas) y ejecución del Inspector de documento y Comprobador de accesibilidad.",
+                            puntosClave: [
+                                "Comprobador de accesibilidad: Detecta falta de texto alternativo en gráficos, bajo contraste o celdas combinadas que dificultan la lectura asistida."
+                            ]
+                        }
+                    ]
+                },
+                ejemplos: {
+                    basico: [
+                        {
+                            titulo: "Ejemplo Básico 1: Configuración de Impresión en Una Sola Página de Ancho",
+                            enunciado: "Una tabla tiene 9 columnas y al imprimirla las últimas 2 columnas salen en una segunda hoja separada.",
+                            resolucion: "1. Ir a la pestaña 'Disposición de página' -> grupo 'Ajustar área de impresión'.\n2. En 'Ancho', cambiar de 'Automático' a '1 página' (manteniendo 'Alto' en Automático).\n3. Verificar en Archivo -> Imprimir que las 9 columnas quepan horizontalmente."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 2: Creación de un Rango con Nombre desde el Cuadro de Nombres",
+                            enunciado: "Nombrar el rango B2:B15 como 'Ventas_Enero' y calcular su suma usando ese nombre.",
+                            resolucion: "1. Seleccionar B2:B15.\n2. Hacer clic en el 'Cuadro de nombres' (a la izquierda de la barra de fórmulas), escribir Ventas_Enero (sin espacios) y presionar Enter.\n3. En cualquier celda escribir: =SUMA(Ventas_Enero)."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 3: Conversión de Rango a Tabla Oficial de Excel (Ctrl + T)",
+                            enunciado: "Convertir el rango A1:E20 en una tabla con encabezados y activar su Fila de Totales.",
+                            resolucion: "1. Hacer clic dentro de A1:E20 y presionar Ctrl + T.\n2. Verificar que esté marcada 'La tabla tiene encabezados' y aceptar.\n3. En la pestaña contextual 'Diseño de tabla', marcar la casilla 'Fila de totales'."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 4: Inserción de Minigráficos de Línea (Sparklines)",
+                            enunciado: "En F2 mostrar la tendencia de las ventas de enero a abril ubicadas en B2:E2.",
+                            resolucion: "1. Seleccionar la celda F2.\n2. Ir a 'Insertar' -> grupo 'Minigráficos' -> 'Línea'.\n3. En 'Rango de datos' seleccionar B2:E2 y pulsar Aceptar."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 5: Edición de Propiedades del Libro (Metadatos MOS)",
+                            enunciado: "Agregar el título 'Presupuesto Anual 2027' y el autor 'Colegio Montano' en las propiedades del archivo.",
+                            resolucion: "1. Ir a 'Archivo' -> 'Información'.\n2. En el panel derecho 'Propiedades', hacer clic junto a 'Título' y escribir 'Presupuesto Anual 2027'.\n3. Hacer clic en 'Mostrar todas las propiedades' para completar el campo 'Autor'."
+                        }
+                    ],
+                    intermedio: [
+                        {
+                            titulo: "Ejemplo Intermedio 1: Repetir Filas de Encabezado al Imprimir Varias Páginas",
+                            enunciado: "Una lista de 150 estudiantes ocupa 4 páginas impresas, pero los encabezados de columna solo aparecen en la página 1.",
+                            resolucion: "1. Ir a 'Disposición de página' -> 'Imprimir títulos'.\n2. En el cuadro 'Repetir filas en el extremo superior', hacer clic y seleccionar la fila $1:$1.\n3. Pulsar Aceptar y comprobar en la Vista previa de impresión."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 2: Mover un Gráfico a una Hoja de Gráfico Exclusiva",
+                            enunciado: "Trasladar un gráfico de barras incrustado hacia una nueva hoja dedicada llamada 'Grafico_Resultados'.",
+                            resolucion: "1. Seleccionar el gráfico -> pestaña 'Diseño de gráfico' -> 'Mover gráfico'.\n2. Elegir la opción 'Hoja nueva:', escribir 'Grafico_Resultados' y presionar Aceptar."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 3: Ordenamiento Personalizado de Dos Niveles en Tabla",
+                            enunciado: "Ordenar una base de datos de alumnos primero por 'Sección' (A a Z) y luego por 'Nota Final' (De mayor a menor).",
+                            resolucion: "1. Hacer clic dentro de la tabla -> pestaña 'Datos' -> 'Ordenar'.\n2. Primer nivel: Ordenar por 'Sección', Criterio 'A a Z'.\n3. Pulsar 'Agregar nivel': Ordenar por 'Nota Final', Criterio 'De mayor a menor' y aceptar."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 4: Importación de Datos Externos desde Archivo CSV",
+                            enunciado: "Importar un archivo llamado 'clientes.csv' separado por comas hacia una hoja nueva de Excel.",
+                            resolucion: "1. Ir a la pestaña 'Datos' -> 'Obtener datos' -> 'De un archivo' -> 'De texto/CSV'.\n2. Seleccionar 'clientes.csv', verificar que el Delimitador sea 'Coma' y pulsar 'Cargar'."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 5: Uso de Buscar y Reemplazar con Formato",
+                            enunciado: "Reemplazar todas las ocurrencias de la palabra 'Pendiente' por 'Entregado' en todo el libro.",
+                            resolucion: "1. Presionar Ctrl + L para abrir 'Buscar y reemplazar'.\n2. En 'Buscar:' escribir Pendiente; en 'Reemplazar con:' escribir Entregado.\n3. Pulsar 'Opciones >>', elegir 'Dentro de: Libro' y hacer clic en 'Reemplazar todos'."
+                        }
+                    ],
+                    avanzado: [
+                        {
+                            titulo: "Ejemplo Avanzado 1: Filtrado Avanzado de Texto y Números en Tablas",
+                            enunciado: "En una tabla de 100 productos, mostrar únicamente los de categoría 'Electrónica' cuyo precio sea superior a Q500 y que estén entre los 5 más caros.",
+                            resolucion: "1. Clic en la flecha de filtro de 'Categoría' -> marcar solo 'Electrónica'.\n2. Clic en la flecha de 'Precio' -> 'Filtros de número' -> 'Es mayor que...' -> escribir 500.\n3. Ordenar 'Precio' de mayor a menor para visualizar los primeros 5."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 2: Ejecución del Inspector de Documento y Comprobador de Accesibilidad",
+                            enunciado: "Preparar un libro para publicación externa eliminando información personal oculta y corrigiendo errores de accesibilidad.",
+                            resolucion: "1. Ir a 'Archivo' -> 'Información' -> 'Comprobar si hay problemas' -> 'Inspeccionar documento' -> Inspeccionar -> 'Quitar todo' en Propiedades del documento e información personal.\n2. Volver a 'Comprobar si hay problemas' -> 'Comprobar accesibilidad' y agregar texto alternativo a los gráficos detectados."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 3: Personalización de Encabezado y Pie de Página con Campos Dinámicos",
+                            enunciado: "En Vista 'Diseño de página', insertar la fecha actual a la izquierda del encabezado y 'Página X de Y' en el centro del pie de página.",
+                            resolucion: "1. Cambiar a vista 'Diseño de página' (barra de estado inferior derecha).\n2. Clic en sección izquierda del encabezado -> pestaña 'Encabezado y pie de página' -> 'Fecha actual'.\n3. Clic en pie de página central -> escribir 'Página ', pulsar 'Número de página', escribir ' de ', pulsar 'Número de páginas'."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 4: Minigráficos de Columna con Marcadores de Punto Alto y Bajo",
+                            enunciado: "Crear minigráficos de columna para 10 sucursales destacando en verde el mes más alto y en rojo el mes más bajo.",
+                            resolucion: "1. Seleccionar el rango destino de los minigráficos e insertar 'Minigráficos -> Columna'.\n2. En la pestaña contextual 'Minigráfico', marcar 'Punto alto' y 'Punto bajo'.\n3. En 'Color de marcador' asignar verde a Punto alto y rojo a Punto bajo."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 5: Exportación a PDF de un Área de Impresión Específica",
+                            enunciado: "Exportar únicamente el resumen ejecutivo (rango A1:F25) a un archivo PDF sin incluir las hojas auxiliares de datos.",
+                            resolucion: "1. Seleccionar A1:F25 -> 'Disposición de página' -> 'Área de impresión' -> 'Establecer área de impresión'.\n2. Ir a 'Archivo' -> 'Exportar' -> 'Crear documento PDF/XPS' -> Publicar."
+                        }
+                    ]
+                },
+                ejercicios: {
+                    basico: [
+                        { enunciado: "1. Crea un rango con nombre llamado 'Gastos_Casa' para 6 celdas numéricas y calcula su promedio escribiendo =PROMEDIO(Gastos_Casa)." },
+                        { enunciado: "2. Convierte una lista de 8 libros (Título, Autor, Año, Precio) en una Tabla oficial de Excel (Ctrl + T) y activa la 'Fila de totales' para sumar los precios." },
+                        { enunciado: "3. Inserta minigráficos de tipo 'Línea' en la columna F para mostrar la evolución de 4 notas (B2:E2 hasta B6:E6)." },
+                        { enunciado: "4. Cambia a la vista 'Diseño de página' y escribe tu nombre completo en la sección derecha del encabezado." },
+                        { enunciado: "5. Abre 'Archivo -> Información' y agrega tu nombre en 'Autor' y la palabra 'TAC-2Basico' en 'Etiquetas'." }
+                    ],
+                    intermedio: [
+                        { enunciado: "1. Configura una tabla ancha de 10 columnas y 80 filas para que al imprimirse se ajuste a '1 página de ancho' y repita la fila 1 en todas las hojas." },
+                        { enunciado: "2. Ordena una tabla de 15 registros por dos criterios simultáneos: primero por 'Ciudad' (A-Z) y segundo por 'Edad' (Menor a mayor)." },
+                        { enunciado: "3. Utiliza 'Buscar y reemplazar' (Ctrl + L) para cambiar todas las siglas 'TIC' por 'TAC' en todo un libro de varias hojas." },
+                        { enunciado: "4. Mueve un gráfico circular hacia una hoja nueva titulada 'Estadistica_Visual' y activa las etiquetas de porcentaje." },
+                        { enunciado: "5. Inserta un hipervínculo en la celda A1 de la Hoja1 que lleve directamente a la celda A1 de la Hoja2." }
+                    ],
+                    avanzado: [
+                        { enunciado: "1. Importa un archivo de texto delimitado por comas (.csv) hacia Excel, conviértelo en Tabla (Ctrl + T) y filtra los 3 valores más altos." },
+                        { enunciado: "2. Ejecuta el 'Comprobador de accesibilidad' en un libro con dos gráficos y corrige todas las advertencias agregando texto alternativo descriptivo." },
+                        { enunciado: "3. Configura un pie de página dinámico con el formato 'Página &[Página] de &[Páginas]' y define un Área de impresión específica antes de exportar a PDF." },
+                        { enunciado: "4. Aplica minigráficos de tipo 'Columna' a una matriz de temperaturas mensuales activando los marcadores de 'Punto alto' y 'Punto bajo'." },
+                        { enunciado: "5. Utiliza la herramienta 'Análisis rápido' (Ctrl + Q) sobre un rango de ventas para aplicar barras de datos y calcular totales acumulados." }
+                    ]
+                },
+                reflexion: [
+                    "1. ¿Por qué convertir un rango normal en una 'Tabla oficial de Excel (Ctrl + T)' facilita el mantenimiento de fórmulas y gráficos cuando se agregan nuevos datos cada semana?",
+                    "2. ¿Qué importancia tiene revisar la 'Vista previa de salto de página' y configurar 'Imprimir títulos' antes de entregar un informe impreso o en PDF?",
+                    "3. ¿Cómo contribuye el 'Comprobador de accesibilidad' de Excel a construir una cultura digital más inclusiva?"
+                ],
+                evaluacion: [
+                    {
+                        pregunta: "Problema 1 (Impresión Profesional): Tienes un listado de 200 productos que ocupa 5 páginas verticales al imprimirse. ¿Qué comando exacto y en qué pestaña debes usar para que los títulos de la fila 1 aparezcan automáticamente en la parte superior de las 5 páginas?",
+                        solucion: "Pestaña: 'Disposición de página' -> Comando: 'Imprimir títulos'.\nConfiguración: En el campo 'Repetir filas en el extremo superior' seleccionar $1:$1."
+                    },
+                    {
+                        pregunta: "Problema 2 (Rangos con Nombre): Si asignas el nombre 'Descuento' a la celda E1 (que contiene 0.15) y en C2 escribes =B2*Descuento, ¿qué sucede al arrastrar C2 hasta C20? ¿Se comporta como referencia relativa o absoluta?",
+                        solucion: "Respuesta: Se comporta como referencia absoluta.\nExplicación: Todos los rangos con nombre en Excel son absolutos por defecto, por lo que todas las filas de C2 a C20 multiplicarán por E1 sin desplazarse."
+                    },
+                    {
+                        pregunta: "Problema 3 (Minigráficos vs. Gráficos Estándar): Menciona dos diferencias principales entre un gráfico estándar de columnas y un minigráfico de columna.",
+                        solucion: "1. Ubicación: El minigráfico vive incrustado dentro de una única celda, mientras que el gráfico estándar es un objeto flotante independiente (o una hoja completa).\n2. Elementos: El minigráfico no posee ejes rotulados, leyenda ni título propio, ya que sirve como indicador visual compacto junto a cada fila."
+                    },
+                    {
+                        pregunta: "Problema 4 (Herramientas de Datos MOS): ¿Qué herramienta debes ejecutar antes de enviar un archivo Excel confidencial para eliminar comentarios ocultos e información personal del autor en los metadatos?",
+                        solucion: "Herramienta: Inspector de documento (Archivo -> Información -> Comprobar si hay problemas -> Inspeccionar documento)."
+                    }
+                ]
+            },
+
+            // ========================================================================
+            // UNIDAD IV: REPASO GENERAL Y CERTIFICACIÓN MOS (SIMULADOR GMETRIX)
+            // ========================================================================
+            {
+                id: 3,
+                codigo: "Unidad IV • Simulador GMetrix MOS",
+                titulo: "UNIDAD IV: Consolidación Integral y Certificación MOS (GMetrix)",
+                subtitulo: "Repaso Integrador de Lecciones 1 a 8 y Entrenamiento en Prácticas de Repaso 1, 2, 3 y 4 en GMetrix",
+                teoria: {
+                    introduccion: "La Unidad IV culmina el proceso anual de Segundo Básico consolidando las 8 lecciones de Microsoft Excel mediante simulaciones cronometradas en el entorno oficial GMetrix (Prácticas de Repaso 1 a 4). El estudiante integra simultáneamente gestión de libros, fórmulas complejas, tablas, gráficos, impresión y auditoría bajo presión de tiempo real.",
+                    bloques: [
+                        {
+                            titulo: "1. Arquitectura del Examen MOS Excel Associate y GMetrix",
+                            contenido: "La certificación Microsoft Office Specialist (MOS) evalúa el desempeño práctico real basado en proyectos (multiproyecto). En GMetrix existen dos modos de entrenamiento: Modo Entrenamiento (sin límite de tiempo, con botón de ayuda paso a paso) y Modo Prueba (cronometrado a 50 minutos, simulando fielmente el examen de certificación oficial donde se requiere un mínimo de 700/1000 puntos).",
+                            puntosClave: [
+                                "Estrategia de examen: Leer cada instrucción hasta el punto final antes de hacer clic; respetar exactamente la ortografía de nombres de hojas, rangos y textos solicitados."
+                            ]
+                        },
+                        {
+                            titulo: "2. Los 5 Dominios Clave de Certificación (Lecciones 1 a 8 Integradas)",
+                            contenido: "Las Prácticas de Repaso 1 a 4 de GMetrix combinan tareas de los cinco dominios oficiales: (1) Administrar hojas de cálculo y libros, (2) Administrar celdas y rangos de datos, (3) Administrar tablas y datos de tabla, (4) Realizar operaciones mediante fórmulas y funciones, y (5) Administrar gráficos.",
+                            puntosClave: [
+                                "Dominio 1 y 2: Importar CSV, hipervínculos, propiedades, áreas de impresión, Relleno Rápido, formatos condicionales y rangos con nombre.",
+                                "Dominio 3, 4 y 5: Tablas con filas de totales, ordenamiento multinivel, referencias mixtas/absolutas, funciones de texto/estadística, gráficos y minigráficos."
+                            ]
+                        },
+                        {
+                            titulo: "3. Prevención de Errores Frecuentes en Simulaciones GMetrix",
+                            contenido: "Muchos puntos en simulaciones se pierden por detalles técnicos evitables: dejar celdas en modo de edición activa, usar espacios extra al nombrar objetos, aplicar formato manual en lugar de 'Estilos de celda', o no confirmar la ventana de diálogo antes de pasar a la siguiente tarea.",
+                            puntosClave: [
+                                "Regla de oro GMetrix: Presionar siempre 'Enter' o 'Tab' después de escribir en una celda o cuadro de propiedades para que el sistema registre el cambio."
+                            ]
+                        }
+                    ]
+                },
+                ejemplos: {
+                    basico: [
+                        {
+                            titulo: "Ejemplo Básico 1: Tarea Típica GMetrix — Navegación mediante 'Ir a' (F5)",
+                            enunciado: "Instrucción GMetrix: 'Navegue hasta el rango con nombre Inventario_2027 y borre únicamente su contenido'.",
+                            resolucion: "1. Abrir el desplegable del 'Cuadro de nombres' (o presionar F5) y hacer clic en 'Inventario_2027'.\n2. Presionar la tecla 'Supr' (Delete) para borrar el contenido sin afectar los bordes ni colores."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 2: Tarea Típica GMetrix — Configuración de Orientación y Márgenes",
+                            enunciado: "Instrucción GMetrix: 'Configure la hoja Resumen para que se imprima con orientación Horizontal y márgenes Estrechos'.",
+                            resolucion: "1. Seleccionar la pestaña 'Resumen'.\n2. Ir a 'Disposición de página' -> 'Orientación' -> 'Horizontal'.\n3. Ir a 'Márgenes' -> 'Estrecho'."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 3: Tarea Típica GMetrix — Cambio de Estilo y Color de Tabla",
+                            enunciado: "Instrucción GMetrix: 'Aplique el estilo Tabla medio 7 a la tabla Ventas y active Primera columna'.",
+                            resolucion: "1. Hacer clic dentro de la tabla Ventas.\n2. En 'Diseño de tabla' -> 'Estilos de tabla', localizar 'Medio' -> 'Estilo de tabla medio 7'.\n3. En 'Opciones de estilo de tabla', marcar 'Primera columna'."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 4: Tarea Típica GMetrix — Hipervínculo a Correo Electrónico",
+                            enunciado: "Instrucción GMetrix: 'En la celda B10, inserte un hipervínculo hacia soporte@colegiomontano.edu.gt'.",
+                            resolucion: "1. Seleccionar B10 y presionar Ctrl + K.\n2. En 'Vincular a:' elegir 'Dirección de correo electrónico'.\n3. Escribir soporte@colegiomontano.edu.gt y aceptar."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 5: Tarea Típica GMetrix — Texto Alternativo en Gráfico",
+                            enunciado: "Instrucción GMetrix: 'Agregue el texto alternativo Ingresos Trimestrales al gráfico de la hoja Finanzas'.",
+                            resolucion: "1. Clic derecho sobre el borde exterior del gráfico -> 'Ver texto alternativo...'.\n2. Escribir exactamente 'Ingresos Trimestrales' (sin punto final si no lo pide) y cerrar el panel."
+                        }
+                    ],
+                    intermedio: [
+                        {
+                            titulo: "Ejemplo Intermedio 1: Proyecto GMetrix — Convertir Tabla a Rango Normal",
+                            enunciado: "Instrucción GMetrix: 'Convierta la tabla Productos en un rango normal conservando el formato visual'.",
+                            resolucion: "1. Hacer clic en cualquier celda de la tabla Productos.\n2. Ir a la pestaña 'Diseño de tabla' -> grupo 'Herramientas' -> 'Convertir en rango' -> 'Sí'.\n3. Los botones de filtro desaparecen pero los colores se mantienen."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 2: Proyecto GMetrix — Función =SI() Combinada con =PROMEDIO()",
+                            enunciado: "Instrucción GMetrix: 'En la celda G2 muestre aprobado si el promedio de B2:F2 es mayor o igual a 70; de lo contrario muestre reprobado'.",
+                            resolucion: "1. En G2 escribir: =SI(PROMEDIO(B2:F2)>=70, \"aprobado\", \"reprobado\").\n2. Verificar que las palabras exactas coincidan con las minúsculas/mayúsculas solicitadas."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 3: Proyecto GMetrix — Agregar Nueva Serie a un Gráfico Existente",
+                            enunciado: "Instrucción GMetrix: 'Extienda el origen de datos del gráfico de líneas para incluir la columna D (Meta_Anual)'.",
+                            resolucion: "1. Seleccionar el gráfico -> 'Diseño de gráfico' -> 'Seleccionar datos'.\n2. En 'Rango de datos del gráfico', ampliar la selección para abarcar hasta la columna D (ej. =$A$1:$D$13) y aceptar."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 4: Proyecto GMetrix — Fila de Totales con Promedio en Tabla",
+                            enunciado: "Instrucción GMetrix: 'Agregue una fila de totales a la tabla Calificaciones y configúrela para mostrar el promedio en la columna Nota'.",
+                            resolucion: "1. Clic en la tabla -> 'Diseño de tabla' -> marcar 'Fila de totales'.\n2. Hacer clic en la celda de total bajo la columna 'Nota', abrir la flecha desplegable y elegir 'Promedio'."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 5: Proyecto GMetrix — Inspección y Eliminación de Propiedades Ocultas",
+                            enunciado: "Instrucción GMetrix: 'Inspeccione el libro y elimine únicamente las Propiedades del documento e información personal'.",
+                            resolucion: "1. Archivo -> Información -> Comprobar si hay problemas -> Inspeccionar documento -> Inspeccionar.\n2. Junto a 'Propiedades del documento e información personal', pulsar 'Quitar todo' y cerrar."
+                        }
+                    ],
+                    avanzado: [
+                        {
+                            titulo: "Ejemplo Avanzado 1: Flujo Completo Tipo Examen MOS — Importación + Tabla + Fórmula",
+                            enunciado: "Importar 'sucursales.txt' (delimitado por tabulaciones) a partir de A1 en la hoja 'Datos_Importados', convertir a tabla y calcular comisión del 5% con referencia absoluta.",
+                            resolucion: "1. Ubicarse en A1 de 'Datos_Importados' -> 'Datos' -> 'De texto/CSV' -> elegir 'sucursales.txt' -> 'Cargar en...' -> 'Hoja de cálculo existente: =$A$1'.\n2. Presionar Ctrl + T para convertir en tabla.\n3. En la nueva columna calcular =[Ventas]*$H$1."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 2: Flujo Completo — Función de Texto Anidada + Relleno Automático",
+                            enunciado: "Generar un identificador único concatenando las 3 primeras letras en mayúscula del Departamento (Col A), un guion y los 2 últimos dígitos del Código (Col B).",
+                            resolucion: "1. En C2 ingresar: =CONCAT(MAYUSC(IZQUIERDA(A2,3)), \"-\", DERECHA(B2,2)).\n2. Doble clic en el controlador de relleno de C2 para propagar hasta el final de la tabla."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 3: Flujo Completo — Configuración Integral de Impresión Multipágina",
+                            enunciado: "En la hoja 'Inventario_General', establecer el área de impresión A1:G120, repetir las filas 1:2 en cada página, centrar horizontalmente y mostrar líneas de división al imprimir.",
+                            resolucion: "1. Seleccionar A1:G120 -> 'Disposición de página' -> 'Área de impresión' -> 'Establecer área de impresión'.\n2. Abrir el iniciador de cuadro de diálogo de 'Configurar página' -> pestaña 'Márgenes' -> marcar 'Centrar en la página: Horizontalmente'.\n3. Pestaña 'Hoja' -> en 'Repetir filas...' poner $1:$2 y marcar 'Líneas de división'."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 4: Flujo Completo — Tablero Visual con Minigráficos y Formato Condicional",
+                            enunciado: "En un cuadro de mando de 12 meses, aplicar formato condicional de 'Escala de color verde-amarillo-rojo' a los montos y añadir minigráficos de Ganancia/Pérdida en la columna final.",
+                            resolucion: "1. Seleccionar los montos mensuales -> 'Formato condicional' -> 'Escalas de color' -> primera opción.\n2. Seleccionar la columna final -> 'Insertar' -> 'Minigráficos' -> 'Ganancia o pérdida' -> vincular rango mensual."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 5: Gestión de Tiempo en Simulador GMetrix (50 Minutos / 7 Proyectos)",
+                            enunciado: "Protocolo de resolución estratégica para alcanzar más de 850/1000 puntos en Práctica de Repaso 4.",
+                            resolucion: "1. Asignar máximo 6-7 minutos por proyecto (5 tareas por proyecto).\n2. Si una tarea toma más de 90 segundos, marcar 'Marcar para revisión' en la barra de GMetrix y avanzar.\n3. Al finalizar los 7 proyectos, volver a las tareas marcadas con calma."
+                        }
+                    ]
+                },
+                ejercicios: {
+                    basico: [
+                        { enunciado: "1. Realiza un simulacro rápido de 5 tareas básicas: a) Renombra Hoja1 a 'Inicio', b) Cambia color de pestaña a Azul, c) Crea rango con nombre 'Total_Anual' en D10, d) Aplica estilo 'Título' en A1, e) Guarda como PDF." },
+                        { enunciado: "2. Practica el uso de F5 ('Ir a') para saltar entre 4 rangos con nombre distintos dentro de un mismo libro en menos de 15 segundos." },
+                        { enunciado: "3. Crea una tabla de 6 filas, aplica 'Estilo de tabla claro 9', activa 'Filas con bandas' y 'Última columna'." },
+                        { enunciado: "4. Inserta un gráfico de barras agrupadas, cámbiale el diseño rápido a 'Diseño 2' y añade el texto alternativo 'Comparativa General'." },
+                        { enunciado: "5. Configura una hoja para imprimirse en orientación Horizontal, tamaño Carta y con ajuste de '1 página de ancho por 1 de alto'." }
+                    ],
+                    intermedio: [
+                        { enunciado: "1. Resuelve un mini-proyecto de 6 tareas mezclando Lecciones 1-4: Relleno rápido de apellidos, =NOMPROPIO, =PROMEDIO, referencia absoluta ($F$1), formato Contabilidad y formato condicional." },
+                        { enunciado: "2. Resuelve un mini-proyecto de 6 tareas mezclando Lecciones 5-8: Importar CSV, convertir a tabla, ordenar por 2 niveles, agregar fila de totales con =MAX y crear minigráficos." },
+                        { enunciado: "3. Convierte una tabla existente de Excel en un rango normal, elimina los formatos condicionales y aplica un estilo de celda uniforme." },
+                        { enunciado: "4. Modifica un gráfico existente cambiando las filas por columnas ('Cambiar fila/columna') y moviéndolo a una hoja de gráfico independiente." },
+                        { enunciado: "5. Ejecuta el Inspector de documento y el Comprobador de accesibilidad sobre un libro de práctica hasta dejar 0 errores." }
+                    ],
+                    avanzado: [
+                        { enunciado: "1. Completa la 'Práctica de Repaso 1' en GMetrix (Modo Entrenamiento) registrando las tareas que requirieron ayuda para reforzarlas." },
+                        { enunciado: "2. Completa la 'Práctica de Repaso 2' en GMetrix buscando superar los 750 puntos." },
+                        { enunciado: "3. Completa la 'Práctica de Repaso 3' en GMetrix en Modo Prueba (50 minutos cronometrados) gestionando el botón 'Marcar para revisión'." },
+                        { enunciado: "4. Completa la 'Práctica de Repaso 4' en GMetrix en Modo Prueba con meta institucional de 850+ puntos." },
+                        { enunciado: "5. Elabora un libro integrador final llamado 'Portafolio_MOS_2Basico.xlsx' que demuestre dominio de las 8 lecciones en 4 hojas interconectadas." }
+                    ]
+                },
+                reflexion: [
+                    "1. ¿De qué manera entrenar en un entorno cronometrado y basado en proyectos como GMetrix fortalece tu seguridad y capacidad de resolver problemas bajo presión?",
+                    "2. ¿Qué valor aporta obtener una certificación internacional Microsoft Office Specialist (MOS) en Segundo Básico para tu futuro académico en diversificado y tu vida profesional?",
+                    "3. Al mirar atrás desde la Unidad I hasta la Unidad IV, ¿cuál consideras que fue la herramienta de Excel que más transformó tu forma de organizar y analizar información?"
+                ],
+                evaluacion: [
+                    {
+                        pregunta: "Problema 1 (Simulación GMetrix - Tablas): Una instrucción pide: 'Convierta la tabla Ventas en un rango normal sin perder su formato'. ¿Por qué NO debes usar 'Borrar formatos' para cumplir esta instrucción?",
+                        solucion: "Explicación: 'Borrar formatos' dejaría intacta la estructura de Tabla de Excel y solo quitaría los colores. La herramienta correcta es 'Diseño de tabla -> Convertir en rango', que elimina la funcionalidad de tabla pero conserva intactos los colores y bordes."
+                    },
+                    {
+                        pregunta: "Problema 2 (Simulación GMetrix - Fórmulas y Texto): Escribe la fórmula exacta para generar un código de empleado en C2 uniendo las 2 primeras letras del País (en A2) en mayúsculas, un guion bajo '_' y el número de empleado (en B2).",
+                        solucion: "Fórmula: =CONCAT(MAYUSC(IZQUIERDA(A2, 2)), \"_\", B2)\nEjemplo: Si A2='guatemala' y B2=104, el resultado es 'GU_104'."
+                    },
+                    {
+                        pregunta: "Problema 3 (Simulación GMetrix - Gráficos): Si necesitas que un gráfico aparezca en su propia pestaña completa sin celdas alrededor, ¿qué botón de la pestaña 'Diseño de gráfico' debes utilizar?",
+                        solucion: "Botón: 'Mover gráfico' -> seleccionar la opción 'Hoja nueva:' y escribir el nombre solicitado."
+                    },
+                    {
+                        pregunta: "Problema 4 (Simulación GMetrix - Auditoría e Impresión): Menciona los dos pasos para lograr que al imprimir una hoja con bordes de celdas visibles se muestren las cuadrículas grises de Excel en el papel.",
+                        solucion: "Paso 1: Ir a la pestaña 'Disposición de página' -> grupo 'Opciones de la hoja'.\nPaso 2: Debajo de 'Líneas de división', marcar la casilla 'Imprimir'."
+                    }
+                ]
+            }
+        ];
+
+        // ============================================================================
+        // ESTADO DE NAVEGACIÓN DE LA PIZARRA DIGITAL
+        // ============================================================================
+        let currentUnitIndex = 0;
+        let currentSection = 'teoria';
+
+        // Seleccionar Unidad (Pestaña Nivel 1)
+        function selectUnit(index) {
+            currentUnitIndex = index;
+
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`utab-${i}`);
+                if (i === index) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            }
+
+            document.getElementById('unit-badge-indicator').textContent = curriculumData[index].codigo;
+            renderPizarra();
+        }
+
+        // Seleccionar Sección Pedagógica (Pestaña Nivel 2)
+        function selectSection(sectionKey) {
+            currentSection = sectionKey;
+
+            const sections = ['teoria', 'ejemplos', 'ejercicios', 'reflexion', 'evaluacion'];
+            sections.forEach(sec => {
+                const btn = document.getElementById(`stab-${sec}`);
+                if (sec === sectionKey) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            renderPizarra();
+        }
+
+        // Alternar visibilidad de soluciones paso a paso
+        function toggleSolution(solId, btnElement) {
+            const box = document.getElementById(solId);
+            if (box.classList.contains('visible')) {
+                box.classList.remove('visible');
+                btnElement.textContent = '👁️ Mostrar solución';
+                btnElement.classList.remove('open');
+            } else {
+                box.classList.add('visible');
+                btnElement.textContent = '🙈 Ocultar solución';
+                btnElement.classList.add('open');
+            }
+        }
+
+        // Función Pantalla Completa (Fullscreen API)
+        function toggleFullscreen() {
+            const frame = document.getElementById('pizarra-frame');
+
+            if (!document.fullscreenElement) {
+                if (frame.requestFullscreen) {
+                    frame.requestFullscreen().catch(err => {
+                        console.warn('Fullscreen no disponible en este contexto:', err);
+                    });
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const btnFs = document.getElementById('btn-fs');
+            if (document.fullscreenElement) {
+                btnFs.innerHTML = '<span>[ ✕ Salir de pantalla completa ]</span>';
+            } else {
+                btnFs.innerHTML = '<span>[ ⛶ Pantalla completa ]</span>';
+            }
+        });
+
+        // ============================================================================
+        // RENDERIZADO DINÁMICO DEL CONTENIDO EN EL LIENZO DE PIZARRA
+        // ============================================================================
+        function renderPizarra() {
+            const unit = curriculumData[currentUnitIndex];
+            const canvas = document.getElementById('pizarra-canvas');
+            let html = '';
+
+            // Encabezado de Unidad dentro del Lienzo
+            html += `
+                <div class="cm-card p-5 sm:p-6 border-l-8" style="border-left-color: #1269A8;">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <span class="text-xs font-bold uppercase px-3 py-1 rounded-full" style="background-color: #A6B046; color: #fff;">
+                            ${unit.codigo}
+                        </span>
+                        <span class="text-xs font-semibold" style="color: #54887D;">
+                            Segundo Básico • TAC (Microsoft Excel &amp; MOS)
+                        </span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold mt-2" style="color: #1269A8;">
+                        ${unit.titulo}
+                    </h2>
+                    <p class="text-sm mt-1" style="color: #54887D;">
+                        ${unit.subtitulo}
+                    </p>
+                </div>
+            `;
+
+            // 1. SECCIÓN: TEORÍA
+            if (currentSection === 'teoria') {
+                html += `
+                    <div class="cm-card p-5 sm:p-6">
+                        <h3 class="text-lg font-bold mb-2 flex items-center gap-2" style="color: #1269A8;">
+                            <span>📘</span> Fundamentación Conceptual
+                        </h3>
+                        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
+                            ${unit.teoria.introduccion}
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-5">
+                `;
+
+                unit.teoria.bloques.forEach((bloque, idx) => {
+                    html += `
+                        <div class="cm-card p-5 sm:p-6">
+                            <div class="flex items-center gap-3 mb-3 pb-2 border-b" style="border-color: #88B5C7;">
+                                <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white text-sm shrink-0" style="background-color: #1269A8;">
+                                    ${idx + 1}
+                                </span>
+                                <h4 class="text-base sm:text-lg font-bold" style="color: #1269A8;">
+                                    ${bloque.titulo}
+                                </h4>
+                            </div>
+                            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                                ${bloque.contenido}
+                            </p>
+                            <div class="p-4 rounded-xl" style="background-color: rgba(136, 181, 199, 0.25); border-left: 4px solid #54887D;">
+                                <div class="text-xs font-bold uppercase mb-2" style="color: #1269A8;">Puntos Clave para Laboratorio y Examen MOS:</div>
+                                <ul class="space-y-1.5 text-sm text-slate-800">
+                                    ${bloque.puntosClave.map(pt => `<li class="flex items-start gap-2"><span style="color: #1269A8;" class="font-bold">▸</span><span>${pt}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            // 2. SECCIÓN: EJEMPLOS RESUELTOS (5 BÁSICO, 5 INTERMEDIO, 5 AVANZADO)
+            if (currentSection === 'ejemplos') {
+                const niveles = [
+                    { key: 'basico', label: 'Nivel Básico (5 Ejemplos)', badgeClass: 'badge-basico' },
+                    { key: 'intermedio', label: 'Nivel Intermedio (5 Ejemplos)', badgeClass: 'badge-intermedio' },
+                    { key: 'avanzado', label: 'Nivel Avanzado • Integración de Propiedades (5 Ejemplos)', badgeClass: 'badge-avanzado' }
+                ];
+
+                niveles.forEach(niv => {
+                    html += `
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 pt-2">
+                                <span class="${niv.badgeClass} text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-sm">
+                                    ${niv.label}
+                                </span>
+                                <div class="h-0.5 flex-grow" style="background-color: #88B5C7;"></div>
+                            </div>
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    `;
+
+                    unit.ejemplos[niv.key].forEach((ej, i) => {
+                        html += `
+                            <div class="cm-card p-5 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="${niv.badgeClass} text-xs font-bold px-2.5 py-0.5 rounded-md">
+                                            Ejemplo ${i + 1}
+                                        </span>
+                                    </div>
+                                    <h4 class="font-bold text-base mb-2" style="color: #1269A8;">
+                                        ${ej.titulo}
+                                    </h4>
+                                    <p class="text-sm text-slate-700 mb-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                                        <strong>Planteamiento:</strong> ${ej.enunciado}
+                                    </p>
+                                </div>
+                                <div class="p-3.5 rounded-xl text-xs sm:text-sm text-slate-800 whitespace-pre-line" style="background-color: rgba(136, 181, 199, 0.3); border-left: 4px solid #1269A8;">
+                                    <strong style="color: #1269A8;">Resolución paso a paso:</strong><br>${ej.resolucion}
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    html += `</div></div>`;
+                });
+            }
+
+            // 3. SECCIÓN: EJERCICIOS PRÁCTICOS (5 BÁSICO, 5 INTERMEDIO, 5 AVANZADO)
+            if (currentSection === 'ejercicios') {
+                const nivelesEj = [
+                    { key: 'basico', label: 'Ejercicios de Nivel Básico (5 Actividades)', badgeClass: 'badge-basico' },
+                    { key: 'intermedio', label: 'Ejercicios de Nivel Intermedio (5 Actividades)', badgeClass: 'badge-intermedio' },
+                    { key: 'avanzado', label: 'Ejercicios de Nivel Avanzado (5 Actividades)', badgeClass: 'badge-avanzado' }
+                ];
+
+                nivelesEj.forEach(niv => {
+                    html += `
+                        <div class="cm-card p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between flex-wrap gap-2 border-b pb-3" style="border-color: #88B5C7;">
+                                <h3 class="text-base sm:text-lg font-bold" style="color: #1269A8;">
+                                    ${niv.label}
+                                </h3>
+                                <span class="${niv.badgeClass} text-xs font-bold px-3 py-1 rounded-full">
+                                    Práctica en Excel / JasperActive
+                                </span>
+                            </div>
+                            <div class="space-y-3">
+                    `;
+
+                    unit.ejercicios[niv.key].forEach(item => {
+                        html += `
+                            <div class="cm-card-exercise p-4 text-sm sm:text-base text-slate-800 leading-relaxed">
+                                ${item.enunciado}
+                            </div>
+                        `;
+                    });
+
+                    html += `</div></div>`;
+                });
+            }
+
+            // 4. SECCIÓN: PREGUNTAS DE REFLEXIÓN CRÍTICA
+            if (currentSection === 'reflexion') {
+                html += `
+                    <div class="cm-card p-5 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-bold mb-2 flex items-center gap-2" style="color: #1269A8;">
+                            <span>🧠</span> Análisis Conceptual y Pensamiento Crítico
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Analiza en equipo o responde en tu cuaderno digital las siguientes interrogantes argumentando tus respuestas con criterio técnico:
+                        </p>
+                        <div class="space-y-4">
+                `;
+
+                unit.reflexion.forEach((preg, idx) => {
+                    html += `
+                        <div class="p-5 rounded-xl border-2" style="background-color: #ffffff; border-color: #54887D;">
+                            <div class="flex items-start gap-3">
+                                <span class="px-3 py-1 rounded-lg font-bold text-xs text-white shrink-0 mt-0.5" style="background-color: #54887D;">
+                                    Cuestionamiento ${idx + 1}
+                                </span>
+                                <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+                                    ${preg}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+            }
+
+            // 5. SECCIÓN: EVALUACIÓN FORMATIVA CON SOLUCIONES OCULTAS
+            if (currentSection === 'evaluacion') {
+                html += `
+                    <div class="cm-card p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b" style="border-color: #88B5C7;">
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold flex items-center gap-2" style="color: #1269A8;">
+                                    <span>✅</span> Evaluación Formativa Tipo Certificación MOS
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                    Resuelve cada reactivo práctico y luego presiona el botón para verificar la solución paso a paso.
+                                </p>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1.5 rounded-full self-start" style="background-color: #F7D615; color: #1269A8;">
+                                Autoevaluación Guiada
+                            </span>
+                        </div>
+
+                        <div class="space-y-5">
+                `;
+
+                unit.evaluacion.forEach((ev, idx) => {
+                    const solId = `sol-u${currentUnitIndex}-q${idx}`;
+                    html += `
+                        <div class="cm-card-exercise p-5 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-md text-white" style="background-color: #1269A8;">
+                                    Reactivo #${idx + 1}
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+                                ${ev.pregunta}
+                            </p>
+                            <div>
+                                <button onclick="toggleSolution('${solId}', this)" class="btn-toggle-sol px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shadow-sm">
+                                    👁️ Mostrar solución
+                                </button>
+                            </div>
+                            <div id="${solId}" class="cm-solution-box p-4 text-xs sm:text-sm text-slate-900 whitespace-pre-line leading-relaxed">
+                                <strong style="color: #1269A8;">Solución Paso a Paso:</strong><br>${ev.solucion}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+            }
+
+            canvas.innerHTML = html;
+        }
+
+        // Inicializar la pizarra en la Unidad I -> Teoría al cargar
+        window.onload = function () {
+            selectUnit(0);
+            selectSection('teoria');
+        };
+    </script>
+</body>
+</html>

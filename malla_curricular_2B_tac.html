@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malla Curricular 2.° Básico - Colegio Montano (Ciclo 2027)</title>
+<style>
+  :root {
+    --azul-principal: #1269A8;
+    --amarillo-brillante: #F7D615;
+    --verde-grisaceo: #54887D;
+    --azul-claro: #88B5C7;
+    --verde-oliva: #A6B046;
+    --blanco-suave: #F2F5E9;
+    --texto-oscuro: #1E293B;
+    --blanco: #FFFFFF;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--blanco-suave);
+    color: var(--texto-oscuro);
+    padding: 16px;
+    line-height: 1.5;
+  }
+
+  #pizarra-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    background-color: var(--blanco-suave);
+    border: 4px solid var(--amarillo-brillante);
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(18, 105, 168, 0.16);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #pizarra-container:fullscreen {
+    max-width: 100%;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
+  /* Encabezado */
+  .header-pizarra {
+    background: linear-gradient(135deg, var(--azul-principal) 0%, #0d4f80 100%);
+    color: var(--blanco);
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 4px solid var(--amarillo-brillante);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-institucional {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background-color: var(--blanco);
+    border-radius: 10px;
+    padding: 4px;
+    border: 2px solid var(--amarillo-brillante);
+  }
+
+  .titulo-bloque h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+
+  .badge-meta {
+    background-color: rgba(255, 255, 255, 0.16);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .badge-ciclo {
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .btn-fullscreen {
+    background-color: var(--amarillo-brillante);
+    color: var(--texto-oscuro);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .btn-fullscreen:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+
+  /* Navegación por pestañas */
+  .tabs-bar {
+    background-color: #e4ead5;
+    padding: 12px 24px 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 3px solid var(--azul-principal);
+  }
+
+  .tab-btn {
+    background-color: var(--blanco);
+    color: var(--azul-principal);
+    border: 2px solid var(--verde-grisaceo);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    background-color: #dce9ef;
+  }
+
+  .tab-btn.active {
+    background-color: var(--azul-principal);
+    color: var(--blanco);
+    border-color: var(--azul-principal);
+  }
+
+  /* Contenido principal */
+  .content-area {
+    padding: 24px;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Tarjeta de Competencia */
+  .competencia-card {
+    background: linear-gradient(135deg, var(--blanco) 0%, #f7f9f2 100%);
+    border: 2px solid var(--verde-grisaceo);
+    border-left: 8px solid var(--azul-principal);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(84, 136, 125, 0.1);
+  }
+
+  .competencia-tag {
+    display: inline-block;
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .competencia-texto {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--azul-principal);
+  }
+
+  /* Barra de controles globales por pestaña */
+  .toolbar-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn-accion-secundaria {
+    background-color: var(--verde-grisaceo);
+    color: var(--blanco);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .btn-accion-secundaria:hover {
+    opacity: 0.9;
+  }
+
+  /* Tarjetas de Indicador de Logro y Saberes */
+  .indicador-card {
+    background-color: var(--blanco);
+    border: 2px solid var(--verde-grisaceo);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .indicador-header {
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: var(--blanco);
+  }
+
+  .indicador-info {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .indicador-codigo {
+    display: inline-block;
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 2px 9px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+
+  .indicador-titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--verde-grisaceo);
+  }
+
+  .btn-toggle-saberes {
+    background-color: var(--azul-principal);
+    color: var(--blanco);
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .btn-toggle-saberes:hover {
+    background-color: #0e5386;
+  }
+
+  .saberes-panel {
+    display: none;
+    background-color: rgba(136, 181, 199, 0.28);
+    border-top: 2px solid var(--azul-claro);
+    padding: 16px 22px;
+  }
+
+  .saberes-panel.open {
+    display: block;
+  }
+
+  .saberes-subtitulo {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--azul-principal);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.4px;
+  }
+
+  .saberes-lista {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .saberes-lista li {
+    background-color: var(--blanco);
+    border-left: 4px solid var(--azul-principal);
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .sub-saber {
+    margin-top: 6px;
+    margin-left: 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .chip-sub {
+    background-color: var(--azul-claro);
+    color: #0f293a;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+  }
+
+  /* Pie institucional */
+  .footer-pizarra {
+    background-color: #e4ead5;
+    border-top: 2px solid var(--verde-grisaceo);
+    padding: 12px 24px;
+    font-size: 0.82rem;
+    color: var(--verde-grisaceo);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div id="pizarra-container">
+  <!-- Encabezado Institucional -->
+  <header class="header-pizarra">
+    <div class="header-left">
+      <img class="logo-institucional" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s" alt="Logo Colegio Montano">
+      <div class="titulo-bloque">
+        <h1>Malla Curricular Interactiva — 2.° Básico</h1>
+        <div class="meta-badges">
+          <span class="badge-meta">Colegio Montano</span>
+          <span class="badge-meta">Docente: Prof. Jorge Castañeda</span>
+          <span class="badge-ciclo">Ciclo Escolar 2027</span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn-fullscreen" id="btnFullscreen" onclick="toggleFullScreen()">
+      ⛶ Pantalla completa
+    </button>
+  </header>
+
+  <!-- Pestañas Horizontales -->
+  <nav class="tabs-bar" role="tablist">
+    <button type="button" class="tab-btn active" onclick="openTab(event, 'comp1')">Competencia 1</button>
+    <button type="button" class="tab-btn" onclick="openTab(event, 'comp2')">Competencia 2</button>
+    <button type="button" class="tab-btn" onclick="openTab(event, 'comp3')">Competencia 3</button>
+  </nav>
+
+  <!-- Contenido de Competencias -->
+  <main class="content-area">
+
+    <!-- COMPETENCIA 1 -->
+    <section id="comp1" class="tab-panel active">
+      <div class="competencia-card">
+        <span class="competencia-tag">Competencia 1 • 2.° Básico</span>
+        <div class="competencia-texto">
+          1. Emplea los conocimientos y habilidades tecnológicos necesarios para realizar documentos digitales.
+        </div>
+      </div>
+
+      <div class="toolbar-acciones">
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp1', true)">Desplegar todos los saberes</button>
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp1', false)">Ocultar todos los saberes</button>
+      </div>
+
+      <!-- Indicador 1.1 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 1.1</span>
+            <h2 class="indicador-titulo">Describe la importancia que tiene la tecnología, los cuidados del equipo y la relación con la salud.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>1.1.1. La tecnología.</li>
+            <li>1.1.2. Cambios que ha sufrido la tecnología.</li>
+            <li>
+              1.1.3. Componentes de una computadora.
+              <div class="sub-saber">
+                <span class="chip-sub">Hardware</span>
+                <span class="chip-sub">Software</span>
+              </div>
+            </li>
+            <li>1.1.4. Cuidado del equipo.</li>
+            <li>1.1.5. Salud y ergonomía.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 1.2 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 1.2</span>
+            <h2 class="indicador-titulo">Digita al tacto en forma ergonómica, con exactitud y la técnica correcta.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>1.2.1. Motricidad en el uso eficaz y eficiente del mouse.</li>
+            <li>1.2.2. Uso del teclado y sus componentes.</li>
+            <li>1.2.3. Ejercitación para una dactilografía eficaz y eficiente, con los dedos de ambas manos sobre el teclado.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 1.3 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 1.3</span>
+            <h2 class="indicador-titulo">Demuestra destrezas, habilidades y técnicas básicas en la elaboración de documentos de uso cotidiano.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>1.3.1. Comandos especiales del teclado.</li>
+            <li>1.3.2. Técnica correcta de escritura digital.</li>
+            <li>1.3.3. Velocidad y exactitud en el teclado.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 1.4 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 1.4</span>
+            <h2 class="indicador-titulo">Redacta documentos en procesadores de texto.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>1.4.1. Procesadores de texto.</li>
+            <li>1.4.2. Funciones básicas.</li>
+            <li>1.4.3. Plantillas para la redacción de documentos.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- COMPETENCIA 2 -->
+    <section id="comp2" class="tab-panel">
+      <div class="competencia-card">
+        <span class="competencia-tag">Competencia 2 • 2.° Básico</span>
+        <div class="competencia-texto">
+          2. Utiliza recursos digitales para la realización de materiales académicos de manera responsable, empleando protocolos de seguridad informática.
+        </div>
+      </div>
+
+      <div class="toolbar-acciones">
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp2', true)">Desplegar todos los saberes</button>
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp2', false)">Ocultar todos los saberes</button>
+      </div>
+
+      <!-- Indicador 2.1 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 2.1</span>
+            <h2 class="indicador-titulo">Selecciona diferentes herramientas tecnológicas en internet, apropiadas para comunicar y recibir información.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>2.1.1. Navegadores y buscadores.</li>
+            <li>2.1.2. Búsqueda avanzada en internet.</li>
+            <li>2.1.3. Descarga y manejo de archivos.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 2.2 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 2.2</span>
+            <h2 class="indicador-titulo">Desarrolla una cultura de respeto ante las diferentes opiniones al elaborar trabajos colaborativos.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>2.2.1. Reglas de etiqueta en las comunicaciones electrónicas.</li>
+            <li>2.2.2. Ventajas y riesgos del uso del internet.</li>
+            <li>2.2.3. Reglamento interno del grupo.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 2.3 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 2.3</span>
+            <h2 class="indicador-titulo">Establece diferencias entre la información con base bibliográfica y la información sin respaldo académico.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>2.3.1. Bibliotecas en línea, portales científicos y buscadores académicos.</li>
+            <li>2.3.2. Referencias bibliográficas (Fichas Bibliográficas).</li>
+            <li>2.3.3. Referencias virtuales (e-grafías, revistas en línea, blogs).</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 2.4 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 2.4</span>
+            <h2 class="indicador-titulo">Traslada electrónicamente documentos de texto a destinatarios.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>2.4.1. Plataformas de correo electrónico interno.</li>
+            <li>2.4.2. Plataformas de correo electrónico externo.</li>
+            <li>2.4.3. Cuentas de correo electrónico internas y externas.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- COMPETENCIA 3 -->
+    <section id="comp3" class="tab-panel">
+      <div class="competencia-card">
+        <span class="competencia-tag">Competencia 3 • 2.° Básico</span>
+        <div class="competencia-texto">
+          3. Emplea tecnologías colaborativas e interactivas en trabajos escolares con compañeros, dentro y fuera del espacio de aprendizaje.
+        </div>
+      </div>
+
+      <div class="toolbar-acciones">
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp3', true)">Desplegar todos los saberes</button>
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp3', false)">Ocultar todos los saberes</button>
+      </div>
+
+      <!-- Indicador 3.1 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 3.1</span>
+            <h2 class="indicador-titulo">Identifica sitios confiables para su trabajo escolar y aprendizajes oportunos.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>3.1.1. Definición y utilización de navegadores adecuados para cada actividad por desarrollar.</li>
+            <li>3.1.2. Normas de convivencia establecidas por los sitios visitados.</li>
+            <li>3.1.3. Herramientas que proporciona la red, de acuerdo con su uso.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 3.2 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 3.2</span>
+            <h2 class="indicador-titulo">Utiliza herramientas colaborativas para desarrollar diversas actividades.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>3.2.1. Introducción a plataformas que contienen herramientas colaborativas.</li>
+            <li>3.2.2. Usos de plataformas colaborativas.</li>
+            <li>3.2.3. Técnicas para la presentación de las diversas herramientas colaborativas escritas.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 3.3 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 3.3</span>
+            <h2 class="indicador-titulo">Presenta documentos de acuerdo con las normas generales de presentación.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar saberes</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Saberes asociados</div>
+          <ul class="saberes-lista">
+            <li>3.3.1. Introducción a las normas internacionales para elaboración de documentos.</li>
+            <li>3.3.2. Cita y elaboración de bibliografía.</li>
+            <li>3.3.3. Utilización responsable de imágenes y objetos gráficos (derechos de autor).</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Pie Institucional -->
+  <footer class="footer-pizarra">
+    <span>Colegio Montano • Desarrollamos competencias para triunfar</span>
+    <span>Km. 19.5 Calzada Roosevelt 7-55 zona 1 Lo de Coy, Mixco • Tel. 2327 1111</span>
+  </footer>
+</div>
+
+<script>
+  function openTab(evt, tabId) {
+    const panels = document.querySelectorAll('.tab-panel');
+    panels.forEach(p => p.classList.remove('active'));
+
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(b => b.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  function toggleSaber(btn) {
+    const card = btn.closest('.indicador-card');
+    const panel = card.querySelector('.saberes-panel');
+    const isOpen = panel.classList.toggle('open');
+    btn.textContent = isOpen ? 'Ocultar saberes' : 'Mostrar saberes';
+  }
+
+  function toggleAllPanel(sectionId, expand) {
+    const section = document.getElementById(sectionId);
+    const cards = section.querySelectorAll('.indicador-card');
+    cards.forEach(card => {
+      const panel = card.querySelector('.saberes-panel');
+      const btn = card.querySelector('.btn-toggle-saberes');
+      if (expand) {
+        panel.classList.add('open');
+        btn.textContent = 'Ocultar saberes';
+      } else {
+        panel.classList.remove('open');
+        btn.textContent = 'Mostrar saberes';
+      }
+    });
+  }
+
+  function toggleFullScreen() {
+    const container = document.getElementById('pizarra-container');
+    const btn = document.getElementById('btnFullscreen');
+    if (!document.fullscreenElement) {
+      container.requestFullscreen().then(() => {
+        btn.textContent = '✕ Salir de pantalla completa';
+      }).catch(() => {});
+    } else {
+      document.exitFullscreen().then(() => {
+        btn.textContent = '⛶ Pantalla completa';
+      }).catch(() => {});
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    const btn = document.getElementById('btnFullscreen');
+    if (!document.fullscreenElement) {
+      btn.textContent = '⛶ Pantalla completa';
+    }
+  });
+</script>
+</body>
+</html>

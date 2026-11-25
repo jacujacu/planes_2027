@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizarra Digital Interactiva 6to Primaria - Colegio Montano</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Tipografía institucional legible */
+        body {
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+            background-color: #F2F5E9;
+            color: #1e293b;
+        }
+        /* Animaciones suaves para transiciones de pestañas y acordeones */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Personalización de scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2F5E9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #88B5C7;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1269A8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#F7D615] selection:text-[#1269A8]">
+
+    <!-- ENCABEZADO INSTITUCIONAL COLEGIO MONTANO -->
+    <header class="bg-[#1269A8] text-white shadow-lg border-b-4 border-[#F7D615] sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <!-- Logo y Título Institucional -->
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-1.5 rounded-xl shadow-md flex-shrink-0">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s" 
+                         alt="Logo Colegio Montano" 
+                         onerror="this.src='https://placehold.co/60x60/1269A8/F7D615?text=CM'"
+                         class="w-12 h-12 object-contain rounded-lg">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-[#F7D615] text-[#1269A8] text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Colegio Montano</span>
+                        <span class="text-xs text-[#88B5C7] font-semibold hidden sm:inline">| Pizarra Digital Interactiva</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight mt-0.5">
+                        Computación y Robótica — Sexto Primaria
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Datos Rápidos del Docente y Unidad + Botón Pantalla Completa -->
+            <div class="flex items-center gap-3 ml-auto">
+                <div class="hidden md:flex flex-col text-right text-xs bg-[#0e5285] px-3 py-1.5 rounded-xl border border-[#88B5C7]/30">
+                    <span class="font-semibold text-[#F7D615]">Unidad I: Code Avengers (Arquitectura y Lógica)</span>
+                    <span class="text-white/90">Docente: Prof. Jorge Castañeda</span>
+                </div>
+                <button onclick="toggleFullScreen()" id="fullscreen-btn"
+                        class="bg-[#F7D615] hover:bg-yellow-300 text-[#1269A8] font-bold px-4 py-2.5 rounded-xl shadow-md transition transform active:scale-95 flex items-center gap-2 text-sm cursor-pointer"
+                        title="Ampliar pizarra para proyección en aula">
+                    <i class="fa-solid fa-expand" id="fullscreen-icon"></i>
+                    <span id="fullscreen-text">Pantalla Completa</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MENÚ DE NAVEGACIÓN POR MES Y SEMANA (12 PLANES: 4 ENERO, 4 FEBRERO, 4 MARZO) -->
+        <nav class="bg-[#0d4f80] border-t border-[#88B5C7]/30">
+            <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <!-- Selector de Meses -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#88B5C7] mr-1 flex items-center gap-1">
+                        <i class="fa-regular fa-calendar-days"></i> Mes:
+                    </span>
+                    <button onclick="selectMonth('enero')" id="btn-month-enero"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#F7D615] text-[#1269A8] shadow">
+                        Enero (4 Semanas)
+                    </button>
+                    <button onclick="selectMonth('febrero')" id="btn-month-febrero"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#1269A8] text-white hover:bg-[#54887D]">
+                        Febrero (4 Semanas)
+                    </button>
+                    <button onclick="selectMonth('marzo')" id="btn-month-marzo"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#1269A8] text-white hover:bg-[#54887D]">
+                        Marzo (4 Semanas)
+                    </button>
+                </div>
+
+                <!-- Selector de Semanas / Planes del Mes Seleccionado -->
+                <div class="flex items-center gap-2 flex-wrap" id="weeks-container">
+                    <!-- Se llena dinámicamente con JS -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL DE LA PIZARRA DIGITAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- TARJETA DE ENCABEZADO DEL PLAN ACTIVO -->
+        <section class="bg-white rounded-2xl shadow-md border-2 border-[#88B5C7] p-5 fade-in" id="plan-header-card">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#F2F5E9] pb-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="badge-plan-num" class="bg-[#1269A8] text-white text-xs font-extrabold px-3 py-1 rounded-full">Plan #1 de 12</span>
+                        <span id="badge-month-week" class="bg-[#54887D] text-white text-xs font-bold px-3 py-1 rounded-full">Enero — Semana 1</span>
+                        <span id="badge-date" class="bg-[#F2F5E9] text-[#1269A8] border border-[#88B5C7] text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-clock mr-1"></i> Fecha: Enero — Semana 1
+                        </span>
+                    </div>
+                    <h2 id="plan-topic" class="text-2xl sm:text-3xl font-extrabold text-[#1269A8]">
+                        Partes de la Computadora: Gabinete, Monitor, Teclado, Mouse y Parlantes
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        <strong>Curso:</strong> Computación y Robótica &bull; <strong>Grado:</strong> Sexto Primaria &bull; <strong>Unidad:</strong> 1 (Code Avengers) &bull; <strong>Docente:</strong> Jorge Castañeda
+                    </p>
+                </div>
+
+                <!-- Hábito Montano Destacado -->
+                <div class="bg-[#F2F5E9] border-2 border-[#A6B046] rounded-2xl p-3.5 max-w-sm">
+                    <div class="flex items-center gap-2 text-[#54887D] font-extrabold text-xs uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-seedling text-[#A6B046] text-base"></i> Hábito Montano de la Sesión
+                    </div>
+                    <p id="plan-habit-title" class="font-bold text-[#1269A8] text-sm"></p>
+                    <p id="plan-habit-desc" class="text-xs text-slate-700 mt-0.5"></p>
+                </div>
+            </div>
+
+            <!-- Grid de Elementos Pedagógicos CNB e Institucionales -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+                <!-- Competencia CNB -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-bullseye text-[#54887D]"></i> Competencia (CNB)
+                    </h3>
+                    <p id="plan-competence" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Logro de Aprendizaje -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-award text-[#A6B046]"></i> Logro Observable
+                    </h3>
+                    <p id="plan-achievement" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Competencias Clave -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-brain text-[#54887D]"></i> Competencias Clave
+                    </h3>
+                    <div id="plan-key-skills" class="flex flex-wrap gap-1 mt-1"></div>
+                </div>
+
+                <!-- Recursos de la Sesión -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-microchip text-[#1269A8]"></i> Recursos Necesarios
+                    </h3>
+                    <p id="plan-resources" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVEGACIÓN DE LA SECUENCIA DIDÁCTICA (4 PESTAÑAS INTERACTIVAS) -->
+        <section class="bg-white rounded-2xl shadow-lg border-2 border-[#1269A8] overflow-hidden">
+            <!-- Barra de Pestañas -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 bg-[#1269A8] p-2 gap-2" role="tablist">
+                <button onclick="selectTab(1)" id="tab-btn-1"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#F7D615] text-[#1269A8] shadow-md">
+                    <span class="bg-[#1269A8] text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">I</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Introducción Motivante</div>
+                        <div class="text-[11px] opacity-85 font-semibold">~5 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(2)" id="tab-btn-2"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">II</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Trabajo Individual</div>
+                        <div class="text-[11px] opacity-85 font-semibold">20 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(3)" id="tab-btn-3"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">III</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Trabajo Cooperativo</div>
+                        <div class="text-[11px] opacity-85 font-semibold">30 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(4)" id="tab-btn-4"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">IV</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Plenaria y Cierre</div>
+                        <div class="text-[11px] opacity-85 font-semibold">15 minutos</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Temporizador Visual Rápido para Proyección en Aula -->
+            <div class="bg-[#F2F5E9] border-b border-[#88B5C7] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs font-bold text-[#54887D]">
+                    <i class="fa-solid fa-stopwatch text-[#1269A8] text-base"></i>
+                    <span>Control de Tiempo en Pizarra:</span>
+                    <span id="timer-display" class="bg-white border border-[#88B5C7] text-[#1269A8] font-mono text-sm px-3 py-0.5 rounded-lg font-extrabold">05:00</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="setTimerMinutes(5)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">5m</button>
+                    <button onclick="setTimerMinutes(20)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">20m</button>
+                    <button onclick="setTimerMinutes(30)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">30m</button>
+                    <button onclick="setTimerMinutes(15)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">15m</button>
+                    <button onclick="toggleTimer()" id="timer-toggle-btn" class="text-xs bg-[#54887D] hover:bg-[#1269A8] text-white font-bold px-3 py-1 rounded-lg cursor-pointer ml-1">
+                        <i class="fa-solid fa-play"></i> Iniciar
+                    </button>
+                    <button onclick="resetTimer()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CONTENIDO DINÁMICO DE CADA PESTAÑA -->
+            <div class="p-6 min-h-[340px]" id="tab-content-area">
+                <!-- Se renderiza dinámicamente según el plan y la pestaña seleccionada -->
+            </div>
+        </section>
+
+        <!-- EVALUACIÓN EN TRES MOMENTOS + INSTRUMENTO INTERACTIVO DE PLENARIA -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Tres Momentos de Evaluación -->
+            <div class="lg:col-span-5 bg-white rounded-2xl shadow-md border-2 border-[#54887D] p-5 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold text-[#1269A8] flex items-center gap-2 border-b-2 border-[#F2F5E9] pb-3 mb-4">
+                        <i class="fa-solid fa-clipboard-check text-[#54887D]"></i> Evaluación (Tres Momentos)
+                    </h3>
+                    <div class="space-y-3" id="three-moments-eval">
+                        <!-- Llenado dinámico -->
+                    </div>
+                </div>
+                <div class="mt-4 bg-[#F2F5E9] p-3 rounded-xl border border-[#A6B046] text-xs text-slate-700">
+                    <strong class="text-[#54887D]"><i class="fa-solid fa-circle-info"></i> Nota Pedagógica Montano:</strong> La evaluación formativa verifica la comprensión lógica de cómo funcionan las computadoras por dentro antes de memorizar definiciones aisladas.
+                </div>
+            </div>
+
+            <!-- Lista de Cotejo / Rúbrica Interactiva para Plenaria -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border-2 border-[#1269A8] p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#F2F5E9] pb-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-[#1269A8] flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-[#F7D615] bg-[#1269A8] p-1.5 rounded-lg text-sm"></i>
+                            Instrumento de Evaluación — Plenaria Grupal
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Selecciona el nivel alcanzado por el equipo expositor para calcular el puntaje en vivo.</p>
+                    </div>
+                    <div class="bg-[#1269A8] text-white px-4 py-2 rounded-xl text-center">
+                        <div class="text-[10px] uppercase tracking-wider text-[#F7D615] font-bold">Puntaje Total</div>
+                        <div class="text-xl font-extrabold" id="rubric-score">0 / 100 pts</div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-[#F2F5E9] text-[#1269A8] border-b-2 border-[#88B5C7]">
+                                <th class="p-2.5 rounded-tl-xl font-extrabold">Criterio de Evaluación (25 pts c/u)</th>
+                                <th class="p-2.5 text-center font-bold">Excelente (25)</th>
+                                <th class="p-2.5 text-center font-bold">Satisfactorio (18)</th>
+                                <th class="p-2.5 text-center rounded-tr-xl font-bold">En Proceso (10)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200" id="rubric-body">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    1. Dominio del tema y claridad en la explicación
+                                    <span class="block text-[11px] font-normal text-slate-500">Explica con propiedad el hardware o sistema numérico estudiado.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    2. Lógica o procedimiento seguido por el equipo
+                                    <span class="block text-[11px] font-normal text-slate-500">Demuestra pasos ordenados en conversiones, tablas de verdad o diagnóstico.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    3. Trabajo colaborativo y equidad en la participación
+                                    <span class="block text-[11px] font-normal text-slate-500">Todos los integrantes cumplen su rol y argumentan.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    4. Capacidad de respuesta a preguntas de la plenaria
+                                    <span class="block text-[11px] font-normal text-slate-500">Resuelve dudas y ejemplos planteados por el docente o compañeros.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+                    <span id="rubric-feedback" class="text-xs font-bold text-[#54887D]">Marca los 4 criterios para obtener la retroalimentación.</span>
+                    <button onclick="resetRubric()" class="bg-[#F2F5E9] hover:bg-[#88B5C7]/40 text-[#1269A8] font-bold text-xs px-3 py-1.5 rounded-xl border border-[#88B5C7] transition cursor-pointer">
+                        <i class="fa-solid fa-eraser mr-1"></i> Reiniciar Rúbrica
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="bg-[#1269A8] text-white/80 text-xs py-4 mt-8 border-t-4 border-[#A6B046]">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p><strong>Colegio Montano</strong> &bull; Modelo Formativo Institucional y CNB Guatemala (Computación y Robótica — Sexto Primaria)</p>
+            <p>Planificación Unidad I: Code Avengers &bull; Prof. Jorge Castañeda</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT CON LA BASE DE DATOS DE LOS 12 PLANES Y LÓGICA INTERACTIVA -->
+    <script>
+        // Base de datos de 12 planes (4 Enero, 4 Febrero, 4 Marzo)
+        // Cubre todos los temas de la Unidad I: Code Avengers (Partes de la Computadora y Numbers through Time)
+        const plansData = {
+            enero: [
+                {
+                    id: 1,
+                    weekLabel: "Semana 1",
+                    dateLabel: "Enero — Semana 1",
+                    topic: "Partes de la Computadora: Gabinete de la PC, Monitor, Teclado, Mouse y Parlantes",
+                    habitTitle: "1. Ser proactivo",
+                    habitDesc: "Cuidar con responsabilidad los periféricos del laboratorio y comprender la función física del gabinete como chasis protector.",
+                    competence: "Identifica la función de los componentes externos de entrada, salida y protección física (gabinete) en un sistema informático según el CNB.",
+                    achievement: "Clasifica los periféricos externos (monitor, teclado, mouse, parlantes) según el flujo de información y reconoce la importancia estructural y térmica del gabinete de la PC.",
+                    keySkills: ["Pensamiento crítico", "Comunicación", "Trabajo en equipo", "Resolución de problemas"],
+                    resources: "Computadoras del laboratorio, gabinete abierto de demostración, plataforma Code Avengers, pizarra digital, cuaderno.",
+                    tab1: {
+                        title: "Dinámica: El Cuerpo Humano vs. La Computadora",
+                        type: "Analogía Interactiva",
+                        content: "Se proyectan imágenes de nuestros sentidos y extremidades junto a los periféricos externos (ojos/pantalla, voz/parlantes, manos/teclado y mouse, esqueleto/gabinete). En 3 minutos, los estudiantes conectan cada par y explican qué pasaría si una PC no tuviera gabinete.",
+                        questions: [
+                            "¿El gabinete de la PC es el 'cerebro' de la computadora o qué función cumple realmente?",
+                            "¿Qué periféricos permiten que la computadora nos entregue información (Salida) y cuáles le envían órdenes (Entrada)?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Mapa de Flujo de Periféricos Externos",
+                        instruction: "Dibuja en tu cuaderno un diagrama con el Gabinete en el centro y clasifica alrededor los periféricos de Entrada y Salida. Luego resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Una pantalla táctil (como la de una tablet o cajero automático) cumple una doble función. ¿Es periférico de entrada, de salida o mixto? Justifica.",
+                                a: "Orientación: Es un periférico Mixto (Entrada/Salida): muestra imágenes (Salida) y recibe pulsaciones táctiles del usuario (Entrada)."
+                            },
+                            {
+                                q: "Reto 2: Menciona dos razones técnicas por las que el Gabinete de la PC tiene rejillas de ventilación y ventiladores.",
+                                a: "Orientación: 1) Disipar el calor generado por los componentes internos para evitar sobrecalentamiento. 2) Mantener un flujo de aire limpio protegiendo los circuitos del polvo y golpes."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Auditoría de Estación de Trabajo y Puertos",
+                        roles: [
+                            "Inspector de Periféricos: Identifica todos los dispositivos conectados externamente a la PC.",
+                            "Especialista en Conectores: Verifica puertos USB, HDMI/VGA y plug de audio en el gabinete.",
+                            "Diseñador de Esquema: Elabora una ficha técnica ilustrada del puesto de cómputo.",
+                            "Vocero: Expone la clasificación de entrada/salida al grupo."
+                        ],
+                        product: "Ficha técnica ilustrada de la estación de cómputo identificando gabinete, monitor, teclado, mouse, parlantes y sus puertos de conexión."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué es un error técnico llamar 'CPU' a todo el gabinete o torre de la computadora?",
+                            "¿Qué pasaría con los componentes internos si encendiéramos la PC sin ventilación en el gabinete?"
+                        ],
+                        interactiveTool: {
+                            name: "Trivia Relámpago: ¿Entrada o Salida?",
+                            desc: "Se proyectan 8 dispositivos (micrófono, parlantes, monitor, teclado, impresora, mouse, escáner, audífonos) y los equipos levantan tarjetas 'E' o 'S'."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Analogía entre sentidos humanos y periféricos externos.",
+                        formative: "Formativa: Supervisión de esquemas individuales y reconocimiento físico de puertos.",
+                        summative: "Sumativa: Ficha técnica de estación de trabajo y sustentación en plenaria."
+                    }
+                },
+                {
+                    id: 2,
+                    weekLabel: "Semana 2",
+                    dateLabel: "Enero — Semana 2",
+                    topic: "Arquitectura Interna I: Fuente de poder y Tarjeta madre (Motherboard)",
+                    habitTitle: "6. Sinergizar",
+                    habitDesc: "Comprender cómo la tarjeta madre interconecta todos los componentes para que trabajen en armonía, igual que un equipo colaborativo.",
+                    competence: "Reconoce la función de distribución eléctrica de la fuente de poder y la interconexión lógica de la tarjeta madre (Motherboard).",
+                    achievement: "Identifica los zócalos, ranuras y conectores principales de una tarjeta madre y explica cómo la fuente de poder transforma la energía eléctrica.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Trabajo en equipo", "Comunicación"],
+                    resources: "Tarjeta madre física de demostración, fuente de poder desmontada, pulsera antiestática, plataforma Code Avengers, pizarra digital.",
+                    tab1: {
+                        title: "La Ciudad Digital: Autopistas y Central Eléctrica",
+                        type: "Metáfora Visual",
+                        content: "Se proyecta una fotografía aérea de una ciudad con autopistas y una planta eléctrica junto a una Motherboard. Los estudiantes identifican las 'autopistas de datos' (buses) y la 'planta eléctrica' (fuente de poder).",
+                        questions: [
+                            "¿Por qué no podemos conectar los componentes internos directamente al tomacorriente de la pared?",
+                            "¿Qué pasaría en la computadora si la tarjeta madre sufriera una ruptura en sus circuitos?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Análisis de Energía e Interconexión",
+                        instruction: "Responde en tu cuaderno las siguientes situaciones técnicas sobre hardware interno:",
+                        challenges: [
+                            {
+                                q: "Reto 1: El tomacorriente de nuestro salón entrega corriente alterna (AC) de 110V-120V, pero los chips de la tarjeta madre usan corriente continua (DC) de 3.3V, 5V y 12V. ¿Qué componente realiza esta conversión?",
+                                a: "Orientación: La Fuente de Poder (PSU), que convierte la corriente alterna de la pared en corriente continua regulada y segura para cada componente."
+                            },
+                            {
+                                q: "Reto 2: ¿Cómo se llaman los caminos metálicos dorados o plateados impresos sobre la tarjeta madre por donde viajan los datos entre componentes?",
+                                a: "Orientación: Buses de datos (o pistas de circuito impreso), que comunican el procesador, la memoria RAM y los dispositivos conectados."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Mapeo de Zócalos en la Tarjeta Madre",
+                        roles: [
+                            "Ingeniero Eléctrico: Ubica el conector principal ATX de 24 pines donde entra la energía de la fuente.",
+                            "Arquitecto de Placa: Señala el zócalo del procesador (Socket) y las ranuras de memoria RAM.",
+                            "Especialista de Expansión: Identifica ranuras PCIe y puertos SATA.",
+                            "Relator Gráfico: Etiqueta un diagrama impreso/digital de la Motherboard."
+                        ],
+                        product: "Mapa etiquetado de la Tarjeta Madre señalando 5 zonas clave (Socket CPU, Ranuras RAM, Conector Fuente de Poder, Ranuras PCIe y Puertos externos)."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué debemos descargar nuestra electricidad estática antes de tocar una tarjeta madre real?",
+                            "¿Qué síntomas presentaría una computadora si su fuente de poder falla?"
+                        ],
+                        interactiveTool: {
+                            name: "Simulador Interactivo de Ensamblaje (Code Avengers)",
+                            desc: "Proyección en pizarra donde representantes de cada equipo ubican virtualmente la fuente de poder y la motherboard dentro del gabinete."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Metáfora de la 'Ciudad Digital' para deducir funciones de energía y comunicación.",
+                        formative: "Formativa: Observación del manejo cuidadoso de hardware real y etiquetado de zonas.",
+                        summative: "Sumativa: Mapa técnico de la Motherboard y explicación en plenaria."
+                    }
+                },
+                {
+                    id: 3,
+                    weekLabel: "Semana 3",
+                    dateLabel: "Enero — Semana 3",
+                    topic: "Arquitectura Interna II: Procesador (CPU) y Memoria RAM",
+                    habitTitle: "3. Poner primero lo primero",
+                    habitDesc: "Entender cómo el procesador y la memoria RAM priorizan y ejecutan las tareas inmediatas antes de guardarlas permanentemente.",
+                    competence: "Diferencia el procesamiento de instrucciones (CPU) del almacenamiento temporal volátil (Memoria RAM) en el rendimiento de una computadora.",
+                    achievement: "Explica la relación entre velocidad del procesador (GHz), núcleos y capacidad de memoria RAM (GB) mediante analogías prácticas.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Comunicación"],
+                    resources: "Procesador físico, módulos de memoria RAM, plataforma Code Avengers, pizarra digital.",
+                    tab1: {
+                        title: "El Chef y la Mesa de Cocina",
+                        type: "Dinámica de Simulación Física",
+                        content: "Un estudiante actúa como el Chef (CPU) y una mesa representa la Memoria RAM, mientras un armario lejano es el Disco Duro. Si la mesa es muy pequeña (poca RAM), el Chef pierde tiempo yendo y viniendo al armario.",
+                        questions: [
+                            "Si tenemos muchos programas y pestañas abiertas al mismo tiempo, ¿qué componente se llena primero?",
+                            "¿Qué ocurre con la información guardada en la Memoria RAM cuando se va la luz eléctrica?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Velocidad, Núcleos y Volatilidad",
+                        instruction: "Resuelve en tu cuaderno los siguientes casos de diagnóstico de rendimiento:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Un procesador indica '3.2 GHz (Gigahercios)'. ¿Qué significa aproximadamente esa medida en términos de operaciones por segundo?",
+                                a: "Orientación: Significa que el reloj interno del procesador realiza aproximadamente 3,200 millones de ciclos o instrucciones por segundo."
+                            },
+                            {
+                                q: "Reto 2: ¿Por qué decimos que la Memoria RAM es 'volátil'?",
+                                a: "Orientación: Porque necesita energía eléctrica constante para mantener los datos; al apagar o reiniciar la computadora, toda la información en la RAM se borra."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Consultoría de Rendimiento Computacional",
+                        roles: [
+                            "Analista de CPU: Evalúa qué significa tener un procesador de múltiples núcleos (Dual-Core, Quad-Core).",
+                            "Especialista en RAM: Calcula cuánta RAM necesitan distintos escenarios (ofimática vs. videojuegos/robótica).",
+                            "Inspector del Administrador de Tareas: Observa en vivo el porcentaje de uso de CPU y RAM en la PC.",
+                            "Vocero: Presenta las recomendaciones del equipo."
+                        ],
+                        product: "Cuadro comparativo 'CPU vs. Memoria RAM' y diagnóstico real capturado desde el Administrador de Tareas de Windows."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué ponerle 32 GB de RAM a una computadora con un procesador muy antiguo no la vuelve súper rápida por sí solo?",
+                            "¿Qué pasa dentro del procesador si le quitamos su disipador de calor y pasta térmica?"
+                        ],
+                        interactiveTool: {
+                            name: "Monitor de Recursos en Vivo",
+                            desc: "Proyección del Administrador de Tareas en la pizarra abriendo varios programas para observar en tiempo real cómo sube la gráfica de CPU y RAM."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Dinámica 'El Chef y la Mesa' para diferenciar proceso y memoria temporal.",
+                        formative: "Formativa: Lectura guiada del Administrador de Tareas en las computadoras del aula.",
+                        summative: "Sumativa: Cuadro comparativo técnico y defensa de diagnóstico en plenaria."
+                    }
+                },
+                {
+                    id: 4,
+                    weekLabel: "Semana 4",
+                    dateLabel: "Enero — Semana 4",
+                    topic: "Almacenamiento y Gráficos: Disco duro (HDD/SSD) y Tarjeta de vídeo (GPU)",
+                    habitTitle: "2. Comenzar con un fin en mente",
+                    habitDesc: "Seleccionar el hardware de almacenamiento y procesamiento gráfico adecuado según el propósito final del proyecto digital.",
+                    competence: "Distingue las tecnologías de almacenamiento permanente (HDD vs. SSD) y la función de la tarjeta de vídeo (GPU) en el procesamiento gráfico.",
+                    achievement: "Compara ventajas entre discos duros mecánicos y unidades de estado sólido, e identifica cuándo se requiere una tarjeta gráfica dedicada.",
+                    keySkills: ["Pensamiento crítico", "Toma de decisiones", "Creatividad", "Resolución de problemas"],
+                    resources: "Disco duro mecánico (HDD), unidad SSD, tarjeta de vídeo física, plataforma Code Avengers, pizarra digital.",
+                    tab1: {
+                        title: "Carrera de Velocidad: HDD vs. SSD",
+                        type: "Comparación Tecnológica",
+                        content: "Se muestra un disco duro abierto con su plato magnético y aguja móvil junto a una unidad SSD sin partes móviles. Se pregunta: si ambos guardan archivos aunque apagues la PC, ¿por qué uno enciende Windows en 10 segundos y el otro en 1 minuto?",
+                        questions: [
+                            "¿Cuál de los dos (HDD o SSD) es más resistente a golpes o movimientos bruscos en una laptop?",
+                            "¿Para qué sirve una Tarjeta de Vídeo (GPU) si la computadora ya tiene un procesador principal (CPU)?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Diferenciando Memoria Volátil vs. Permanente y Gráficos",
+                        instruction: "Completa el cuadro de decisiones en tu cuaderno y resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Cuando guardas un dibujo o programa de Code Avengers y apagas la computadora hasta la próxima semana, ¿en qué componente quedó guardado: en la RAM o en el Disco Duro/SSD?",
+                                a: "Orientación: En el Disco Duro (HDD) o Unidad de Estado Sólido (SSD), ya que son dispositivos de almacenamiento no volátil (permanente)."
+                            },
+                            {
+                                q: "Reto 2: Un diseñador de videojuegos 3D y simuladores de robótica necesita renderizar millones de píxeles por segundo. ¿Qué componente especializado le ayuda a aliviar esa carga al CPU?",
+                                a: "Orientación: La Tarjeta de Vídeo o GPU (Unidad de Procesamiento Gráfico), especializada en cálculos visuales en paralelo."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Armando la PC Ideal por Perfil de Usuario",
+                        roles: [
+                            "Especialista en Almacenamiento: Elige entre HDD, SSD o combinación según presupuesto.",
+                            "Ingeniero Gráfico: Decide entre gráficos integrados o GPU dedicada.",
+                            "Integrador de Hardware: Verifica compatibilidad con Motherboard y Fuente de Poder.",
+                            "Presentador Comercial: Justifica la configuración ante la clase."
+                        ],
+                        product: "Propuesta técnica de ensamblaje para 2 perfiles (Perfil 1: Estudiante de Robótica; Perfil 2: Animador 3D) justificando disco duro y tarjeta de vídeo."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué diferencia hay entre gráficos integrados en el procesador y una tarjeta de vídeo dedicada?",
+                            "¿Cómo se relacionan todos los componentes vistos en Enero (Gabinete, Fuente, Motherboard, CPU, RAM, Disco y GPU)?"
+                        ],
+                        interactiveTool: {
+                            name: "Pasapalabra del Hardware Interno",
+                            desc: "Juego de cierre del mes de Enero repasando los 8 componentes de 'Partes de la Computadora'."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Comparación física entre disco mecánico abierto y unidad SSD.",
+                        formative: "Formativa: Revisión de criterios técnicos en la selección de hardware por perfil.",
+                        summative: "Sumativa: Propuesta de configuración de PC y exposición en plenaria."
+                    }
+                }
+            ],
+            febrero: [
+                {
+                    id: 5,
+                    weekLabel: "Semana 1",
+                    dateLabel: "Febrero — Semana 1",
+                    topic: "Numbers through Time I: Geolocalización y Coordenadas Digitales",
+                    habitTitle: "4. Buscar primero entender, luego ser entendido",
+                    habitDesc: "Comprender cómo los números y coordenadas permiten ubicarnos con exactitud en cualquier punto del planeta mediante satélites.",
+                    competence: "Comprende los principios matemáticos y tecnológicos de la geolocalización (latitud, longitud y triangulación GPS).",
+                    achievement: "Interpreta coordenadas geográficas decimales y ubica puntos específicos en mapas digitales relacionando números con ubicación espacial.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Comunicación", "Creatividad"],
+                    resources: "Computadoras con acceso a mapas digitales / Code Avengers, globo terráqueo o planisferio proyectado, pizarra digital.",
+                    tab1: {
+                        title: "Búsqueda del Tesoro Global",
+                        type: "Juego de Coordenadas",
+                        content: "Se proyectan las coordenadas (14.6349° N, 90.5069° O) en la pizarra. Los estudiantes tienen 2 minutos para descubrir a qué lugar del mundo pertenecen (Ciudad de Guatemala) y deducir qué significan los números.",
+                        questions: [
+                            "¿Cuántos satélites como mínimo necesita tu teléfono para calcular tu posición exacta (trilateración)?",
+                            "¿Por qué las coordenadas en computación suelen escribirse con números positivos y negativos (ej. 14.63, -90.50)?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Latitud, Longitud y Hemisferios Numéricos",
+                        instruction: "Dibuja en tu cuaderno el plano cartesiano terrestre (Ecuador y Meridiano de Greenwich) y resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En formato decimal, las coordenadas al Norte del Ecuador son positivas (+) y al Sur son negativas (-); al Este de Greenwich son (+) y al Oeste son (-). ¿Cómo se escribe '15° Sur, 60° Oeste' en formato numérico decimal?",
+                                a: "Orientación: (-15.0, -60.0), ya que tanto el Sur como el Oeste se representan con signo negativo."
+                            },
+                            {
+                                q: "Reto 2: Menciona dos aplicaciones de la geolocalización en la robótica moderna (drones, autos autónomos, agricultura).",
+                                a: "Orientación: 1) Drones agrícolas que mapean cultivos por coordenadas exactas. 2) Vehículos autónomos que trazan rutas de navegación GPS."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Misión Geo-Exploradores de Guatemala",
+                        roles: [
+                            "Navegante Digital: Busca coordenadas decimales de 4 sitios emblemáticos de Guatemala.",
+                            "Cartógrafo: Convierte los signos (+/-) a puntos cardinales (N/S, E/O).",
+                            "Analista de Rutas: Calcula la distancia aproximada entre dos puntos.",
+                            "Relator: Presenta el recorrido virtual del equipo."
+                        ],
+                        product: "Bitácora de Geolocalización con 4 ubicaciones de Guatemala, sus coordenadas decimales exactas y su aplicación en navegación."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué pasaría con los sistemas GPS si los relojes atómicos de los satélites tuvieran un error de una milésima de segundo?",
+                            "¿Por qué la geolocalización demuestra que el mundo digital traduce el espacio físico en números?"
+                        ],
+                        interactiveTool: {
+                            name: "Adivina el Monumento por Coordenadas",
+                            desc: "El docente proyecta 3 pares de coordenadas internacionales y los equipos compiten para identificar el monumento mundial."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Reto inicial de descubrimiento con las coordenadas de Ciudad de Guatemala.",
+                        formative: "Formativa: Verificación de conversión de signos (+/-) a hemisferios en cuaderno.",
+                        summative: "Sumativa: Bitácora de Geo-Exploradores y exposición en plenaria."
+                    }
+                },
+                {
+                    id: 6,
+                    weekLabel: "Semana 2",
+                    dateLabel: "Febrero — Semana 2",
+                    topic: "Numbers through Time II: Codificación de Texto (ASCII y Unicode)",
+                    habitTitle: "5. Pensar ganar-ganar",
+                    habitDesc: "Valorar la importancia de los estándares universales (ASCII y Unicode) que permiten que personas de todos los idiomas se comuniquen digitalmente.",
+                    competence: "Explica cómo las computadoras representan letras, símbolos y emojis mediante tablas numéricas estandarizadas (ASCII y Unicode).",
+                    achievement: "Codifica y decodifica mensajes secretos utilizando tablas ASCII y reconoce la necesidad de Unicode para caracteres internacionales (ñ, tildes, emojis).",
+                    keySkills: ["Comunicación", "Pensamiento crítico", "Creatividad", "Trabajo en equipo"],
+                    resources: "Tabla ASCII proyectada, plataforma Code Avengers, tarjetas de mensajes cifrados, pizarra digital.",
+                    tab1: {
+                        title: "El Mensaje Secreto en Números",
+                        type: "Reto de Criptografía Básica",
+                        content: "El docente escribe en la pizarra: '72 - 79 - 76 - 65'. Se entrega la pista de que la letra 'A' vale 65 y 'B' vale 66. En 2 minutos, los estudiantes descifran la palabra oculta ('HOLA').",
+                        questions: [
+                            "¿Por qué la letra 'A' mayúscula (65) tiene un número diferente a la 'a' minúscula (97) en ASCII?",
+                            "¿Por qué el código ASCII original de 128 caracteres no alcanzaba para escribir en español, chino o usar emojis?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Descifrando ASCII y Comprendiendo Unicode",
+                        instruction: "Utilizando la tabla ASCII proyectada, resuelve en tu cuaderno los siguientes ejercicios:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Si 'M' = 77, 'O' = 79, 'N' = 78, 'T' = 84, 'A' = 65, escribe la secuencia numérica ASCII de la palabra 'MONTANO'.",
+                                a: "Orientación: 77 - 79 - 78 - 84 - 65 - 78 - 79."
+                            },
+                            {
+                                q: "Reto 2: ¿Qué estándar moderno reemplazó y amplió al ASCII para incluir la letra 'ñ', vocales con tilde (á, é, í, ó, ú), alfabetos asiáticos y más de 140,000 caracteres y emojis?",
+                                a: "Orientación: El estándar Unicode (como UTF-8), que asigna un código único a cada carácter de casi todos los idiomas del mundo."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Agencia de Mensajes Codificados Code Avengers",
+                        roles: [
+                            "Codificador ASCII: Traduce un lema del Colegio Montano a valores decimales ASCII.",
+                            "Especialista Unicode: Investiga y anota el código Unicode (U+...) de 3 emojis o símbolos.",
+                            "Decodificador: Intercambia mensajes con otro equipo y los traduce a texto.",
+                            "Vocero: Explica errores comunes de codificación (cuando salen símbolos raros en lugar de tildes)."
+                        ],
+                        product: "Tarjeta de mensaje cifrado en ASCII + guía de 3 caracteres Unicode decodificados correctamente por el equipo vecino."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué a veces al abrir un archivo antiguo aparecen símbolos extraños (como Ã¡) en lugar de una 'á' con tilde?",
+                            "¿Cuántos caracteres diferentes puede representar el ASCII estándar (7 bits) frente a Unicode?"
+                        ],
+                        interactiveTool: {
+                            name: "Traductor ASCII en Vivo en Pizarra",
+                            desc: "Dinámica donde un estudiante pasa al teclado y prueba escribir caracteres usando la tecla Alt + Código ASCII (ej. Alt + 64 = @)."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Descifrado rápido de '72 - 79 - 76 - 65' al inicio de la sesión.",
+                        formative: "Formativa: Revisión de conversiones de palabras a números ASCII en cuaderno.",
+                        summative: "Sumativa: Intercambio exitoso de mensajes codificados y exposición en plenaria."
+                    }
+                },
+                {
+                    id: 7,
+                    weekLabel: "Semana 3",
+                    dateLabel: "Febrero — Semana 3",
+                    topic: "Numbers through Time III: Base 1, Números Romanos, Decimal y Hexadecimal",
+                    habitTitle: "7. Afilar la sierra",
+                    habitDesc: "Analizar la evolución histórica de los sistemas numéricos para apreciar por qué los sistemas posicionales superaron a los sistemas aditivos.",
+                    competence: "Compara diferentes sistemas de numeración a lo largo de la historia (Base 1 unario, Romano, Decimal Base 10 y Hexadecimal Base 16).",
+                    achievement: "Representa cantidades en sistemas unario, romano, decimal y hexadecimal, comprendiendo el valor posicional y el uso del hexadecimal en colores web.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Creatividad", "Comunicación"],
+                    resources: "Línea de tiempo numérica proyectada, tabla de conversión Hexadecimal (0-9, A-F), plataforma Code Avengers, pizarra digital.",
+                    tab1: {
+                        title: "El Problema del Pastor Antiguo",
+                        type: "Situación Problema Histórica",
+                        content: "Un pastor antiguo hacía una marca en un palo por cada oveja (Base 1 / Unario: |||||). Se pregunta a los estudiantes: ¿qué problema tenía este sistema si el pastor llegaba a tener 5,000 ovejas? Luego se compara con los Números Romanos y nuestro sistema Decimal.",
+                        questions: [
+                            "¿Por qué los números romanos no tenían un símbolo para el número Cero y por qué era difícil multiplicar con ellos?",
+                            "¿Por qué en el sistema Hexadecimal (Base 16) se utilizan las letras A, B, C, D, E y F después del 9?"
+                        ]
+                    },
+                    tab2: {
+                        title: "De Base 1 a Base 16 (Hexadecimal)",
+                        instruction: "Completa la tabla evolutiva en tu cuaderno y resuelve las conversiones:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En el sistema Hexadecimal (Base 16), las letras valen: A=10, B=11, C=12, D=13, E=14, F=15. ¿Qué número decimal representa el código hexadecimal '1A'?",
+                                a: "Orientación: En base 16, el primer dígito vale 16 y el segundo vale 1. Entonces: (1 × 16) + (10 × 1) = 16 + 10 = 26 en decimal."
+                            },
+                            {
+                                q: "Reto 2: ¿Dónde vemos códigos hexadecimales todos los días en diseño web o programación (ej. #FF0000 o #1269A8)?",
+                                a: "Orientación: En los códigos de colores RGB hexadecimales, donde cada par de dígitos representa la intensidad de Rojo, Verde y Azul (de 00 a FF = 255)."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Línea de Tiempo Numérica y Paleta Hexadecimal",
+                        roles: [
+                            "Historiador Unario/Romano: Representa fechas clave en Base 1 y Números Romanos.",
+                            "Matemático Decimal: Explica el valor posicional de unidades, decenas y centenas (Base 10).",
+                            "Ingeniero Hexadecimal: Convierte números decimales (0-255) a Hexadecimal.",
+                            "Diseñador de Color: Relaciona códigos hexadecimales con colores institucionales (#1269A8)."
+                        ],
+                        product: "Línea de tiempo comparativa con 5 cantidades expresadas simultáneamente en Base 1, Romano, Decimal y Hexadecimal."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué ventaja tuvo la invención del número Cero y el sistema posicional frente a los números romanos?",
+                            "¿Por qué los programadores prefieren escribir un byte en 2 dígitos hexadecimales (ej. FF) en lugar de 8 unos seguidos?"
+                        ],
+                        interactiveTool: {
+                            name: "Reto de Conversión Rápida: Romano vs. Hexadecimal",
+                            desc: "Competencia en pizarra donde se proyectan números romanos (ej. XXIV) y los equipos deben convertirlos a Decimal y a Hexadecimal."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Reflexión histórica sobre el conteo unario del pastor antiguo.",
+                        formative: "Formativa: Supervisión de cálculo posicional en Base 10 y Base 16 en cuaderno.",
+                        summative: "Sumativa: Línea de tiempo numérica comparativa y defensa en plenaria."
+                    }
+                },
+                {
+                    id: 8,
+                    weekLabel: "Semana 4",
+                    dateLabel: "Febrero — Semana 4",
+                    topic: "Numbers through Time IV: Sistema Binario (Base 2)",
+                    habitTitle: "1. Ser proactivo",
+                    habitDesc: "Practicar activamente el método de potencias de 2 hasta dominar la lectura y escritura del lenguaje nativo de las computadoras.",
+                    competence: "Convierte números entre el sistema decimal (Base 10) y el sistema binario (Base 2), comprendiendo por qué la electrónica digital usa 0 y 1.",
+                    achievement: "Transforma números decimales (0 al 255) a binario y viceversa utilizando tarjetas de potencias de 2 (128, 64, 32, 16, 8, 4, 2, 1).",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Trabajo en equipo"],
+                    resources: "Tarjetas binarias gigantes con puntos (1, 2, 4, 8, 16, 32), plataforma Code Avengers, pizarra digital.",
+                    tab1: {
+                        title: "Las Tarjetas Mágicas de Puntos (CS Unplugged)",
+                        type: "Dinámica Kinestésica en Pizarra",
+                        content: "Pasan 5 estudiantes al frente sosteniendo tarjetas con 16, 8, 4, 2 y 1 puntos. Si la tarjeta está de frente vale '1' (encendido) y si está volteada vale '0' (apagado). El docente pide formar el número 13 y la clase descubre qué tarjetas deben encenderse (8 + 4 + 1 = 01101).",
+                        questions: [
+                            "¿Por qué las computadoras usan Base 2 (0 y 1) en lugar de Base 10 como los humanos?",
+                            "¿Cuál es el número más grande que podemos formar con 4 tarjetas binarias (8, 4, 2, 1)?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Laboratorio de Conversión Binaria",
+                        instruction: "Dibuja la tabla de potencias [ 128 | 64 | 32 | 16 | 8 | 4 | 2 | 1 ] en tu cuaderno y resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Convierte el número binario '00010110' a sistema Decimal.",
+                                a: "Orientación: Sumamos las posiciones encendidas (con 1): 16 + 4 + 2 = 22 en decimal."
+                            },
+                            {
+                                q: "Reto 2: Convierte tu edad (por ejemplo, 12 años) de Decimal a Binario de 4 bits.",
+                                a: "Orientación: Para 12: encendemos el 8 y el 4 (8 + 4 = 12) y apagamos el 2 y el 1 -> '1100'."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Decodificadores Binarios Code Avengers",
+                        roles: [
+                            "Operador de Potencias: Construye la tabla de valores posicionales de Base 2.",
+                            "Traductor Decimal -> Binario: Convierte edades y fechas de nacimiento del equipo a binario.",
+                            "Traductor Binario -> Decimal: Verifica los resultados haciendo la suma inversa.",
+                            "Vocero: Explica el procedimiento paso a paso en la pizarra."
+                        ],
+                        product: "Tabla de identidad binaria del equipo (edades y número de grupo convertidos a 8 bits) verificada sin errores."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cómo se relaciona un interruptor eléctrico (encendido/apagado) con un bit (1/0)?",
+                            "¿Qué patrón observas siempre en el último dígito de la derecha de cualquier número binario IMPAR?"
+                        ],
+                        interactiveTool: {
+                            name: "Juego Relámpago: ¡Enciende los Bits!",
+                            desc: "El docente dice un número decimal del 1 al 31 y el primer equipo en escribir correctamente los 5 bits en su mini-pizarra gana el punto."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Dinámica física con las tarjetas binarias de puntos frente a la clase.",
+                        formative: "Formativa: Revisión individual de conversiones Decimal <-> Binario en cuaderno.",
+                        summative: "Sumativa: Tabla de identidad binaria del equipo y demostración en plenaria."
+                    }
+                }
+            ],
+            marzo: [
+                {
+                    id: 9,
+                    weekLabel: "Semana 1",
+                    dateLabel: "Marzo — Semana 1",
+                    topic: "Unidades de Información: Bits, bytes y datos de referencia",
+                    habitTitle: "3. Poner primero lo primero",
+                    habitDesc: "Dimensionar correctamente el peso de los archivos digitales antes de descargarlos o almacenarlos para gestionar el espacio con eficiencia.",
+                    competence: "Identifica las unidades de medida de almacenamiento digital (Bit, Byte, KB, MB, GB, TB) y establece datos de referencia reales.",
+                    achievement: "Ordena jerárquicamente las unidades de información y estima el peso aproximado de archivos cotidianos (texto, foto, canción, video).",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Comunicación"],
+                    resources: "Escalera de unidades digitales proyectada, archivos de muestra en el laboratorio, plataforma Code Avengers, pizarra digital.",
+                    tab1: {
+                        title: "¿Cabe una Película en un Disquete?",
+                        type: "Comparación de Escalas",
+                        content: "Se muestra un disquete antiguo de 1.44 MB y se pregunta cuántas fotos de un celular moderno (de ~4 MB cada una) cabrían dentro. Los estudiantes descubren que ¡ni siquiera cabría media foto!",
+                        questions: [
+                            "¿Cuántos bits se necesitan para formar 1 Byte (y guardar una sola letra)?",
+                            "¿Qué unidad es mayor: 500 Megabytes (MB) o 1 Gigabyte (GB)?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Cálculo de Capacidad y Datos de Referencia",
+                        instruction: "Anota la escalera de unidades (1 Byte = 8 bits; 1 KB ≈ 1024 B; 1 MB ≈ 1024 KB; 1 GB ≈ 1024 MB; 1 TB ≈ 1024 GB) y resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: La palabra 'ROBOT' tiene 5 letras. Si cada letra ocupa 1 Byte, ¿cuántos Bytes y cuántos BITS ocupa la palabra 'ROBOT'?",
+                                a: "Orientación: Ocupa 5 Bytes. Como cada Byte tiene 8 bits: 5 × 8 = 40 bits."
+                            },
+                            {
+                                q: "Reto 2: Tienes una memoria USB vacía de 4 GB (aprox. 4,000 MB). Si cada canción MP3 pesa 4 MB, ¿cuántas canciones aproximadamente puedes guardar?",
+                                a: "Orientación: 4,000 MB / 4 MB = 1,000 canciones aproximadamente."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Auditoría de Peso Digital en el Laboratorio",
+                        roles: [
+                            "Inspector de Archivos: Revisa en propiedades cuánto pesan distintos archivos reales (un .docx, una imagen .jpg, un video .mp4).",
+                            "Calculista de Bits: Convierte el peso del archivo más pequeño a Bytes y bits.",
+                            "Gestor de Capacidad: Calcula cuántos archivos de ese tipo caben en un disco de 1 TB.",
+                            "Relator: Crea la tabla de 'Datos de Referencia' del grupo."
+                        ],
+                        product: "Guía de 'Datos de Referencia Digital' comparando el tamaño real de 5 tipos de archivos y su equivalencia en unidades."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué las empresas de internet miden la velocidad en Megabits por segundo (Mbps) y los archivos se miden en Megabytes (MB)?",
+                            "¿Qué dato de referencia te ayuda a recordar cuánto pesa aproximadamente 1 KB, 1 MB y 1 GB?"
+                        ],
+                        interactiveTool: {
+                            name: "Ordena la Escalera Digital",
+                            desc: "Reto interactivo en pizarra donde se mezclan tarjetas con pesos (8 bits, 500 KB, 2 GB, 1 TB, 10 MB) y los equipos deben ordenarlas de menor a mayor."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Pregunta detonadora sobre capacidad de un disquete vs. foto moderna.",
+                        formative: "Formativa: Supervisión de cálculos de conversión entre bits, Bytes, MB y GB.",
+                        summative: "Sumativa: Guía de Datos de Referencia y exposición en plenaria."
+                    }
+                },
+                {
+                    id: 10,
+                    weekLabel: "Semana 2",
+                    dateLabel: "Marzo — Semana 2",
+                    topic: "Evolución Tecnológica: Almacenamiento a través del tiempo",
+                    habitTitle: "7. Afilar la sierra",
+                    habitDesc: "Reflexionar sobre cómo la innovación continua ha reducido el tamaño físico de los dispositivos mientras multiplica millones de veces su capacidad.",
+                    competence: "Analiza la evolución histórica de los medios de almacenamiento de datos desde soportes mecánicos y magnéticos hasta la nube.",
+                    achievement: "Ordena cronológicamente los dispositivos de almacenamiento (tarjetas perforadas, disquete, CD/DVD, USB, SSD, Nube) identificando su tecnología.",
+                    keySkills: ["Pensamiento crítico", "Creatividad", "Comunicación", "Trabajo en equipo"],
+                    resources: "Museo tecnológico físico/visual (disquete, CD, memoria USB, tarjeta SD), plataforma Code Avengers, pizarra digital.",
+                    tab1: {
+                        title: "El Museo del Tiempo Tecnológico",
+                        type: "Exploración de Objetos Históricos",
+                        content: "El docente muestra un disquete de 3.5 pulgadas y un CD-ROM. Muchos estudiantes reconocen el icono de 'Guardar' en el disquete sin haber tocado uno real. Se analiza cómo evolucionó la forma de guardar información.",
+                        questions: [
+                            "¿Qué tecnología usaban los casetes y disquetes para guardar datos (magnética, óptica o electrónica)?",
+                            "¿Dónde se guardan físicamente nuestros archivos cuando decimos que están 'en la Nube'?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Clasificación por Tecnología de Almacenamiento",
+                        instruction: "Elabora en tu cuaderno un cuadro clasificando los soportes históricos en: Magnéticos, Ópticos, Estado Sólido (Flash) y Nube. Responde:",
+                        challenges: [
+                            {
+                                q: "Reto 1: ¿Por qué un CD o DVD es un medio de almacenamiento 'Óptico'?",
+                                a: "Orientación: Porque utiliza un rayo láser (luz) para leer y escribir microscópicas marcas reflejantes en la superficie del disco."
+                            },
+                            {
+                                q: "Reto 2: Menciona una ventaja y una desventaja de guardar tus tareas en el almacenamiento en la Nube (Google Drive / OneDrive).",
+                                a: "Orientación: Ventaja: Acceso desde cualquier dispositivo con internet y respaldo automático. Desventaja: Requiere conexión a internet para sincronizar o descargar."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Curadores del Museo de Almacenamiento",
+                        roles: [
+                            "Cronista Histórico: Ordena los 6 hitos del almacenamiento desde 1950 hasta hoy.",
+                            "Ingeniero de Medios: Identifica el principio físico de cada generación (perforado, magnético, láser, flash).",
+                            "Comparador de Capacidad: Ilustra cuántos disquetes equivalen a una memoria USB moderna.",
+                            "Guía de Museo: Presenta la exhibición a la clase."
+                        ],
+                        product: "Infografía cronológica 'Del Cartón Perforado a la Nube' con tecnología, capacidad típica y época de cada dispositivo."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué el icono del botón 'Guardar' en casi todos los programas sigue siendo un disquete?",
+                            "¿Cómo imaginan que será el almacenamiento de datos dentro de 20 años?"
+                        ],
+                        interactiveTool: {
+                            name: "Línea de Tiempo Interactiva en Pizarra",
+                            desc: "Juego de arrastrar/ordenar hitos tecnológicos en la pizarra digital según año y capacidad."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Reconocimiento físico de soportes antiguos (disquete, CD) en el aula.",
+                        formative: "Formativa: Clasificación correcta entre almacenamiento magnético, óptico y flash.",
+                        summative: "Sumativa: Infografía cronológica y presentación tipo museo en plenaria."
+                    }
+                },
+                {
+                    id: 11,
+                    weekLabel: "Semana 3",
+                    dateLabel: "Marzo — Semana 3",
+                    topic: "Pensamiento Computacional: Lógica booleana y puertas lógicas (AND, OR, NOT)",
+                    habitTitle: "4. Buscar primero entender, luego ser entendido",
+                    habitDesc: "Analizar todas las condiciones de verdad de un problema lógico antes de tomar una decisión precipitada.",
+                    competence: "Aplica principios de lógica booleana (Verdadero/Falso) y tablas de verdad de puertas lógicas básicas (AND, OR, NOT) en la resolución de problemas.",
+                    achievement: "Completa tablas de verdad para las compuertas AND, OR y NOT y diseña circuitos lógicos sencillos para decisiones automatizadas.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Trabajo en equipo"],
+                    resources: "Simulador visual de puertas lógicas / Code Avengers, tarjetas de interruptores, pizarra digital.",
+                    tab1: {
+                        title: "El Interruptor de Seguridad del Cohete",
+                        type: "Situación Problema Lógica",
+                        content: "Para lanzar un cohete espacial, el Capitán Y el Copiloto deben girar sus llaves al mismo tiempo. Si solo uno la gira, el cohete NO despega. Se pregunta: ¿qué compuerta lógica representa esta regla de seguridad (AND, OR o NOT)?",
+                        questions: [
+                            "¿Qué diferencia hay entre pedir 'Tarea hecha AND Cuarto ordenado' frente a 'Helado de fresa OR Helado de chocolate'?",
+                            "¿Qué hace la puerta lógica NOT (Inversor) cuando recibe un 1 (Verdadero)?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Construyendo Tablas de Verdad (0 y 1)",
+                        instruction: "Dibuja en tu cuaderno los símbolos y tablas de verdad de AND, OR y NOT (donde 1 = Verdadero, 0 = Falso) y resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En una alarma de casa con puerta lógica OR conectada a [Sensor Puerta] OR [Sensor Ventana], si la puerta está cerrada (0) pero la ventana se abre (1), ¿sonará la alarma (1 o 0)?",
+                                a: "Orientación: Sonará la alarma (1), porque en la compuerta OR basta con que AL MENOS UNA entrada sea 1 para que la salida sea 1."
+                            },
+                            {
+                                q: "Reto 2: Un sistema de riego automático usa una puerta NOT conectada a un sensor de lluvia. Si está lloviendo (Entrada = 1), ¿qué señal envía la puerta NOT hacia los aspersores?",
+                                a: "Orientación: Envía un 0 (Apagado), invirtiendo la señal para no desperdiciar agua mientras llueve."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Ingenieros de Circuitos Lógicos Inteligentes",
+                        roles: [
+                            "Diseñador de Reglas: Plantea un sistema automatizado escolar (ej. timbre o luz automática).",
+                            "Arquitecto de Compuertas: Combina puertas AND, OR y NOT en un diagrama.",
+                            "Verificador de Tablas de Verdad: Prueba todas las combinaciones posibles de 0 y 1.",
+                            "Vocero: Explica cómo el circuito toma decisiones sin intervención humana."
+                        ],
+                        product: "Diagrama de circuito lógico con al menos 2 compuertas combinadas y su tabla de verdad completa verificada."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué se llama 'Lógica Booleana' (en honor a George Boole) y cómo se conecta con los 0 y 1 del sistema binario?",
+                            "¿Cuántas combinaciones posibles tiene una tabla de verdad con 2 entradas (A y B)?"
+                        ],
+                        interactiveTool: {
+                            name: "Simulador de Puertas Lógicas en Vivo",
+                            desc: "Proyección interactiva donde los estudiantes pasan a encender/apagar interruptores A y B para ver en tiempo real cuándo enciende el bombillo de salida."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Caso del lanzamiento del cohete para deducir la regla AND.",
+                        formative: "Formativa: Revisión de tablas de verdad en cuaderno (0 y 1).",
+                        summative: "Sumativa: Diagrama de circuito lógico y defensa en plenaria."
+                    }
+                },
+                {
+                    id: 12,
+                    weekLabel: "Semana 4",
+                    dateLabel: "Marzo — Semana 4",
+                    topic: "Ciudadanía Digital y Cierre de Unidad: Impactos de la tecnología",
+                    habitTitle: "5. Pensar ganar-ganar",
+                    habitDesc: "Promover el uso ético, inclusivo y responsable de la tecnología para generar un impacto positivo en nuestra comunidad y el medio ambiente.",
+                    competence: "Evalúa críticamente los impactos positivos y negativos de la tecnología en la sociedad, el ambiente y la vida cotidiana, integrando los saberes de la Unidad I.",
+                    achievement: "Argumenta propuestas de uso responsable de la tecnología (huella ecológica, ciberseguridad, ergonomía) y sintetiza los aprendizajes de Code Avengers.",
+                    keySkills: ["Inteligencia emocional", "Pensamiento crítico", "Comunicación", "Trabajo en equipo", "Toma de decisiones"],
+                    resources: "Casos de estudio sobre impacto tecnológico, plataforma Code Avengers, pizarra digital, rúbrica de cierre de unidad.",
+                    tab1: {
+                        title: "Debate Relámpago: ¿Herramienta o Distracción?",
+                        type: "Análisis Ético y Social",
+                        content: "Se proyectan dos imágenes: a) Un brazo robótico realizando una cirugía médica de precisión y b) Un vertedero de basura electrónica (e-waste) contaminando un río. Los estudiantes reflexionan sobre las dos caras del avance tecnológico.",
+                        questions: [
+                            "¿Qué es la 'basura electrónica' (e-waste) y qué podemos hacer con las computadoras o celulares viejos?",
+                            "¿Cómo afecta el uso excesivo de pantallas a nuestra salud física y convivencia familiar?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Matriz de Impactos Tecnológicos y Síntesis de Unidad",
+                        instruction: "Completa en tu cuaderno una matriz de doble entrada (Impacto Positivo vs. Riesgo / Solución Ética) en 3 ámbitos: Educación, Medio Ambiente y Salud:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Propón una acción concreta que podamos aplicar en el Colegio Montano para reducir el consumo energético o la basura electrónica.",
+                                a: "Orientación: Apagar monitores y regletas al salir del laboratorio, alargar la vida útil de los equipos actualizando SSD/RAM en vez de desecharlos, o recolectar baterías en puntos de reciclaje."
+                            },
+                            {
+                                q: "Reto 2: Conecta lo aprendido en toda la Unidad I: ¿Cómo se unen el Hardware (enero), los Números/Binario (febrero) y la Lógica/Impacto (marzo) en un robot o computadora?",
+                                a: "Orientación: El Hardware recibe energía y ejecuta instrucciones físicas; los Números (Binario, ASCII, Coordenadas) codifican toda la información; y la Lógica Booleana permite tomar decisiones responsables."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Campaña 'Code Avengers Responsables' (Cierre Unidad I)",
+                        roles: [
+                            "Analista de Impacto Ambiental: Propone soluciones contra el e-waste.",
+                            "Defensor de Salud Digital: Define reglas de ergonomía y descanso visual.",
+                            "Sintetizador Técnico: Integra conceptos de hardware, binario y lógica en la propuesta.",
+                            "Vocero de Cierre: Presenta el manifiesto del equipo en la plenaria final."
+                        ],
+                        product: "Manifiesto Digital 'Tecnología con Propósito Montano' integrando compromisos éticos y una síntesis visual de la Unidad I: Code Avengers."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cuál fue el tema que más te sorprendió de toda la Unidad I (Hardware, Binario, Puertas Lógicas o Impactos)?",
+                            "¿Cómo podemos ser 'Code Avengers' responsables dentro y fuera del colegio?"
+                        ],
+                        interactiveTool: {
+                            name: "Gran Trivia Final: Code Avengers Unidad I",
+                            desc: "Torneo de cierre con preguntas de las 12 semanas (Hardware, Geolocalización, ASCII, Binario, Bytes, Puertas Lógicas e Impactos)."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Debate visual sobre cirugía robótica vs. basura electrónica.",
+                        formative: "Formativa: Revisión de matriz de impactos positivos y soluciones éticas.",
+                        summative: "Sumativa: Manifiesto final de cierre de Unidad I y participación en plenaria."
+                    }
+                }
+            ]
+        };
+
+        // Estado actual de la pizarra
+        let currentMonth = 'enero';
+        let currentPlanIndex = 0;
+        let currentTab = 1;
+
+        // Variables del temporizador
+        let timerSeconds = 300;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        // Inicialización al cargar la página
+        window.onload = function() {
+            selectMonth('enero');
+        };
+
+        // Función de Pantalla Completa para proyección en aula
+        function toggleFullScreen() {
+            const docEl = document.documentElement;
+            const icon = document.getElementById('fullscreen-icon');
+            const text = document.getElementById('fullscreen-text');
+
+            if (!document.fullscreenElement) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen().catch(err => {
+                        showToast("El navegador bloqueó pantalla completa automática; usa F11 si estás en ventana embebida.");
+                    });
+                }
+                icon.classList.replace('fa-expand', 'fa-compress');
+                text.textContent = "Salir Pantalla Completa";
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+                icon.classList.replace('fa-compress', 'fa-expand');
+                text.textContent = "Pantalla Completa";
+            }
+        }
+
+        // Escuchar cambios de fullscreen con tecla ESC
+        document.addEventListener('fullscreenchange', () => {
+            const icon = document.getElementById('fullscreen-icon');
+            const text = document.getElementById('fullscreen-text');
+            if (!document.fullscreenElement) {
+                icon.classList.replace('fa-compress', 'fa-expand');
+                text.textContent = "Pantalla Completa";
+            }
+        });
+
+        // Seleccionar Mes (Enero, Febrero, Marzo)
+        function selectMonth(month) {
+            currentMonth = month;
+            currentPlanIndex = 0;
+
+            // Actualizar estilos de botones de mes
+            document.querySelectorAll('.month-btn').forEach(btn => {
+                btn.classList.remove('bg-[#F7D615]', 'text-[#1269A8]', 'shadow');
+                btn.classList.add('bg-[#1269A8]', 'text-white');
+            });
+            const activeMonthBtn = document.getElementById(`btn-month-${month}`);
+            activeMonthBtn.classList.remove('bg-[#1269A8]', 'text-white');
+            activeMonthBtn.classList.add('bg-[#F7D615]', 'text-[#1269A8]', 'shadow');
+
+            // Renderizar botones de semanas correspondientes al mes
+            renderWeekButtons();
+            loadPlan(0);
+        }
+
+        // Renderizar menú de semanas dentro del mes activo
+        function renderWeekButtons() {
+            const container = document.getElementById('weeks-container');
+            const monthPlans = plansData[currentMonth];
+            
+            let html = `<span class="text-xs font-bold uppercase tracking-wider text-[#88B5C7] mr-1 flex items-center gap-1">
+                            <i class="fa-solid fa-layer-group"></i> Semana:
+                        </span>`;
+
+            monthPlans.forEach((plan, idx) => {
+                const isActive = idx === currentPlanIndex;
+                const activeClasses = isActive 
+                    ? 'bg-[#A6B046] text-white border-2 border-[#F7D615] shadow-md' 
+                    : 'bg-[#1269A8]/80 text-white hover:bg-[#54887D] border border-[#88B5C7]/40';
+                
+                html += `
+                    <button onclick="loadPlan(${idx})" 
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${activeClasses}">
+                        <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px]">Plan ${plan.id}</span>
+                        <span>${plan.weekLabel}</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Cargar toda la información del Plan seleccionado
+        function loadPlan(index) {
+            currentPlanIndex = index;
+            renderWeekButtons();
+
+            const plan = plansData[currentMonth][index];
+
+            // Actualizar Encabezado del Plan
+            document.getElementById('badge-plan-num').textContent = `Plan #${plan.id} de 12`;
+            document.getElementById('badge-month-week').textContent = `${capitalize(currentMonth)} — ${plan.weekLabel}`;
+            document.getElementById('badge-date').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> Fecha: ${plan.dateLabel}`;
+            document.getElementById('plan-topic').textContent = plan.topic;
+
+            // Hábito Montano
+            document.getElementById('plan-habit-title').textContent = plan.habitTitle;
+            document.getElementById('plan-habit-desc').textContent = plan.habitDesc;
+
+            // Elementos CNB
+            document.getElementById('plan-competence').textContent = plan.competence;
+            document.getElementById('plan-achievement').textContent = plan.achievement;
+            document.getElementById('plan-resources').textContent = plan.resources;
+
+            // Competencias Clave (Badges)
+            const skillsContainer = document.getElementById('plan-key-skills');
+            skillsContainer.innerHTML = plan.keySkills.map(skill => 
+                `<span class="bg-[#88B5C7]/30 text-[#1269A8] font-bold text-[11px] px-2 py-0.5 rounded-lg border border-[#88B5C7]">${skill}</span>`
+            ).join('');
+
+            // Evaluación en Tres Momentos
+            document.getElementById('three-moments-eval').innerHTML = `
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#F7D615]">
+                    <div class="text-xs font-extrabold text-[#1269A8] uppercase">1. Evaluación Inicial (Diagnóstica)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.initial}</p>
+                </div>
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#54887D]">
+                    <div class="text-xs font-extrabold text-[#54887D] uppercase">2. Evaluación Formativa (Proceso)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.formative}</p>
+                </div>
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#1269A8]">
+                    <div class="text-xs font-extrabold text-[#1269A8] uppercase">3. Evaluación Sumativa (Producto)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.summative}</p>
+                </div>
+            `;
+
+            // Reiniciar rúbrica al cambiar de plan y abrir Pestaña I
+            resetRubric();
+            selectTab(1);
+        }
+
+        // Seleccionar Pestaña de la Secuencia Didáctica (I, II, III, IV)
+        function selectTab(tabNum) {
+            currentTab = tabNum;
+
+            // Actualizar botones de pestañas
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const badge = btn.querySelector('span');
+                if (i === tabNum) {
+                    btn.classList.remove('bg-[#0e5285]', 'text-white', 'hover:bg-[#54887D]');
+                    btn.classList.add('bg-[#F7D615]', 'text-[#1269A8]', 'shadow-md');
+                    badge.classList.remove('bg-white/20', 'text-white');
+                    badge.classList.add('bg-[#1269A8]', 'text-white');
+                } else {
+                    btn.classList.remove('bg-[#F7D615]', 'text-[#1269A8]', 'shadow-md');
+                    btn.classList.add('bg-[#0e5285]', 'text-white', 'hover:bg-[#54887D]');
+                    badge.classList.remove('bg-[#1269A8]', 'text-white');
+                    badge.classList.add('bg-white/20', 'text-white');
+                }
+            }
+
+            // Ajustar tiempo sugerido en el temporizador según la pestaña
+            const defaultTimes = { 1: 5, 2: 20, 3: 30, 4: 15 };
+            setTimerMinutes(defaultTimes[tabNum]);
+
+            // Renderizar contenido de la pestaña
+            const plan = plansData[currentMonth][currentPlanIndex];
+            const area = document.getElementById('tab-content-area');
+            area.classList.remove('fade-in');
+            void area.offsetWidth;
+            area.classList.add('fade-in');
+
+            if (tabNum === 1) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#F7D615] text-[#1269A8] text-xs font-extrabold px-3 py-1 rounded-full uppercase">${plan.tab1.type}</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab1.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: ~5 minutos
+                            </span>
+                        </div>
+                        <div class="bg-[#F2F5E9] p-5 rounded-2xl border-2 border-[#88B5C7] text-slate-800 text-base leading-relaxed">
+                            ${plan.tab1.content}
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-2 border-[#A6B046]">
+                            <h4 class="font-extrabold text-sm text-[#54887D] uppercase mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-comments"></i> Preguntas Exploratorias para Activar Conocimientos:
+                            </h4>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                                ${plan.tab1.questions.map(q => `<li class="font-medium">${q}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 2) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#54887D] text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Producción Propia &bull; Sin Copy-Paste</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab2.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 20 minutos
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-700 bg-[#F2F5E9] p-4 rounded-xl border border-[#88B5C7] font-medium">
+                            <i class="fa-solid fa-pen-to-square text-[#1269A8] mr-1"></i> ${plan.tab2.instruction}
+                        </p>
+                        <div class="space-y-4">
+                            ${plan.tab2.challenges.map((item, i) => `
+                                <div class="bg-white border-2 border-[#88B5C7] rounded-2xl p-4 shadow-sm">
+                                    <p class="font-bold text-[#1269A8] text-sm sm:text-base mb-3">${item.q}</p>
+                                    <button onclick="toggleSolution('sol-${i}')" 
+                                            class="bg-[#1269A8] hover:bg-[#54887D] text-white text-xs font-bold px-4 py-2 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-eye"></i> Mostrar / Ocultar Orientación de Autoevaluación
+                                    </button>
+                                    <div id="sol-${i}" class="hidden mt-3 bg-[#F2F5E9] border-l-4 border-[#A6B046] p-3.5 rounded-r-xl text-xs sm:text-sm text-slate-800 fade-in">
+                                        <strong class="text-[#54887D]"><i class="fa-solid fa-lightbulb text-[#A6B046] mr-1"></i> Guía de Verificación:</strong> ${item.a}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 3) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#A6B046] text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Aprendizaje Cooperativo por Roles</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab3.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 30 minutos
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-[#F2F5E9] p-4 rounded-2xl border-2 border-[#88B5C7]">
+                                <h4 class="font-extrabold text-sm text-[#1269A8] uppercase mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-users-gear text-[#54887D]"></i> Asignación de Roles en el Equipo:
+                                </h4>
+                                <ul class="space-y-2 text-xs sm:text-sm text-slate-800">
+                                    ${plan.tab3.roles.map(r => `
+                                        <li class="bg-white p-2.5 rounded-xl border border-[#88B5C7]/50 flex items-start gap-2">
+                                            <i class="fa-solid fa-check-circle text-[#A6B046] mt-0.5"></i>
+                                            <span>${r}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border-2 border-[#54887D] flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-extrabold text-sm text-[#54887D] uppercase mb-2 flex items-center gap-2">
+                                        <i class="fa-solid fa-trophy text-[#F7D615] bg-[#1269A8] p-1 rounded"></i> Producto Concreto Esperado:
+                                    </h4>
+                                    <p class="text-sm sm:text-base text-slate-800 font-semibold leading-relaxed mt-2">
+                                        ${plan.tab3.product}
+                                    </p>
+                                </div>
+                                <div class="mt-4 bg-[#F2F5E9] p-3 rounded-xl text-xs text-[#1269A8] font-semibold">
+                                    <i class="fa-solid fa-handshake mr-1"></i> Recuerda aplicar el Hábito Montano: <em>Sinergizar</em> y <em>Pensar ganar-ganar</em> en el trabajo en equipo.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 4) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#1269A8] text-[#F7D615] text-xs font-extrabold px-3 py-1 rounded-full uppercase">Socialización y Síntesis</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">Plenaria de Rutas de Solución y Cierre</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 15 minutos
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-[#F2F5E9] p-4 rounded-2xl border-2 border-[#1269A8]">
+                                <h4 class="font-extrabold text-sm text-[#1269A8] uppercase mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-microphone-lines"></i> Preguntas Dirigidas de Verificación:
+                                </h4>
+                                <p class="text-xs text-slate-600 mb-3">Cada equipo expone brevemente su producto y responde:</p>
+                                <ul class="space-y-2 text-sm text-slate-800 list-disc pl-5">
+                                    ${plan.tab4.plenaryQuestions.map(pq => `<li class="font-semibold">${pq}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="bg-gradient-to-br from-[#1269A8] to-[#54887D] text-white p-5 rounded-2xl shadow-md flex flex-col justify-between">
+                                <div>
+                                    <span class="bg-[#F7D615] text-[#1269A8] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+                                        <i class="fa-solid fa-gamepad mr-1"></i> Dinámica / Simulador de Cierre
+                                    </span>
+                                    <h4 class="text-lg font-extrabold mt-2 text-[#F7D615]">${plan.tab4.interactiveTool.name}</h4>
+                                    <p class="text-sm text-white/95 mt-2 leading-relaxed">${plan.tab4.interactiveTool.desc}</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-white/20 text-xs text-[#F2F5E9] flex items-center justify-between">
+                                    <span>Evalúa al equipo expositor en la rúbrica inferior</span>
+                                    <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Acordeón para soluciones ocultas en Pestaña II
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        // Lógica del Temporizador de Aula
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function setTimerMinutes(mins) {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerSeconds = mins * 60;
+            updateTimerDisplay();
+            const btn = document.getElementById('timer-toggle-btn');
+            btn.innerHTML = `<i class="fa-solid fa-play"></i> Iniciar`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btn.innerHTML = `<i class="fa-solid fa-play"></i> Continuar`;
+            } else {
+                isTimerRunning = true;
+                btn.innerHTML = `<i class="fa-solid fa-pause"></i> Pausar`;
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        btn.innerHTML = `<i class="fa-solid fa-check"></i> Tiempo`;
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            const defaultTimes = { 1: 5, 2: 20, 3: 30, 4: 15 };
+            setTimerMinutes(defaultTimes[currentTab] || 5);
+        }
+
+        // Cálculo interactivo de la Rúbrica de Plenaria
+        function calculateRubric() {
+            let total = 0;
+            let answered = 0;
+            for (let i = 1; i <= 4; i++) {
+                const selected = document.querySelector(`input[name="crit${i}"]:checked`);
+                if (selected) {
+                    total += parseInt(selected.value, 10);
+                    answered++;
+                }
+            }
+            document.getElementById('rubric-score').textContent = `${total} / 100 pts`;
+
+            const fb = document.getElementById('rubric-feedback');
+            if (answered < 4) {
+                fb.textContent = `Faltan ${4 - answered} criterio(s) por evaluar.`;
+                fb.className = "text-xs font-bold text-[#54887D]";
+            } else {
+                if (total >= 85) {
+                    fb.textContent = "¡Desempeño Sobresaliente! Dominio técnico y lógico ejemplar.";
+                    fb.className = "text-xs font-extrabold text-[#1269A8]";
+                } else if (total >= 65) {
+                    fb.textContent = "Buen desempeño. Se recomienda reforzar la argumentación técnica en plenaria.";
+                    fb.className = "text-xs font-extrabold text-[#54887D]";
+                } else {
+                    fb.textContent = "En desarrollo. Acompañar al equipo en la revisión de conceptos y lógica.";
+                    fb.className = "text-xs font-extrabold text-amber-700";
+                }
+            }
+        }
+
+        function resetRubric() {
+            document.querySelectorAll('#rubric-body input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('rubric-score').textContent = "0 / 100 pts";
+            const fb = document.getElementById('rubric-feedback');
+            fb.textContent = "Marca los 4 criterios para obtener la retroalimentación.";
+            fb.className = "text-xs font-bold text-[#54887D]";
+        }
+
+        function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        // Notificación visual no intrusiva (sin alert)
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 right-5 bg-[#1269A8] text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border-2 border-[#F7D615] z-50 fade-in";
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva de Estudio - Programación 1° Básico | Colegio Montano</title>
+  <!-- Tailwind CSS para diseño responsivo y utilidades -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       MANUAL DE IDENTIDAD VISUAL - COLEGIO MONTANO
+       Paleta Oficial:
+       - Azul Principal: #1269A8
+       - Amarillo Brillante: #F7D615
+       - Verde Grisáceo: #54887D
+       - Azul Claro: #88B5C7
+       - Verde Oliva Claro: #A6B046
+       - Blanco Suave: #F2F5E9
+       ========================================================================== */
+    :root {
+      --cm-blue: #1269A8;
+      --cm-blue-dark: #0d4f80;
+      --cm-yellow: #F7D615;
+      --cm-teal: #54887D;
+      --cm-light-blue: #88B5C7;
+      --cm-olive: #A6B046;
+      --cm-bg: #F2F5E9;
+      --cm-white: #FFFFFF;
+      --cm-text: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e2e8f0;
+      color: var(--cm-text);
+      margin: 0;
+      padding: 12px;
+      line-height: 1.6;
+    }
+
+    /* Marco Principal tipo Pizarra Digital */
+    #pizarra-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background-color: var(--cm-bg);
+      border: 5px solid var(--cm-yellow);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(18, 105, 168, 0.22), 0 4px 10px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 88vh;
+      transition: all 0.3s ease;
+    }
+
+    /* Modo Pantalla Completa */
+    #pizarra-container:fullscreen {
+      max-width: 100%;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border-width: 6px;
+      overflow-y: auto;
+    }
+
+    /* Encabezado de la Pizarra */
+    .pizarra-header {
+      background: linear-gradient(135deg, var(--cm-blue) 0%, #0e5488 100%);
+      color: var(--cm-white);
+      padding: 16px 24px;
+      border-bottom: 4px solid var(--cm-yellow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-box {
+      background-color: var(--cm-white);
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--cm-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .logo-box img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Botón de Pantalla Completa */
+    .btn-fullscreen {
+      background-color: var(--cm-yellow);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 2px solid #d9b800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-fullscreen:hover {
+      background-color: #ffe234;
+      transform: translateY(-1px);
+    }
+
+    .btn-fullscreen:active {
+      transform: translateY(1px);
+    }
+
+    /* Navegación Nivel 1: 4 Unidades (Pestañas Horizontales Principales) */
+    .unit-tabs-bar {
+      background-color: #0d4f80;
+      padding: 10px 16px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 3px solid var(--cm-teal);
+    }
+
+    .unit-tab {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: none;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1 1 220px;
+    }
+
+    .unit-tab:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .unit-tab.active {
+      background-color: var(--cm-bg);
+      color: var(--cm-blue);
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.12);
+      border-top: 4px solid var(--cm-yellow);
+    }
+
+    .unit-tab .unit-badge {
+      font-size: 0.72rem;
+      background-color: var(--cm-olive);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .unit-tab.active .unit-badge {
+      background-color: var(--cm-teal);
+    }
+
+    /* Navegación Nivel 2: Secciones Pedagógicas dentro de cada Unidad */
+    .section-tabs-bar {
+      background-color: #e6ecd8;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--cm-light-blue);
+    }
+
+    .section-tab {
+      background-color: var(--cm-white);
+      color: var(--cm-blue);
+      border: 2px solid var(--cm-light-blue);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .section-tab:hover {
+      border-color: var(--cm-blue);
+      background-color: #f0f8ff;
+    }
+
+    .section-tab.active {
+      background-color: var(--cm-blue);
+      color: var(--cm-white);
+      border-color: var(--cm-blue);
+      box-shadow: 0 2px 6px rgba(18, 105, 168, 0.3);
+    }
+
+    /* Área de Lienzo / Contenido */
+    .pizarra-body {
+      padding: 24px;
+      flex: 1;
+    }
+
+    /* Tarjetas y Contenedores */
+    .cm-card {
+      background-color: var(--cm-white);
+      border: 2px solid var(--cm-teal);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .cm-card-title {
+      color: var(--cm-blue);
+      font-weight: 700;
+      font-size: 1.25rem;
+      border-bottom: 2px solid var(--cm-yellow);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cm-subtitle {
+      color: var(--cm-teal);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    /* Etiquetas de Nivel */
+    .level-pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .level-basico {
+      background-color: var(--cm-olive);
+      color: #ffffff;
+    }
+    .level-intermedio {
+      background-color: var(--cm-teal);
+      color: #ffffff;
+    }
+    .level-avanzado {
+      background-color: var(--cm-blue);
+      color: #ffffff;
+    }
+
+    /* Tarjetas de Ejemplos / Ejercicios */
+    .item-box {
+      background-color: rgba(136, 181, 199, 0.16);
+      border-left: 5px solid var(--cm-blue);
+      border-top: 1px solid var(--cm-light-blue);
+      border-right: 1px solid var(--cm-light-blue);
+      border-bottom: 1px solid var(--cm-light-blue);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Contenedor de Solución Oculta */
+    .solution-box {
+      display: none;
+      margin-top: 12px;
+      background-color: rgba(136, 181, 199, 0.32);
+      border: 1.5px dashed var(--cm-teal);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #0f172a;
+    }
+
+    .solution-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botón Mostrar/Ocultar Solución */
+    .btn-solution {
+      background-color: var(--cm-blue);
+      color: var(--cm-white);
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-solution:hover {
+      background-color: #0d4f80;
+    }
+
+    .btn-solution.active {
+      background-color: var(--cm-teal);
+    }
+
+    /* Bloques de código / Seudocódigo PSeInt */
+    code, .code-inline {
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.88em;
+    }
+
+    pre.code-block {
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.86rem;
+      margin-top: 8px;
+      border-left: 4px solid var(--cm-yellow);
+    }
+
+    /* Pie de pizarra */
+    .pizarra-footer {
+      background-color: var(--cm-blue);
+      color: #f1f5f9;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 0.85rem;
+      border-top: 3px solid var(--cm-yellow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MARCO PRINCIPAL DE PIZARRA DIGITAL -->
+  <div id="pizarra-container">
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="pizarra-header">
+      <div class="flex items-center gap-4">
+        <div class="logo-box">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s"
+            alt="Logo Colegio Montano"
+            onerror="this.src='https://placehold.co/120x52/1269A8/F7D615?text=COLEGIO+MONTANO'"
+          />
+        </div>
+        <div>
+          <span class="inline-block bg-[#A6B046] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1">
+            Primero Básico • Curso: Programación
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight">
+            Pizarra Digital Interactiva de Estudio
+          </h1>
+          <p class="text-xs sm:text-sm text-[#F7D615] font-semibold">
+            Colegio Montano • Robótica, Lógica Algorítmica y PSeInt
+          </p>
+        </div>
+      </div>
+
+      <!-- BOTÓN DE PANTALLA COMPLETA -->
+      <button id="btn-fullscreen" class="btn-fullscreen" onclick="toggleFullScreen()" title="Ampliar pizarra a pantalla completa">
+        <span id="fs-icon">⛶</span>
+        <span id="fs-text">Pantalla completa</span>
+      </button>
+    </header>
+
+    <!-- NAVEGACIÓN PRINCIPAL: 4 PESTAÑAS POR UNIDAD -->
+    <nav class="unit-tabs-bar" aria-label="Unidades del curso">
+      <button class="unit-tab active" data-unit="u1" onclick="selectUnit('u1')">
+        <span>Unidad I: Robótica</span>
+        <span class="unit-badge">Ensamblaje y Sensores</span>
+      </button>
+      <button class="unit-tab" data-unit="u2" onclick="selectUnit('u2')">
+        <span>Unidad II: Introducción a PSeInt</span>
+        <span class="unit-badge">Seudocódigo y Variables</span>
+      </button>
+      <button class="unit-tab" data-unit="u3" onclick="selectUnit('u3')">
+        <span>Unidad III: Estructuras de Control y Operadores</span>
+        <span class="unit-badge">Condicionales</span>
+      </button>
+      <button class="unit-tab" data-unit="u4" onclick="selectUnit('u4')">
+        <span>Unidad IV: Bucles y Práctica de Programación</span>
+        <span class="unit-badge">Ciclos y Proyectos</span>
+      </button>
+    </nav>
+
+    <!-- NAVEGACIÓN SECUNDARIA: SECCIONES PEDAGÓGICAS -->
+    <nav class="section-tabs-bar" aria-label="Secciones de la unidad">
+      <button class="section-tab active" data-sec="teoria" onclick="selectSection('teoria')">📖 Teoría</button>
+      <button class="section-tab" data-sec="ejemplos" onclick="selectSection('ejemplos')">💡 Ejemplos Resueltos (15)</button>
+      <button class="section-tab" data-sec="ejercicios" onclick="selectSection('ejercicios')">✍️ Ejercicios Prácticos (15)</button>
+      <button class="section-tab" data-sec="reflexion" onclick="selectSection('reflexion')">🧠 Reflexión Crítica</button>
+      <button class="section-tab" data-sec="evaluacion" onclick="selectSection('evaluacion')">✅ Evaluación Formativa</button>
+    </nav>
+
+    <!-- LIENZO DINÁMICO DE CONTENIDO -->
+    <main id="pizarra-content" class="pizarra-body">
+      <!-- Renderizado dinámico mediante JavaScript -->
+    </main>
+
+    <!-- PIE DE PIZARRA -->
+    <footer class="pizarra-footer">
+      <strong>Colegio Montano</strong> — Guía Interactiva de Programación (1° Básico) • Optimizada para Canvas Education
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       BASE DE DATOS PEDAGÓGICA Y LÓGICA DE INTERACTIVIDAD
+       ========================================================================== -->
+  <script>
+    // Estado actual de navegación
+    let currentUnit = 'u1';
+    let currentSection = 'teoria';
+
+    // Función para alternar Pantalla Completa (Fullscreen API)
+    function toggleFullScreen() {
+      const container = document.getElementById('pizarra-container');
+      try {
+        if (!document.fullscreenElement) {
+          if (container.requestFullscreen) {
+            container.requestFullscreen();
+          } else if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+      } catch (err) {
+        console.warn("No se pudo cambiar el modo de pantalla completa:", err);
+      }
+    }
+
+    // Escuchar cambios de estado en Fullscreen para actualizar etiqueta del botón
+    document.addEventListener('fullscreenchange', () => {
+      const fsText = document.getElementById('fs-text');
+      const fsIcon = document.getElementById('fs-icon');
+      if (document.fullscreenElement) {
+        fsText.textContent = 'Salir de pantalla completa';
+        fsIcon.textContent = '✕';
+      } else {
+        fsText.textContent = 'Pantalla completa';
+        fsIcon.textContent = '⛶';
+      }
+    });
+
+    // Alternar visibilidad de soluciones ocultas
+    function toggleSolution(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const isVisible = box.classList.toggle('visible');
+      btn.classList.toggle('active', isVisible);
+      btn.innerHTML = isVisible ? '🙈 Ocultar solución' : '👁️ Mostrar solución';
+    }
+
+    // Seleccionar Unidad
+    function selectUnit(unitKey) {
+      currentUnit = unitKey;
+      document.querySelectorAll('.unit-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.unit === unitKey);
+      });
+      renderContent();
+    }
+
+    // Seleccionar Sección
+    function selectSection(secKey) {
+      currentSection = secKey;
+      document.querySelectorAll('.section-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.sec === secKey);
+      });
+      renderContent();
+    }
+
+    // ==========================================================================
+    // CONTENIDO COMPLETO DE LAS 4 UNIDADES (1° BÁSICO - COLEGIO MONTANO)
+    // ==========================================================================
+    const curriculumData = {
+      /* ======================================================================
+         UNIDAD I: ROBÓTICA — ENSAMBLAJE Y SENSORES
+         ====================================================================== */
+      u1: {
+        title: "Unidad I: Robótica — Ensamblaje y Sensores",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Componentes Principales y Ensamblaje de un Robot (mBot Ranger)</span>
+              <span class="level-pill level-basico">Estructura y Control</span>
+            </div>
+            <p class="mb-3">Un robot móvil como el <strong>mBot Ranger</strong> combina estructura mecánica, electrónica de control y programación para interactuar de forma autónoma con su entorno.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔩 Estructura y Ensamblaje</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Componentes principales de un robot:</strong> Estructura/chasis (aluminio anodizado), actuadores (motores codificadores DC), sensores, fuente de energía (baterías) y placa controladora (Me Auriga).</li>
+                  <li><strong>Diseño y ensamblaje a partir de guía:</strong> Seguir planos técnicos paso a paso identificando tornillos, tuercas, vigas, orugas o ruedas para lograr un chasis firme y equilibrado (configuración todoterreno Tank, triciclo o auto de carreras).</li>
+                  <li><strong>Programación y control de movimientos del Ranger:</strong> Control preciso de potencia (RPM / %) y dirección de los motores izquierdo y derecho para avanzar, retroceder y girar.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">✨ Luces, Bucles y Desplazamientos</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Implementación de bucles en robótica:</strong> Uso de estructuras repetitivas (<code>Por siempre</code>, <code>Repetir N veces</code>) para ejecutar patrullajes o lectura continua de sensores.</li>
+                  <li><strong>Programación de luces de colores y luces mágicas:</strong> Control del anillo de 12 LEDs RGB integrados en la placa Me Auriga para crear animaciones circulares, semáforos o alertas visuales.</li>
+                  <li><strong>Desplazamientos programados (movimientos sigilosos):</strong> Reducción progresiva o baja potencia en los motores (ej. 20% - 30%) para acercarse a objetivos sin vibración ni ruido excesivo.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Sensores en Robótica y Navegación Autónoma</span>
+              <span class="level-pill level-intermedio">Percepción del Entorno</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📡 Tipos de Sensores y Condicionantes</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Concepto y tipos de sensores:</strong> Dispositivos que transforman magnitudes físicas del entorno (distancia, luz, sonido, color) en señales eléctricas que la placa puede leer.</li>
+                  <li><strong>Sensor ultrasónico para navegación:</strong> Emite ondas sonoras de alta frecuencia y mide el tiempo de rebote para calcular la distancia en centímetros (<code>cm</code>) y esquivar obstáculos.</li>
+                  <li><strong>Condicionantes y uso de sensores de sonido:</strong> El sensor de sonido mide la intensidad acústica (decibelios/valor analógico); con bloques <code>Si ... entonces</code> permite iniciar una marcha con un aplauso o detenerse ante un ruido fuerte.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔦 Seguimiento de Luz, Trayectoria y Línea de Meta</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Seguimiento de fuente de luz:</strong> Uso de los dos sensores de luz integrados en la placa Me Auriga; comparando cuál recibe mayor intensidad luminosa, el robot gira hacia una linterna.</li>
+                  <li><strong>Sensor de línea y seguimiento de trayectoria:</strong> Emisores/receptores infrarrojos que distinguen una pista negra sobre fondo blanco (o viceversa) para corregir el rumbo automáticamente.</li>
+                  <li><strong>Configuración de línea de meta en recorridos:</strong> Programar una condición final (ej. ambos sensores sobre marca transversal o distancia mínima a la meta) para detener motores, encender luces de victoria y emitir un sonido.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Componentes del Robot): Clasifica en <em>Sensor</em>, <em>Actuador</em> o <em>Controlador</em>: Placa Me Auriga, Sensor Ultrasónico, Motor Codificador, Anillo LED RGB.', a: '• <strong>Controlador:</strong> Placa Me Auriga (cerebro del Ranger).<br>• <strong>Sensor:</strong> Sensor Ultrasónico.<br>• <strong>Actuadores:</strong> Motor Codificador (movimiento) y Anillo LED RGB (luz).' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Ensamblaje según Guía): ¿Por qué en las guías de armado del mBot Ranger se recomienda ajustar los tornillos en cruz y revisar la tensión de las orugas?', a: 'Para distribuir uniformemente la presión mecánica, evitar que el chasis quede torcido y asegurar que las orugas no se salgan ni frenen el giro de los motores.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Luces de Colores): Programa el anillo de 12 LEDs del Ranger para encender todos los LEDs en color azul institucional.', a: '<pre class="code-block">al iniciar Ranger:\n  encender LED integrado [todos] con Rojo: 18, Verde: 105, Azul: 168</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Movimiento Sigiloso): ¿Qué diferencia hay entre programar un avance al 90% de potencia frente a un desplazamiento sigiloso al 25%?', a: 'Al <strong>90%</strong> el robot avanza rápido con mayor ruido de engranajes e inercia al frenar; al <strong>25% (movimiento sigiloso)</strong> avanza lento, silencioso y permite detenerse con gran precisión frente a un objeto.' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Sensor de Sonido): Explica cómo hacer que el Ranger comience a avanzar cuando escuche una palmada.', a: '<pre class="code-block">esperar hasta que (valor del sensor de sonido integrado &gt; 60)\navanzar a potencia 50%</pre>' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Luces Mágicas con Bucle): Crea un efecto de "luces mágicas" giratorias donde un punto amarillo recorra los 12 LEDs del anillo.', a: '<pre class="code-block">fijar variable [pos] a 1\nrepetir 12 veces:\n  apagar todos los LEDs\n  encender LED [pos] en color AMARILLO\n  esperar 0.1 segundos\n  cambiar [pos] por 1</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Navegación con Sensor Ultrasónico): Programa el Ranger para avanzar normalmente, pero retroceder y girar si detecta un muro a menos de 18 cm.', a: '<pre class="code-block">por siempre:\n  si (distancia ultrasonido &lt; 18) entonces:\n    retroceder a potencia 45% durante 0.6 s\n    girar a la derecha a potencia 50% durante 0.5 s\n  si no:\n    avanzar a potencia 55%</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Seguimiento de Fuente de Luz): ¿Cómo decide el robot si debe girar a la izquierda o a la derecha usando sus dos sensores de luz (<code>Luz_Izq</code> y <code>Luz_Der</code>)?', a: '• Si <code>Luz_Izq &gt; Luz_Der + 30</code>: la linterna está a la izquierda → <strong>girar a la izquierda</strong>.<br>• Si <code>Luz_Der &gt; Luz_Izq + 30</code>: la linterna está a la derecha → <strong>girar a la derecha</strong>.<br>• Si ambas lecturas son similares y altas → <strong>avanzar recto</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Sensor de Línea): Interpreta los 4 estados posibles del sensor siguelíneas (valor 0 = ambos en negro, 1 = izq en negro / der en blanco, 2 = izq en blanco / der en negro, 3 = ambos en blanco).', a: '• <code>0</code>: Centrado en la pista → <strong>Avanzar</strong>.<br>• <code>1</code>: Se sale por la derecha → <strong>Girar izquierda</strong>.<br>• <code>2</code>: Se sale por la izquierda → <strong>Girar derecha</strong>.<br>• <code>3</code>: Fuera de pista → <strong>Retroceder buscando línea</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Bucle Repetir en Trayectoria): Haz que el Ranger recorra un cuadrado perfecto de 1 metro por lado.', a: '<pre class="code-block">repetir 4 veces:\n  avanzar a potencia 50% durante 2.0 segundos\n  girar a la derecha a potencia 50% durante 0.75 segundos\ndetener movimiento</pre>' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Aproximación Sigilosa con Ultrasonido): Programa el robot para avanzar rápido (70%) cuando está lejos, cambiar a movimiento sigiloso (25%) al acercarse a menos de 30 cm, y detenerse exactamente a 8 cm.', a: '<pre class="code-block">por siempre:\n  si (distancia &lt;= 8) entonces:\n    detener movimiento\n    encender LED en ROJO\n  si no:\n    si (distancia &lt; 30) entonces:\n      encender LED en AMARILLO\n      avanzar a potencia 25% // Movimiento sigiloso\n    si no:\n      encender LED en VERDE\n      avanzar a potencia 70%</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Configuración de Línea de Meta): En una carrera de seguimiento de línea, la meta tiene una banda negra ancha (ambos sensores en negro) y un banderín frente al ultrasonido (distancia &lt; 12 cm). Programa la detección de meta.', a: '<pre class="code-block">por siempre:\n  si (sensor_linea == 0 Y distancia_ultrasonido &lt; 12) entonces:\n    detener movimiento\n    ejecutar animación de luces mágicas arcoíris\n    tocar melodía de victoria\n    detener este programa\n  si no:\n    ejecutar rutina de seguimiento de línea</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Activación por Sonido + Evasión): El robot espera en silencio hasta detectar un aplauso fuerte (&gt; 70); una vez activado, navega autónomamente esquivando obstáculos con el ultrasonido.', a: '<pre class="code-block">encender LED en AZUL\nesperar hasta que (sensor_sonido &gt; 70)\npor siempre:\n  si (distancia_ultrasonido &lt; 20) entonces:\n    girar izquierda 0.5 s\n  si no:\n    avanzar a potencia 60%</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Diagnóstico de Ensamblaje y Polaridad): Al programar <code>avanzar a potencia 50%</code>, el robot gira en círculos sobre sí mismo en lugar de ir recto. ¿Cuál es la causa física en el ensamblaje?', a: 'Uno de los dos motores tiene <strong>invertida la conexión de sus cables</strong> (polaridad inversa) o en el código un motor recibe potencia positiva y el otro negativa, haciendo que un lado avance y el otro retroceda.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Fusión de Sensores: Luz + Ultrasonido): Programa un robot "fototrópico seguro" que persiga una fuente de luz, pero que nunca choque contra la linterna si se acerca a menos de 10 cm.', a: '<pre class="code-block">por siempre:\n  si (distancia_ultrasonido &lt; 10) entonces:\n    detener movimiento\n  si no:\n    // Comparar sensores de luz izquierdo y derecho para seguir la luz\n    seguir_fuente_de_luz()</pre>' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: Menciona 4 componentes físicos principales necesarios para ensamblar el mBot Ranger.', a: '<strong>Chasis metálico, placa controladora Me Auriga, motores codificadores DC, ruedas/orugas y portabaterías</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: ¿Qué es un sensor en robótica y qué magnitud mide el sensor ultrasónico?', a: 'Un sensor es un dispositivo que capta información del entorno. El sensor ultrasónico mide la <strong>distancia</strong> hacia los objetos en centímetros.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: ¿Qué potencia (baja o alta) debemos programar para lograr un desplazamiento sigiloso?', a: 'Una <strong>potencia baja</strong> (entre 20% y 30%).' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Cuántos LEDs RGB integran el anillo luminoso de la placa Me Auriga del Ranger?', a: '<strong>12 LEDs RGB</strong> programables individualmente.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Qué bucle utilizamos cuando queremos que el robot evalúe sus sensores durante todo el tiempo que esté encendido?', a: 'El bucle <strong><code>Por siempre</code></strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Escribe la lógica condicional para que el robot encienda sus luces en <strong>Rojo</strong> si el sensor de sonido detecta un ruido mayor a <code>65</code>, y en <strong>Verde</strong> si hay silencio.', a: '<pre class="code-block">si (sensor_sonido &gt; 65) entonces:\n  encender LED en ROJO\nsi no:\n  encender LED en VERDE</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Si el sensor de luz izquierdo marca <code>420</code> y el sensor de luz derecho marca <code>180</code>, ¿hacia qué lado debe girar el robot para seguir la luz?', a: 'Debe <strong>girar hacia la izquierda</strong>, porque el sensor izquierdo recibe mayor intensidad luminosa.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: Explica qué función cumple el sensor infrarrojo siguelíneas en una pista de carreras.', a: 'Detecta el contraste entre la línea oscura y el fondo claro mediante luz infrarroja reflejada, enviando datos al controlador para mantener el robot centrado sobre la trayectoria.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: Programa un ciclo <code>Repetir</code> para que las luces del robot parpadeen 5 veces (encender 0.3 s, apagar 0.3 s) antes de iniciar su marcha.', a: '<pre class="code-block">repetir 5 veces:\n  encender LED en AMARILLO\n  esperar 0.3 segundos\n  apagar LED\n  esperar 0.3 segundos\navanzar a potencia 60%</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: ¿Qué ocurre si en el sensor siguelíneas ambos receptores detectan superficie blanca (valor <code>3</code>) durante todo el recorrido?', a: 'El robot asumirá que se salió de la línea negra y activará su rutina de recuperación o detención.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Diseña la secuencia de bloques para configurar una <strong>línea de meta</strong> que detenga el robot y encienda luces mágicas cuando el ultrasonido detecte la pared final a menos de 10 cm.', a: '<pre class="code-block">por siempre:\n  si (distancia_ultrasonido &lt; 10) entonces:\n    detener movimiento\n    encender luces mágicas arcoíris\n    detener este programa\n  si no:\n    avanzar a potencia 50%</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Combina <strong>Sensor de Sonido + Movimiento Sigiloso + Sensor Ultrasónico</strong>: El robot arranca con un aplauso en modo sigiloso (25%) y se detiene automáticamente a 15 cm de cualquier objeto.', a: '<pre class="code-block">esperar hasta que (sensor_sonido &gt; 60)\nrepetir hasta que (distancia_ultrasonido &lt;= 15):\n  avanzar a potencia 25%\ndetener movimiento</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Durante una práctica, un estudiante arma el Ranger pero coloca las ruedas delanteras más grandes que las traseras sin ajustar el código. ¿Cómo afecta esto al seguimiento de trayectoria?', a: 'Altera la inclinación del chasis y la distancia entre el sensor siguelíneas y el suelo, provocando lecturas infrarrojas imprecisas y desviaciones en las curvas.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Escribe una condición compuesta usando el operador lógico <code>Y</code> para que el robot avance solo si hay buena iluminación (<code>luz &gt; 200</code>) Y el camino está libre (<code>distancia &gt; 25</code>).', a: '<pre class="code-block">si (sensor_luz &gt; 200 Y distancia_ultrasonido &gt; 25) entonces:\n  avanzar a potencia 60%\nsi no:\n  detener movimiento</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Describe paso a paso cómo probarías y calibrarías un robot siguelíneas antes de una competencia en el Colegio Montano.', a: '1. Verificar nivel de batería y ajuste mecánico de ruedas/orugas.<br>2. Medir los valores del sensor sobre la línea negra y sobre el piso blanco del salón.<br>3. Ajustar la potencia de giro para que no se salga en curvas cerradas.<br>4. Probar la detención exacta en la línea de meta.' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad I</span>
+              <span class="level-pill level-avanzado">Ingeniería y Robótica</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Por qué un robot autónomo necesita combinar varios sensores (por ejemplo, ultrasonido + siguelíneas) en lugar de depender de uno solo?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en qué pasa si un vehículo sigue la carretera perfectamente, pero aparece un obstáculo inesperado enfrente.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿De qué manera la precisión en el ensamblaje físico influye directamente en el éxito del código de programación?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿En qué situaciones de la vida real (hospitales, exploración espacial, rescates) es indispensable programar "movimientos sigilosos" de alta precisión?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuál es la función de la placa controladora (Me Auriga) en el mBot Ranger?', a: 'Actúa como el cerebro del robot: recibe las lecturas de todos los sensores, ejecuta las instrucciones del programa y envía energía/órdenes a los motores y LEDs.' },
+          { q: 'Pregunta 2: Explica cómo funciona el sensor ultrasónico para evitar colisiones.', a: 'Emite un pulso de sonido ultrasónico y mide el tiempo que tarda el eco en regresar tras rebotar en un obstáculo, calculando así la distancia exacta en centímetros.' },
+          { q: 'Pregunta 3: ¿Cómo se programa un desplazamiento sigiloso y para qué sirve?', a: 'Se programa asignando una potencia baja a los motores (ej. 20%-30%). Sirve para realizar aproximaciones suaves, silenciosas y de alta precisión sin derrapar.' },
+          { q: 'Pregunta 4: ¿Qué condición lógica se utiliza para que el robot siga una fuente de luz?', a: 'Se comparan los valores de los dos sensores de luz (izquierdo y derecho) mediante bloques condicionales <code>Si / Si no</code>, girando hacia el lado que registre mayor intensidad luminosa.' },
+          { q: 'Pregunta 5: Menciona dos elementos que puedes programar para indicar que el robot cruzó la línea de meta.', a: 'Detener los motores por completo, encender una animación de luces mágicas en el anillo LED RGB y/o emitir un sonido de victoria.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD II: INTRODUCCIÓN A PSEINT — SEUDOCÓDIGO Y VARIABLES
+         ====================================================================== */
+      u2: {
+        title: "Unidad II: Introducción a PSeInt — Seudocódigo y Variables",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Introducción a PSeInt y Fundamentos del Seudocódigo</span>
+              <span class="level-pill level-basico">Lógica Algorítmica</span>
+            </div>
+            <p class="mb-3"><strong>PSeInt</strong> (<em>Pseudocode Interpreter</em>) es una herramienta educativa diseñada para aprender los fundamentos de la programación utilizando <strong>seudocódigo en español</strong> antes de pasar a lenguajes profesionales como Python, C++ o Java.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🖥️ Entorno y Estructura Básica</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Algoritmo:</strong> Secuencia ordenada, finita y sin ambigüedades de pasos para resolver un problema.</li>
+                  <li><strong>Estructura en PSeInt:</strong> Todo programa inicia con <code>Algoritmo NombreDelPrograma</code> y finaliza con <code>FinAlgoritmo</code>.</li>
+                  <li><strong>Instrucciones esenciales de E/S:</strong>
+                    <br>• <code>Escribir "mensaje";</code> → Muestra texto o resultados en pantalla (Salida).
+                    <br>• <code>Leer variable;</code> → Captura un dato ingresado por el usuario desde el teclado (Entrada).
+                  </li>
+                  <li><strong>Comentarios:</strong> Se escriben con doble diagonal <code>//</code> para documentar el código sin que PSeInt los ejecute.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">⚙️ Configuración Inicial y Buenas Prácticas</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Perfil Flexible vs Estricto:</strong> En Primero Básico configuramos PSeInt exigiendo definir variables (<code>Definir ... Como ...</code>) y terminar instrucciones con punto y coma (<code>;</code>) para crear excelentes hábitos desde el inicio.</li>
+                  <li><strong>Diagramas de Flujo (Nassi-Shneiderman / Flujograma):</strong> PSeInt permite visualizar automáticamente el seudocódigo como un diagrama gráfico con un solo clic.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Administración de Variables, Constantes y Tipos de Datos</span>
+              <span class="level-pill level-intermedio">Memoria y Datos</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📦 Variables, Constantes e Identificadores</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Variable:</strong> Espacio reservado en la memoria RAM cuyo valor <em>puede cambiar</em> durante la ejecución del programa (ej. <code>edad</code>, <code>puntaje</code>).</li>
+                  <li><strong>Constante:</strong> Valor fijo que <em>no cambia</em> durante todo el algoritmo (ej. <code>PI = 3.1416</code>, <code>IVA = 0.12</code>).</li>
+                  <li><strong>Reglas para identificadores válidos:</strong>
+                    <br>1. Deben comenzar con una letra (nunca con un número).
+                    <br>2. No pueden contener espacios en blanco ni caracteres especiales (usar guion bajo: <code>nota_final</code>).
+                    <br>3. No usar palabras reservadas de PSeInt (como <code>Algoritmo</code>, <code>Leer</code>, <code>Si</code>).
+                  </li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🏷️ Los 4 Tipos de Datos en PSeInt</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Entero:</strong> Números sin punto decimal, positivos o negativos (ej. <code>15</code>, <code>-4</code>, <code>2026</code>).</li>
+                  <li><strong>Real:</strong> Números con parte decimal (ej. <code>3.14</code>, <code>85.5</code>, <code>-0.75</code>).</li>
+                  <li><strong>Caracter (Texto / Cadena):</strong> Letras, palabras o frases encerradas entre comillas (ej. <code>"Colegio Montano"</code>, <code>"A"</code>).</li>
+                  <li><strong>Logico (Booleano):</strong> Solo admite dos valores: <code>Verdadero</code> o <code>Falso</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Primer Algoritmo en PSeInt): Escribe un programa que salude a los estudiantes de Primero Básico.', a: '<pre class="code-block">Algoritmo SaludoInicial\n    Escribir "¡Bienvenidos a Programación en Primero Básico!";\n    Escribir "Colegio Montano";\nFinAlgoritmo</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Identificadores Válidos e Inválidos): Determina cuáles nombres de variables son válidos en PSeInt: <code>nombre_alumno</code>, <code>1nota</code>, <code>total pagar</code>, <code>edad</code>.', a: '• <code>nombre_alumno</code>: <strong>Válido</strong> (usa guion bajo, sin espacios).<br>• <code>1nota</code>: <strong>Inválido</strong> (comienza con número).<br>• <code>total pagar</code>: <strong>Inválido</strong> (contiene espacio en blanco).<br>• <code>edad</code>: <strong>Válido</strong>.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Declaración de Tipos de Datos): Declara en PSeInt cuatro variables: <code>grado</code> (texto), <code>cantidad_alumnos</code> (entero), <code>promedio</code> (decimal) y <code>aprobado</code> (lógico).', a: '<pre class="code-block">Definir grado Como Caracter;\nDefinir cantidad_alumnos Como Entero;\nDefinir promedio Como Real;\nDefinir aprobado Como Logico;</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Entrada y Salida - Leer y Escribir): Crea un algoritmo que pida el nombre del usuario y lo salude personalmente.', a: '<pre class="code-block">Algoritmo SaludoPersonal\n    Definir nombre Como Caracter;\n    Escribir "Por favor, ingresa tu nombre:";\n    Leer nombre;\n    Escribir "¡Hola ", nombre, ", qué gusto verte!";\nFinAlgoritmo</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Uso de Constantes): Define una constante para el valor de <code>PI</code> (3.1416) y muéstrala en pantalla.', a: '<pre class="code-block">Algoritmo MostrarConstante\n    Definir VALOR_PI Como Real;\n    VALOR_PI &lt;- 3.1416;\n    Escribir "El valor aproximado de Pi es: ", VALOR_PI;\nFinAlgoritmo</pre>' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Suma de Dos Números Enteros): Escribe un algoritmo completo que lea dos números enteros, los sume y muestre el resultado.', a: '<pre class="code-block">Algoritmo SumarNumeros\n    Definir num1, num2, suma Como Entero;\n    Escribir "Ingresa el primer número:";\n    Leer num1;\n    Escribir "Ingresa el segundo número:";\n    Leer num2;\n    suma &lt;- num1 + num2;\n    Escribir "La suma total es: ", suma;\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Tipo de Dato Real - Área de un Triángulo): Calcula el área de un triángulo pidiendo base y altura.', a: '<pre class="code-block">Algoritmo AreaTriangulo\n    Definir base, altura, area Como Real;\n    Escribir "Ingresa la base:";\n    Leer base;\n    Escribir "Ingresa la altura:";\n    Leer altura;\n    area &lt;- (base * altura) / 2;\n    Escribir "El área del triángulo es: ", area;\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Detección de Error de Tipo): ¿Qué error ocurre si declaras <code>Definir edad Como Entero;</code> y el usuario escribe <code>"quince"</code>?', a: 'Ocurre un <strong>error de incompatibilidad de tipos (Type Mismatch)</strong> en tiempo de ejecución, porque una variable <code>Entero</code> solo acepta dígitos numéricos (<code>15</code>) y no cadenas de texto.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Variables y Constantes Combinadas): Calcula el total a pagar al comprar <code>N</code> cuadernos si cada cuaderno tiene un precio fijo constante de <code>Q12.50</code>.', a: '<pre class="code-block">Algoritmo CompraCuadernos\n    Definir cantidad Como Entero;\n    Definir PRECIO_UNITARIO, total Como Real;\n    PRECIO_UNITARIO &lt;- 12.50;\n    Escribir "¿Cuántos cuadernos deseas comprar?";\n    Leer cantidad;\n    total &lt;- cantidad * PRECIO_UNITARIO;\n    Escribir "Total a pagar: Q", total;\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Tipo de Dato Lógico): Guarda en una variable lógica si un número ingresado es mayor que 100.', a: '<pre class="code-block">Algoritmo VerificarMayor\n    Definir numero Como Entero;\n    Definir es_mayor Como Logico;\n    Leer numero;\n    es_mayor &lt;- (numero &gt; 100);\n    Escribir "¿Es mayor que 100?: ", es_mayor;\nFinAlgoritmo</pre>' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Intercambio de Valores entre Variables - Swap): Tienes <code>A = 10</code> y <code>B = 25</code>. Escribe el seudocódigo para intercambiar sus valores usando una variable auxiliar.', a: '<pre class="code-block">Algoritmo Intercambio\n    Definir A, B, aux Como Entero;\n    A &lt;- 10;\n    B &lt;- 25;\n    aux &lt;- A;  // Guardamos 10 en aux\n    A &lt;- B;    // A ahora vale 25\n    B &lt;- aux;  // B ahora vale 10\n    Escribir "Nuevo valor de A: ", A, " | Nuevo valor de B: ", B;\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Depuración de Seudocódigo): Encuentra y corrige los 4 errores en el siguiente código:<br><code>Algoritmo Mi Programa / Definir 1dato Como Entero / Escribir Ingresa dato / FinAlgoritmo</code>', a: '1. El nombre del algoritmo no puede tener espacios: <code>MiPrograma</code>.<br>2. El identificador <code>1dato</code> inicia con número → cambiar a <code>dato1</code>.<br>3. Falta <code>Leer dato1;</code> para capturar el dato.<br>4. El texto en <code>Escribir</code> debe ir entre comillas: <code>Escribir "Ingresa dato";</code>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Ficha Estudiantil Multitipo): Crea un algoritmo que solicite nombre completo, edad, estatura en metros y si tiene beca (Verdadero/Falso), y muestre un resumen formateado.', a: '<pre class="code-block">Algoritmo FichaEstudiante\n    Definir nombre Como Caracter;\n    Definir edad Como Entero;\n    Definir estatura Como Real;\n    Definir tiene_beca Como Logico;\n    Escribir "Nombre:"; Leer nombre;\n    Escribir "Edad:"; Leer edad;\n    Escribir "Estatura (m):"; Leer estatura;\n    Escribir "¿Tiene beca? (Verdadero/Falso):"; Leer tiene_beca;\n    Escribir "Estudiante: ", nombre, " | Edad: ", edad, " | Estatura: ", estatura, "m | Beca: ", tiene_beca;\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Conversión de Unidades con Constantes): Convierte una distancia dada en kilómetros a metros y centímetros.', a: '<pre class="code-block">Algoritmo ConvertirDistancia\n    Definir km, metros, centimetros Como Real;\n    Escribir "Ingresa kilómetros:";\n    Leer km;\n    metros &lt;- km * 1000;\n    centimetros &lt;- metros * 100;\n    Escribir km, " km = ", metros, " m = ", centimetros, " cm";\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Trazabilidad / Prueba de Escritorio): Realiza la prueba de escritorio paso a paso para: <code>x &lt;- 4; y &lt;- x + 3; x &lt;- y * 2;</code> ¿Cuál es el valor final de <code>x</code> e <code>y</code>?', a: '• Línea 1: <code>x = 4</code><br>• Línea 2: <code>y = 4 + 3 = 7</code><br>• Línea 3: <code>x = 7 * 2 = 14</code> (sobrescribe el 4 anterior).<br><strong>Resultado final:</strong> <code>x = 14</code>, <code>y = 7</code>.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: ¿Con qué palabras clave inicia y termina todo programa en PSeInt?', a: 'Inicia con <strong><code>Algoritmo Nombre</code></strong> y termina con <strong><code>FinAlgoritmo</code></strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: Clasifica los siguientes valores según su tipo de dato en PSeInt (<em>Entero, Real, Caracter, Logico</em>): <code>"Guatemala"</code>, <code>45</code>, <code>Verdadero</code>, <code>98.6</code>.', a: '• <code>"Guatemala"</code> → Caracter<br>• <code>45</code> → Entero<br>• <code>Verdadero</code> → Logico<br>• <code>98.6</code> → Real.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: Corrige los siguientes identificadores inválidos para que cumplan las reglas de PSeInt: <code>precio producto</code>, <code>2do_numero</code>, <code>Leer</code>.', a: '• <code>precio_producto</code><br>• <code>segundo_numero</code><br>• <code>dato_leido</code> (no usar palabras reservadas).' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Qué símbolo se utiliza en PSeInt para asignar un valor a una variable?', a: 'La flecha de asignación <strong><code>&lt;-</code></strong> (signo menor que seguido de guion medio).' },
+          { nivel: 'Básico', q: 'Ejercicio 5: Escribe la instrucción para pedir al usuario que ingrese su ciudad favorita y guardarla en la variable <code>ciudad</code>.', a: '<pre class="code-block">Escribir "¿Cuál es tu ciudad favorita?";\nLeer ciudad;</pre>' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Escribe un algoritmo en PSeInt que pida el año de nacimiento de una persona y calcule su edad aproximada en el año <code>2026</code>.', a: '<pre class="code-block">Algoritmo CalcularEdad\n    Definir anio_nac, edad Como Entero;\n    Escribir "Ingresa tu año de nacimiento:";\n    Leer anio_nac;\n    edad &lt;- 2026 - anio_nac;\n    Escribir "Tu edad aproximada es: ", edad, " años.";\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Crea un programa que calcule el perímetro y el área de un rectángulo pidiendo su base y altura.', a: '<pre class="code-block">Algoritmo Rectangulo\n    Definir base, altura, area, perimetro Como Real;\n    Leer base, altura;\n    area &lt;- base * altura;\n    perimetro &lt;- 2 * (base + altura);\n    Escribir "Área: ", area, " | Perímetro: ", perimetro;\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: Explica la diferencia conceptual entre una <strong>variable</strong> y una <strong>constante</strong> con un ejemplo de la vida real.', a: 'Una <strong>variable</strong> cambia su valor (ejemplo: la temperatura del día o los puntos de un juego), mientras que una <strong>constante</strong> mantiene el mismo valor siempre (ejemplo: los 60 segundos que tiene un minuto).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: Escribe un algoritmo que convierta una cantidad en Quetzales (<code>Q</code>) a Dólares estadounidenses usando una constante <code>TIPO_CAMBIO &lt;- 7.75</code>.', a: '<pre class="code-block">Algoritmo QuetzalesADolares\n    Definir quetzales, dolares, TIPO_CAMBIO Como Real;\n    TIPO_CAMBIO &lt;- 7.75;\n    Escribir "Ingresa cantidad en Quetzales:";\n    Leer quetzales;\n    dolares &lt;- quetzales / TIPO_CAMBIO;\n    Escribir "Equivale a $", dolares;\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: ¿Para qué sirven los comentarios (<code>//</code>) dentro de un algoritmo en PSeInt?', a: 'Sirven para agregar explicaciones legibles para el programador o el docente sobre qué hace cada sección del código; PSeInt los ignora al ejecutar el programa.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Realiza la prueba de escritorio de: <code>a &lt;- 5; b &lt;- 2; a &lt;- a + b; b &lt;- a - b; a &lt;- a - b;</code> ¿Qué logró hacer este algoritmo sin usar una tercera variable?', a: '• Inicio: <code>a = 5, b = 2</code><br>• Paso 1: <code>a = 5 + 2 = 7</code><br>• Paso 2: <code>b = 7 - 2 = 5</code><br>• Paso 3: <code>a = 7 - 5 = 2</code><br><strong>Logró intercambiar los valores de <code>a</code> y <code>b</code></strong> usando operaciones aritméticas.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Escribe un algoritmo que lea 3 calificaciones (tipo <code>Real</code>) de un estudiante del Colegio Montano, calcule su promedio exacto y guarde en una variable <code>Logico</code> llamada <code>aprobo</code> si el promedio es mayor o igual a 60.', a: '<pre class="code-block">Algoritmo EvaluarPromedio\n    Definir n1, n2, n3, prom Como Real;\n    Definir aprobo Como Logico;\n    Leer n1, n2, n3;\n    prom &lt;- (n1 + n2 + n3) / 3;\n    aprobo &lt;- (prom &gt;= 60);\n    Escribir "Promedio: ", prom, " | ¿Aprobó?: ", aprobo;\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Identifica 3 errores de sintaxis o lógica en:<br><code>Algoritmo Calculo / Definir precio Como Entero / precio &lt;- 15.75 / Escribir "Total: " precio / FinAlgoritmo</code>', a: '1. <code>precio</code> fue definido como <code>Entero</code> pero se le asigna <code>15.75</code> (debe ser <code>Real</code>).<br>2. Falta una coma entre el texto y la variable en <code>Escribir "Total: ", precio;</code>.<br>3. Faltan puntos y coma al final de las sentencias.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Diseña un programa que solicite el radio de un círculo y calcule su área (<code>PI * radio^2</code>) y su circunferencia (<code>2 * PI * radio</code>).', a: '<pre class="code-block">Algoritmo Circulo\n    Definir radio, area, circunferencia, PI_VAL Como Real;\n    PI_VAL &lt;- 3.1416;\n    Escribir "Ingresa el radio:";\n    Leer radio;\n    area &lt;- PI_VAL * (radio ^ 2);\n    circunferencia &lt;- 2 * PI_VAL * radio;\n    Escribir "Área: ", area, " | Circunferencia: ", circunferencia;\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Explica por qué es importante definir explícitamente el tipo de dato de cada variable en lugar de dejar que la computadora lo adivine.', a: 'Porque optimiza el uso de la memoria RAM, previene errores de cálculo (como intentar sumar texto con números) y prepara al estudiante para lenguajes tipados profesionales como C++, Java o C#.' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad II</span>
+              <span class="level-pill level-avanzado">Pensamiento Computacional</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Por qué aprender a programar primero en seudocódigo (PSeInt) en español facilita luego aprender cualquier lenguaje de programación en inglés como Python o JavaScript?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Diferencia entre aprender a pensar lógicamente (algoritmos) y memorizar palabras en otro idioma (sintaxis).</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Qué sucedería en una aplicación bancaria si el saldo de una cuenta se guardara como tipo de dato <code>Entero</code> en lugar de <code>Real</code>?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿Por qué poner nombres descriptivos a las variables (ej. <code>salario_mensual</code> en vez de <code>x1</code>) es una regla de oro en la ingeniería de software?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Qué es un algoritmo y cuáles son sus tres partes fundamentales de flujo?', a: 'Es una secuencia ordenada y finita de pasos para resolver un problema. Su flujo consta de: <strong>Entrada de datos, Proceso y Salida de resultados</strong>.' },
+          { q: 'Pregunta 2: Menciona los 4 tipos de datos primitivos que maneja PSeInt.', a: '<strong>Entero, Real, Caracter y Logico</strong>.' },
+          { q: 'Pregunta 3: ¿Qué diferencia existe entre una variable y una constante?', a: 'La <strong>variable</strong> puede cambiar su valor durante la ejecución del programa, mientras que la <strong>constante</strong> conserva un valor fijo de principio a fin.' },
+          { q: 'Pregunta 4: ¿Cuál es la función de las instrucciones <code>Leer</code> y <code>Escribir</code>?', a: '<code>Leer</code> captura datos ingresados por el usuario en una variable; <code>Escribir</code> muestra mensajes o resultados en la pantalla.' },
+          { q: 'Pregunta 5: Escribe una línea válida en PSeInt para declarar una variable llamada <code>total_venta</code> que almacene centavos.', a: '<code>Definir total_venta Como Real;</code>' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD III: ESTRUCTURAS DE CONTROL Y OPERADORES — CONDICIONALES
+         ====================================================================== */
+      u3: {
+        title: "Unidad III: Estructuras de Control y Operadores — Condicionales",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Flujo de Datos, Operadores y Funciones Matemáticas en PSeInt</span>
+              <span class="level-pill level-basico">Cálculo y Expresiones</span>
+            </div>
+            <p class="mb-3">Todo programa transforma <strong>Entradas</strong> en <strong>Salidas</strong> mediante un <strong>Proceso</strong> que utiliza operadores aritméticos, relacionales y funciones matemáticas integradas.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">➕ Operadores Aritméticos y Jerarquía</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Operadores básicos:</strong> Suma (<code>+</code>), Resta (<code>-</code>), Multiplicación (<code>*</code>), División (<code>/</code>), Potencia (<code>^</code>) y Módulo o Residuo (<code>MOD</code> o <code>%</code>).</li>
+                  <li><strong>Jerarquía de operaciones:</strong> 1° Paréntesis <code>( )</code> → 2° Potencias <code>^</code> → 3° Multiplicación, División y Módulo <code>* / MOD</code> → 4° Suma y Resta <code>+ -</code>.</li>
+                  <li><strong>Funciones matemáticas integradas en PSeInt:</strong>
+                    <br>• <code>rc(x)</code> o <code>raiz(x)</code>: Raíz cuadrada.
+                    <br>• <code>abs(x)</code>: Valor absoluto.
+                    <br>• <code>trunc(x)</code>: Parte entera (elimina decimales).
+                    <br>• <code>redon(x)</code>: Redondea al entero más cercano.
+                    <br>• <code>azar(n)</code>: Genera un número entero aleatorio entre <code>0</code> y <code>n-1</code>.
+                  </li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">⚖️ Operadores Relacionales y Lógicos</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Relacionales (comparan valores y devuelven Verdadero/Falso):</strong>
+                    <br>• Igual a: <code>=</code> (o <code>==</code>)
+                    <br>• Distinto de: <code>&lt;&gt;</code> (o <code>!=</code>)
+                    <br>• Mayor que / Mayor o igual: <code>&gt;</code>, <code>&gt;=</code>
+                    <br>• Menor que / Menor o igual: <code>&lt;</code>, <code>&lt;=</code>
+                  </li>
+                  <li><strong>Lógicos (combinan condiciones):</strong>
+                    <br>• <code>Y</code> (Conjunción): Verdadero solo si ambas condiciones son verdaderas.
+                    <br>• <code>O</code> (Disyunción): Verdadero si al menos una condición es verdadera.
+                    <br>• <code>NO</code> (Negación): Invierte el valor lógico.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Estructuras Condicionales: Si-Entonces-SiNo y Selección Múltiple (Segun)</span>
+              <span class="level-pill level-intermedio">Toma de Decisiones</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔀 Condicional Simple y Doble (If / Else)</h4>
+                <p class="text-sm mb-2">Evalúa una expresión lógica. Si es <code>Verdadero</code> ejecuta el primer bloque; si es <code>Falso</code> ejecuta el bloque <code>SiNo</code>.</p>
+                <pre class="code-block">Si (condicion) Entonces
+    // Instrucciones si es Verdadero
+SiNo
+    // Instrucciones si es Falso
+FinSi</pre>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🎛️ Selección Múltiple (Switch / Select Case → Segun)</h4>
+                <p class="text-sm mb-2">En PSeInt se escribe con la palabra clave <code>Segun</code>. Ideal para menús de opciones numéricas o caracteres específicos.</p>
+                <pre class="code-block">Segun opcion Hacer
+    1: Escribir "Opción Uno";
+    2: Escribir "Opción Dos";
+    De Otro Modo:
+        Escribir "Opción no válida";
+FinSegun</pre>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Operador Módulo MOD): ¿Para qué sirve el operador <code>MOD</code> y cuál es el resultado de <code>17 MOD 5</code>?', a: '<code>MOD</code> devuelve el <strong>residuo</strong> de una división entera. Al dividir 17 entre 5 el cociente es 3 y sobran <strong><code>2</code></strong> (<code>17 MOD 5 = 2</code>).' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Funciones Matemáticas Integradas): Evalúa en PSeInt: <code>raiz(49)</code>, <code>redon(7.6)</code>, <code>trunc(7.9)</code> y <code>abs(-12)</code>.', a: '• <code>raiz(49)</code> = <strong>7</strong><br>• <code>redon(7.6)</code> = <strong>8</strong><br>• <code>trunc(7.9)</code> = <strong>7</strong><br>• <code>abs(-12)</code> = <strong>12</strong>.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Condicional Simple): Escribe un algoritmo que indique si una persona es mayor de edad (18 años o más).', a: '<pre class="code-block">Algoritmo MayorEdad\n    Definir edad Como Entero;\n    Leer edad;\n    Si (edad &gt;= 18) Entonces\n        Escribir "Eres mayor de edad.";\n    FinSi\nFinAlgoritmo</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Condicional Doble Si-SiNo): Determina si un número ingresado es positivo o negativo.', a: '<pre class="code-block">Algoritmo PositivoNegativo\n    Definir num Como Real;\n    Leer num;\n    Si (num &gt;= 0) Entonces\n        Escribir "El número es positivo o cero.";\n    SiNo\n        Escribir "El número es negativo.";\n    FinSi\nFinAlgoritmo</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Identificación de Entrada-Proceso-Salida): En un algoritmo que calcula el descuento del 10% sobre una compra, identifica Entrada, Proceso y Salida.', a: '• <strong>Entrada:</strong> Monto de la compra.<br>• <strong>Proceso:</strong> <code>descuento &lt;- monto * 0.10; total &lt;- monto - descuento;</code><br>• <strong>Salida:</strong> Total final a pagar.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Número Par o Impar usando MOD): Programa en PSeInt cómo saber si un número entero es par o impar.', a: '<pre class="code-block">Algoritmo ParImpar\n    Definir n Como Entero;\n    Leer n;\n    Si (n MOD 2 = 0) Entonces\n        Escribir n, " es PAR.";\n    SiNo\n        Escribir n, " es IMPAR.";\n    FinSi\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Operadores Lógicos Y / O): Un estudiante gana un diploma si su promedio es <code>&gt;= 90</code> <strong>Y</strong> su conducta es <code>"Excelente"</code>. Escribe la condición.', a: '<pre class="code-block">Si (promedio &gt;= 90 Y conducta = "Excelente") Entonces\n    Escribir "¡Felicidades! Obtuviste Diploma de Honor.";\nSiNo\n    Escribir "Sigue esforzándote.";\nFinSi</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Selección Múltiple - Segun): Crea un menú que muestre el día de la semana según un número del 1 al 7.', a: '<pre class="code-block">Algoritmo DiaSemana\n    Definir dia Como Entero;\n    Leer dia;\n    Segun dia Hacer\n        1: Escribir "Lunes";\n        2: Escribir "Martes";\n        3: Escribir "Miércoles";\n        4: Escribir "Jueves";\n        5: Escribir "Viernes";\n        6, 7: Escribir "Fin de semana";\n        De Otro Modo: Escribir "Número inválido";\n    FinSegun\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Condicionales Anidados): Clasifica una nota escolar en: <em>Excelente</em> (90-100), <em>Satisfactorio</em> (60-89) o <em>Necesita Mejorar</em> (menor a 60).', a: '<pre class="code-block">Si (nota &gt;= 90) Entonces\n    Escribir "Excelente";\nSiNo\n    Si (nota &gt;= 60) Entonces\n        Escribir "Satisfactorio";\n    SiNo\n        Escribir "Necesita Mejorar";\n    FinSi\nFinSi</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Función Matemática - Teorema de Pitágoras): Calcula la hipotenusa <code>c</code> dados los catetos <code>a</code> y <code>b</code> usando <code>raiz()</code> y potencia <code>^</code>.', a: '<pre class="code-block">Algoritmo Hipotenusa\n    Definir a, b, c Como Real;\n    Leer a, b;\n    c &lt;- raiz((a ^ 2) + (b ^ 2));\n    Escribir "La hipotenusa mide: ", c;\nFinAlgoritmo</pre>' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Calculadora con Selección Múltiple Segun): Programa una calculadora básica que lea dos números y una opción (1: Sumar, 2: Restar, 3: Multiplicar, 4: Dividir validando división entre cero).', a: '<pre class="code-block">Algoritmo Calculadora\n    Definir n1, n2, res Como Real;\n    Definir op Como Entero;\n    Leer n1, n2, op;\n    Segun op Hacer\n        1: Escribir "Suma: ", n1 + n2;\n        2: Escribir "Resta: ", n1 - n2;\n        3: Escribir "Multiplicación: ", n1 * n2;\n        4: Si (n2 &lt;&gt; 0) Entonces\n               Escribir "División: ", n1 / n2;\n           SiNo\n               Escribir "Error: No se puede dividir entre cero.";\n           FinSi\n        De Otro Modo: Escribir "Opción incorrecta";\n    FinSegun\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Validación de Triángulo con Operador Y): Tres lados <code>a, b, c</code> forman un triángulo válido solo si la suma de dos lados cualesquiera es mayor que el tercero. Escribe la verificación.', a: '<pre class="code-block">Si (a + b &gt; c Y a + c &gt; b Y b + c &gt; a) Entonces\n    Escribir "Sí forman un triángulo válido.";\nSiNo\n    Escribir "No es posible formar un triángulo.";\nFinSi</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Juego de Dado Aleatorio con azar()): Simula el lanzamiento de un dado de 6 caras (1 al 6) y premia si sale 6.', a: '<pre class="code-block">Algoritmo LanzarDado\n    Definir dado Como Entero;\n    dado &lt;- azar(6) + 1; // azar(6) da 0..5, sumamos 1 para obtener 1..6\n    Escribir "Salió el número: ", dado;\n    Si (dado = 6) Entonces\n        Escribir "¡Sacaste el máximo puntaje!";\n    FinSi\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Jerarquía de Operadores Compleja): Calcula paso a paso el valor de: <code>resultado &lt;- 10 + 4 * 3 ^ 2 - (20 / 4)</code>.', a: '1. Paréntesis: <code>20 / 4 = 5</code>.<br>2. Potencia: <code>3 ^ 2 = 9</code>.<br>3. Multiplicación: <code>4 * 9 = 36</code>.<br>4. Suma y Resta de izquierda a derecha: <code>10 + 36 - 5 = <strong>41</strong></code>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Sistema de Tarifas de Parqueo): Primera hora gratis; de 2 a 4 horas cuesta Q10 por hora; más de 4 horas cuesta Q8 por hora. Calcula el cobro total.', a: '<pre class="code-block">Algoritmo Parqueo\n    Definir horas, total Como Entero;\n    Leer horas;\n    Si (horas &lt;= 1) Entonces\n        total &lt;- 0;\n    SiNo\n        Si (horas &lt;= 4) Entonces\n            total &lt;- horas * 10;\n        SiNo\n            total &lt;- horas * 8;\n        FinSi\n    FinSi\n    Escribir "Total a pagar: Q", total;\nFinAlgoritmo</pre>' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: Evalúa el resultado de las siguientes expresiones: (a) <code>25 MOD 4</code>, (b) <code>raiz(81)</code>, (c) <code>abs(-35)</code>.', a: '(a) <strong>1</strong>, (b) <strong>9</strong>, (c) <strong>35</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: Escribe el operador relacional en PSeInt para: "Mayor o igual que" y "Distinto de".', a: '• Mayor o igual que: <strong><code>&gt;=</code></strong><br>• Distinto de: <strong><code>&lt;&gt;</code></strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: Crea un condicional simple que muestre <code>"¡Hace calor!"</code> si la variable <code>temperatura</code> supera los <code>30</code> grados.', a: '<pre class="code-block">Si (temperatura &gt; 30) Entonces\n    Escribir "¡Hace calor!";\nFinSi</pre>' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Cuál es la diferencia entre <code>trunc(4.8)</code> y <code>redon(4.8)</code>?', a: '<code>trunc(4.8)</code> corta los decimales y devuelve <strong>4</strong>; <code>redon(4.8)</code> redondea al entero más cercano y devuelve <strong>5</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: Evalúa la expresión lógica: <code>(10 &gt; 5) Y (3 = 4)</code>.', a: '<code>Verdadero Y Falso</code> = <strong>Falso</strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Escribe un algoritmo que lea dos números distintos y muestre cuál de los dos es el mayor.', a: '<pre class="code-block">Algoritmo MayorDeDos\n    Definir a, b Como Real;\n    Leer a, b;\n    Si (a &gt; b) Entonces\n        Escribir "El mayor es: ", a;\n    SiNo\n        Escribir "El mayor es: ", b;\n    FinSi\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Programa un algoritmo que verifique si un número entero es múltiplo de 5.', a: '<pre class="code-block">Si (num MOD 5 = 0) Entonces\n    Escribir "Es múltiplo de 5";\nSiNo\n    Escribir "No es múltiplo de 5";\nFinSi</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: Usa la estructura <code>Segun</code> para crear un menú de restaurante: <code>1 = Hamburguesa (Q35)</code>, <code>2 = Pizza (Q40)</code>, <code>3 = Ensalada (Q25)</code>.', a: '<pre class="code-block">Segun opcion Hacer\n    1: Escribir "Elegiste Hamburguesa - Q35";\n    2: Escribir "Elegiste Pizza - Q40";\n    3: Escribir "Elegiste Ensalada - Q25";\n    De Otro Modo: Escribir "Opción no disponible";\nFinSegun</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: Aplica la jerarquía de operadores para resolver: <code>(8 + 2) * 3 - 12 / 3</code>.', a: '1. Paréntesis: <code>10 * 3 - 12 / 3</code>.<br>2. Multiplicación y División: <code>30 - 4</code>.<br>3. Resta: <strong>26</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: Escribe una condición usando el operador <code>O</code> para permitir el acceso a un museo gratis si la persona es menor de 6 años <strong>O</strong> mayor de 65 años.', a: '<pre class="code-block">Si (edad &lt; 6 O edad &gt; 65) Entonces\n    Escribir "Entrada gratuita";\nSiNo\n    Escribir "Entrada general: Q20";\nFinSi</pre>' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Escribe un algoritmo que determine el mayor de <strong>tres</strong> números ingresados por el usuario.', a: '<pre class="code-block">Algoritmo MayorDeTres\n    Definir a, b, c Como Real;\n    Leer a, b, c;\n    Si (a &gt;= b Y a &gt;= c) Entonces\n        Escribir "El mayor es: ", a;\n    SiNo\n        Si (b &gt;= a Y b &gt;= c) Entonces\n            Escribir "El mayor es: ", b;\n        SiNo\n            Escribir "El mayor es: ", c;\n        FinSi\n    FinSi\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Una tienda ofrece 15% de descuento si la compra supera los Q500 Y el cliente paga en efectivo (<code>metodo = "efectivo"</code>); de lo contrario el descuento es 5%. Programa el cálculo.', a: '<pre class="code-block">Si (compra &gt; 500 Y metodo = "efectivo") Entonces\n    total &lt;- compra * 0.85;\nSiNo\n    total &lt;- compra * 0.95;\nFinSi\nEscribir "Total final: Q", total;</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Usa la función <code>azar()</code> para simular el lanzamiento de una moneda (0 = Cara, 1 = Escudo) y muestra el resultado en texto.', a: '<pre class="code-block">Algoritmo Moneda\n    Definir tiro Como Entero;\n    tiro &lt;- azar(2);\n    Si (tiro = 0) Entonces\n        Escribir "Salió CARA";\n    SiNo\n        Escribir "Salió ESCUDO";\n    FinSi\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Un año es bisiesto si es divisible entre 4 (<code>anio MOD 4 = 0</code>) Y (no es divisible entre 100 O es divisible entre 400). Escribe esta condición en PSeInt.', a: '<pre class="code-block">Si (anio MOD 4 = 0 Y (anio MOD 100 &lt;&gt; 0 O anio MOD 400 = 0)) Entonces\n    Escribir "Es año bisiesto";\nSiNo\n    Escribir "No es bisiesto";\nFinSi</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Depura este código: <code>Segun letra Hacer / "A": Escribir "Excelente" / "B": Escribir "Bueno" / FinSi</code>. Encuentra el error de cierre.', a: 'La estructura <code>Segun</code> debe cerrarse con <strong><code>FinSegun</code></strong>, no con <code>FinSi</code>.' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad III</span>
+              <span class="level-pill level-avanzado">Lógica y Toma de Decisiones</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Cuándo es más limpio y recomendable utilizar la estructura <code>Segun (Switch)</code> en lugar de escribir muchos <code>Si ... SiNo</code> encadenados?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Compara evaluar un menú con 6 opciones exactas frente a evaluar un rango continuo como notas decimales entre 0 y 100.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Por qué validar casos extremos (como evitar dividir entre cero en una calculadora) diferencia a un programador principiante de uno profesional?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. Piensa en una app que uses todos los días (un videojuego o red social): describe dos decisiones internas que esa app toma usando operadores <code>Y</code> u <code>O</code>.</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuál es la diferencia entre los operadores lógicos <code>Y</code> y <code>O</code>?', a: 'El operador <code>Y</code> exige que <strong>todas</strong> las condiciones sean verdaderas para devolver Verdadero; el operador <code>O</code> devuelve Verdadero si <strong>al menos una</strong> de las condiciones se cumple.' },
+          { q: 'Pregunta 2: ¿Qué hace el operador aritmético <code>MOD</code>?', a: 'Calcula el <strong>residuo (resto)</strong> de una división entera entre dos números.' },
+          { q: 'Pregunta 3: Escribe la sintaxis básica de una estructura de selección múltiple en PSeInt.', a: '<code>Segun variable Hacer ... casos ... De Otro Modo: ... FinSegun</code>.' },
+          { q: 'Pregunta 4: ¿Qué valor devuelve la expresión <code>azar(10)</code> en PSeInt?', a: 'Devuelve un número entero aleatorio comprendido entre <strong>0 y 9</strong>.' },
+          { q: 'Pregunta 5: ¿Para qué sirven los paréntesis en una expresión matemática como <code>(a + b) / 2</code>?', a: 'Alteran la jerarquía natural de operadores obligando a que la suma <code>a + b</code> se ejecute antes que la división entre 2.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD IV: BUCLES Y PRÁCTICA DE PROGRAMACIÓN — CICLOS Y PROYECTOS
+         ====================================================================== */
+      u4: {
+        title: "Unidad IV: Bucles y Práctica de Programación — Ciclos y Proyectos",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Estructuras Iterativas (Bucles): Para, Repetir y Mientras</span>
+              <span class="level-pill level-basico">Repetición Controlada</span>
+            </div>
+            <p class="mb-3">Los <strong>bucles o ciclos</strong> permiten repetir un bloque de instrucciones múltiples veces sin duplicar código, utilizando variables auxiliares llamadas <strong>contadores</strong> y <strong>acumuladores</strong>.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔢 1. Bucle <code>Para</code> (For)</h4>
+                <p class="text-sm mb-2">Ciclo controlado por un <strong>contador</strong>. Se usa cuando sabemos exactamente cuántas veces se repetirá el proceso.</p>
+                <pre class="code-block">Para i &lt;- 1 Hasta 10 Con Paso 1 Hacer
+    Escribir i;
+FinPara</pre>
+              </div>
+
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔁 2. Bucle <code>Repetir ... Hasta Que</code></h4>
+                <p class="text-sm mb-2">Ciclo con <strong>evaluación al final</strong>. Garantiza que las instrucciones se ejecuten <em>al menos una vez</em> y termina cuando la condición se vuelve Verdadera.</p>
+                <pre class="code-block">Repetir
+    Leer clave;
+Hasta Que (clave = "1234")</pre>
+              </div>
+
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔄 3. Bucle <code>Mientras</code> (While)</h4>
+                <p class="text-sm mb-2">Ciclo con <strong>evaluación al inicio</strong>. Se repite mientras la condición sea Verdadera; si es Falsa desde el principio, no entra ni una vez.</p>
+                <pre class="code-block">Mientras (vidas &gt; 0) Hacer
+    Escribir "Sigues jugando";
+FinMientras</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Contadores, Acumuladores y Proyectos Integradores</span>
+              <span class="level-pill level-intermedio">Arquitectura de Soluciones</span>
+            </div>
+            <ul class="list-disc pl-5 space-y-2 text-sm">
+              <li><strong>Contador:</strong> Variable que incrementa o decrementa en un valor fijo cada vuelta del ciclo (ej. <code>contador &lt;- contador + 1;</code>).</li>
+              <li><strong>Acumulador:</strong> Variable que suma valores variables en cada iteración para obtener un total (ej. <code>suma_total &lt;- suma_total + precio;</code>). Siempre debe inicializarse en <code>0</code> antes del bucle.</li>
+              <li><strong>Prevención de bucles infinitos:</strong> En <code>Mientras</code> y <code>Repetir</code>, dentro del bloque debe existir una instrucción que modifique la variable de control para que en algún momento el ciclo pueda finalizar.</li>
+              <li><strong>Proyectos Integradores:</strong> Combinan <em>Variables + Condicionales (Si / Segun) + Bucles (Para / Mientras / Repetir)</em> para construir sistemas reales como cajeros automáticos, sistemas de notas, juegos de adivinanza y facturación.</li>
+            </ul>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Bucle Para Ascendente): Muestra los números del 1 al 5 usando la sintaxis <code>Para</code>.', a: '<pre class="code-block">Algoritmo ContarCinco\n    Definir i Como Entero;\n    Para i &lt;- 1 Hasta 5 Con Paso 1 Hacer\n        Escribir "Número: ", i;\n    FinPara\nFinAlgoritmo</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Bucle Para con Paso Distinto): Imprime los números pares del 2 al 10.', a: '<pre class="code-block">Para i &lt;- 2 Hasta 10 Con Paso 2 Hacer\n    Escribir i;\nFinPara</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Bucle Para Descendente): Programa una cuenta regresiva de lanzamiento de cohete del 5 al 1.', a: '<pre class="code-block">Para i &lt;- 5 Hasta 1 Con Paso -1 Hacer\n    Escribir i, "...";\nFinPara\nEscribir "¡Despegue!";</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Bucle Repetir - Validación de Contraseña): Pide una contraseña hasta que el usuario escriba <code>"montano"</code>.', a: '<pre class="code-block">Algoritmo ValidarClave\n    Definir pass Como Caracter;\n    Repetir\n        Escribir "Ingresa la contraseña:";\n        Leer pass;\n    Hasta Que (pass = "montano")\n    Escribir "¡Acceso concedido!";\nFinAlgoritmo</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Bucle Mientras Básico): Muestra un mensaje mientras una variable <code>energia</code> sea mayor que 0.', a: '<pre class="code-block">energia &lt;- 3;\nMientras (energia &gt; 0) Hacer\n    Escribir "Energía restante: ", energia;\n    energia &lt;- energia - 1;\nFinMientras</pre>' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Tabla de Multiplicar con Para): Pide un número al usuario y muestra su tabla de multiplicar del 1 al 10.', a: '<pre class="code-block">Algoritmo TablaMultiplicar\n    Definir num, i Como Entero;\n    Escribir "¿Qué tabla deseas ver?";\n    Leer num;\n    Para i &lt;- 1 Hasta 10 Con Paso 1 Hacer\n        Escribir num, " x ", i, " = ", num * i;\n    FinPara\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Acumulador con Para): Calcula la suma de los primeros 100 números naturales (1 + 2 + ... + 100).', a: '<pre class="code-block">Algoritmo SumaCien\n    Definir i, suma Como Entero;\n    suma &lt;- 0;\n    Para i &lt;- 1 Hasta 100 Con Paso 1 Hacer\n        suma &lt;- suma + i;\n    FinPara\n    Escribir "La suma total es: ", suma; // 5050\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Validación de Rango con Repetir): Obliga al usuario a ingresar una nota válida entre 0 y 100 (no acepta negativos ni mayores a 100).', a: '<pre class="code-block">Repetir\n    Escribir "Ingresa una nota (0 a 100):";\n    Leer nota;\nHasta Que (nota &gt;= 0 Y nota &lt;= 100)\nEscribir "Nota registrada correctamente: ", nota;</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Suma Indefinida con Mientras - Centinela): Suma todos los precios que ingrese un cajero hasta que escriba <code>0</code> para terminar.', a: '<pre class="code-block">Algoritmo CajaRegistradora\n    Definir precio, total Como Real;\n    total &lt;- 0;\n    Escribir "Ingresa precio (0 para finalizar):";\n    Leer precio;\n    Mientras (precio &lt;&gt; 0) Hacer\n        total &lt;- total + precio;\n        Escribir "Ingresa siguiente precio (0 para finalizar):";\n        Leer precio;\n    FinMientras\n    Escribir "Total a cobrar: Q", total;\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Combinación Para + Si): Cuenta cuántos números pares hay entre el 1 y el 20.', a: '<pre class="code-block">Definir i, pares Como Entero;\npares &lt;- 0;\nPara i &lt;- 1 Hasta 20 Con Paso 1 Hacer\n    Si (i MOD 2 = 0) Entonces\n        pares &lt;- pares + 1;\n    FinSi\nFinPara\nEscribir "Cantidad de pares: ", pares;</pre>' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Proyecto Integrador 1: Juego "Adivina el Número"): La computadora genera un número secreto del 1 al 50 y da pistas ("Muy alto" / "Muy bajo") hasta que el jugador acierte, contando los intentos.', a: '<pre class="code-block">Algoritmo AdivinaNumero\n    Definir secreto, intento, contador Como Entero;\n    secreto &lt;- azar(50) + 1;\n    contador &lt;- 0;\n    Repetir\n        Escribir "Adivina el número (1-50):";\n        Leer intento;\n        contador &lt;- contador + 1;\n        Si (intento &lt; secreto) Entonces\n            Escribir "Pista: El número secreto es MAYOR.";\n        SiNo\n            Si (intento &gt; secreto) Entonces\n                Escribir "Pista: El número secreto es MENOR.";\n            FinSi\n        FinSi\n    Hasta Que (intento = secreto)\n    Escribir "¡Ganaste en ", contador, " intentos!";\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Proyecto Integrador 2: Cajero Automático Interactivo): Combina <code>Repetir</code> + <code>Segun</code> + <code>Si</code> para consultar saldo, depositar o retirar dinero.', a: '<pre class="code-block">Algoritmo CajeroAutomatico\n    Definir saldo, monto Como Real;\n    Definir op Como Entero;\n    saldo &lt;- 1000;\n    Repetir\n        Escribir "1. Consultar | 2. Depositar | 3. Retirar | 4. Salir";\n        Leer op;\n        Segun op Hacer\n            1: Escribir "Saldo actual: Q", saldo;\n            2: Leer monto; saldo &lt;- saldo + monto;\n            3: Leer monto;\n               Si (monto &lt;= saldo) Entonces saldo &lt;- saldo - monto;\n               SiNo Escribir "Fondos insuficientes"; FinSi\n        FinSegun\n    Hasta Que (op = 4)\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Cálculo de Factorial con Para): Calcula el factorial de un número entero <code>N</code> (ejemplo: <code>5! = 1 * 2 * 3 * 4 * 5 = 120</code>).', a: '<pre class="code-block">Algoritmo Factorial\n    Definir n, i, fact Como Entero;\n    Leer n;\n    fact &lt;- 1;\n    Para i &lt;- 1 Hasta n Con Paso 1 Hacer\n        fact &lt;- fact * i;\n    FinPara\n    Escribir n, "! = ", fact;\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Sistema de Calificaciones del Aula): Lee las notas de <code>N</code> estudiantes, calcula el promedio general y cuenta cuántos aprobaron (&gt;=60) y cuántos reprobaron.', a: '<pre class="code-block">Algoritmo ControlNotas\n    Definir n, i, aprobados, reprobados Como Entero;\n    Definir nota, suma Como Real;\n    suma &lt;- 0; aprobados &lt;- 0; reprobados &lt;- 0;\n    Escribir "¿Cuántos estudiantes evaluará?"; Leer n;\n    Para i &lt;- 1 Hasta n Con Paso 1 Hacer\n        Escribir "Nota del estudiante ", i, ":"; Leer nota;\n        suma &lt;- suma + nota;\n        Si (nota &gt;= 60) Entonces aprobados &lt;- aprobados + 1;\n        SiNo reprobados &lt;- reprobados + 1; FinSi\n    FinPara\n    Escribir "Promedio: ", suma / n, " | Aprobados: ", aprobados, " | Reprobados: ", reprobados;\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Depuración de Bucle Infinito): ¿Por qué este código nunca termina y cómo se corrige?<br><code>x &lt;- 1; Mientras (x &lt;= 5) Hacer Escribir x; FinMientras</code>', a: 'Es un <strong>bucle infinito</strong> porque la variable <code>x</code> siempre vale <code>1</code> y nunca cambia dentro del ciclo. Se corrige agregando <strong><code>x &lt;- x + 1;</code></strong> antes de <code>FinMientras</code>.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: ¿Cuál es la diferencia principal entre el bucle <code>Mientras</code> y el bucle <code>Repetir ... Hasta Que</code>?', a: '<code>Mientras</code> evalúa la condición <strong>al inicio</strong> (puede ejecutarse 0 veces), mientras que <code>Repetir</code> evalúa la condición <strong>al final</strong> (se ejecuta al menos 1 vez).' },
+          { nivel: 'Básico', q: 'Ejercicio 2: Escribe un ciclo <code>Para</code> que imprima 10 veces la frase <code>"Yo programo en PSeInt"</code>.', a: '<pre class="code-block">Para i &lt;- 1 Hasta 10 Con Paso 1 Hacer\n    Escribir "Yo programo en PSeInt";\nFinPara</pre>' },
+          { nivel: 'Básico', q: 'Ejercicio 3: ¿En qué valor debe inicializarse generalmente un <strong>acumulador de suma</strong> antes de entrar a un bucle?', a: 'Debe inicializarse en <strong><code>0</code></strong> (<code>suma &lt;- 0;</code>).' },
+          { nivel: 'Básico', q: 'Ejercicio 4: Modifica un ciclo <code>Para</code> para mostrar los múltiplos de 5 desde el 5 hasta el 50.', a: '<pre class="code-block">Para i &lt;- 5 Hasta 50 Con Paso 5 Hacer\n    Escribir i;\nFinPara</pre>' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Con qué palabra clave finaliza cada uno de los tres bucles en PSeInt (<code>Para</code>, <code>Mientras</code>, <code>Repetir</code>)?', a: '• <code>Para</code> termina con <strong><code>FinPara</code></strong>.<br>• <code>Mientras</code> termina con <strong><code>FinMientras</code></strong>.<br>• <code>Repetir</code> termina con <strong><code>Hasta Que (condicion)</code></strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Escribe un algoritmo que pida 5 edades usando un bucle <code>Para</code> y calcule el promedio de esas 5 edades.', a: '<pre class="code-block">Algoritmo PromedioEdades\n    Definir i, edad, suma Como Entero;\n    suma &lt;- 0;\n    Para i &lt;- 1 Hasta 5 Con Paso 1 Hacer\n        Escribir "Ingresa edad ", i, ":";\n        Leer edad;\n        suma &lt;- suma + edad;\n    FinPara\n    Escribir "Promedio de edad: ", suma / 5;\nFinAlgoritmo</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Usa un bucle <code>Repetir</code> para pedir un número positivo; si el usuario escribe 0 o un número negativo, vuelve a pedirlo.', a: '<pre class="code-block">Repetir\n    Escribir "Ingresa un número mayor que cero:";\n    Leer num;\nHasta Que (num &gt; 0)</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: Escribe un programa con <code>Mientras</code> que sume números ingresados por teclado hasta que la suma acumulada supere el valor <code>100</code>.', a: '<pre class="code-block">suma &lt;- 0;\nMientras (suma &lt;= 100) Hacer\n    Escribir "Ingresa un número:";\n    Leer n;\n    suma &lt;- suma + n;\nFinMientras\nEscribir "¡Superaste 100! Total: ", suma;</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: Explica con tus palabras qué diferencia hay entre un <strong>contador</strong> y un <strong>acumulador</strong>.', a: 'Un <strong>contador</strong> aumenta de forma constante (ej. de 1 en 1: <code>c &lt;- c + 1</code> para contar vueltas), mientras que un <strong>acumulador</strong> suma cantidades variables (ej. <code>total &lt;- total + precio</code>).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: Imprime los números del 20 al 0 disminuyendo de 2 en 2 usando <code>Para</code>.', a: '<pre class="code-block">Para i &lt;- 20 Hasta 0 Con Paso -2 Hacer\n    Escribir i;\nFinPara</pre>' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Proyecto Integrador — Crea un programa que pida <code>N</code> temperaturas del día y al final indique cuál fue la <strong>temperatura máxima</strong> registrada.', a: '<pre class="code-block">Algoritmo TempMaxima\n    Definir n, i Como Entero;\n    Definir temp, max_temp Como Real;\n    Leer n;\n    Para i &lt;- 1 Hasta n Con Paso 1 Hacer\n        Leer temp;\n        Si (i = 1 O temp &gt; max_temp) Entonces\n            max_temp &lt;- temp;\n        FinSi\n    FinPara\n    Escribir "La temperatura más alta fue: ", max_temp;\nFinAlgoritmo</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Proyecto Integrador — Programa un menú interactivo con <code>Mientras</code> que permita calcular el área de un cuadrado (opción 1), de un triángulo (opción 2) o salir (opción 3).', a: '<pre class="code-block">op &lt;- 0;\nMientras (op &lt;&gt; 3) Hacer\n    Escribir "1. Área Cuadrado | 2. Área Triángulo | 3. Salir";\n    Leer op;\n    Segun op Hacer\n        1: Leer lado; Escribir "Área: ", lado * lado;\n        2: Leer b, h; Escribir "Área: ", (b * h) / 2;\n    FinSegun\nFinMientras</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Realiza la prueba de escritorio de: <code>s &lt;- 0; Para k &lt;- 1 Hasta 4 Con Paso 1 Hacer s &lt;- s + (k * 2); FinPara</code>. ¿Qué valor final tiene <code>s</code>?', a: '• k=1: <code>s = 0 + 2 = 2</code><br>• k=2: <code>s = 2 + 4 = 6</code><br>• k=3: <code>s = 6 + 6 = 12</code><br>• k=4: <code>s = 12 + 8 = <strong>20</strong></code>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Diseña un algoritmo que lea 10 números enteros y muestre por separado la suma de los números pares y la suma de los números impares.', a: '<pre class="code-block">suma_par &lt;- 0; suma_impar &lt;- 0;\nPara i &lt;- 1 Hasta 10 Con Paso 1 Hacer\n    Leer num;\n    Si (num MOD 2 = 0) Entonces\n        suma_par &lt;- suma_par + num;\n    SiNo\n        suma_impar &lt;- suma_impar + num;\n    FinSi\nFinPara\nEscribir "Suma pares: ", suma_par, " | Suma impares: ", suma_impar;</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Limita el juego "Adivina el Número" a un máximo de <strong>5 intentos</strong> usando una condición compuesta en el bucle <code>Repetir ... Hasta Que</code>.', a: '<pre class="code-block">Repetir\n    Leer intento;\n    intentos &lt;- intentos + 1;\nHasta Que (intento = secreto O intentos = 5)</pre>' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad IV</span>
+              <span class="level-pill level-avanzado">Automatización y Eficiencia</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. Imagina que debes calcular el promedio de 5,000 estudiantes en el Colegio Montano. ¿Por qué sería imposible hacerlo sin estructuras iterativas (bucles)?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en la escalabilidad del software: un mismo bucle de 6 líneas sirve para 5 alumnos o para 5 millones.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Cómo elegirías entre usar <code>Para</code>, <code>Mientras</code> o <code>Repetir</code> al diseñar un proyecto integrador nuevo?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿Qué relación encuentras entre los bucles que programamos en Robótica (Unidad I) y los bucles que programamos en PSeInt (Unidad IV)?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Qué bucle se debe elegir cuando conocemos de antemano el número exacto de repeticiones?', a: 'El bucle <strong><code>Para</code></strong> (controlado por contador).' },
+          { q: 'Pregunta 2: ¿Por qué el bucle <code>Repetir ... Hasta Que</code> es ideal para menús y validación de contraseñas?', a: 'Porque evalúa la condición al final, garantizando que el usuario vea el menú o ingrese la contraseña <strong>al menos una vez</strong> antes de verificar si es correcta.' },
+          { q: 'Pregunta 3: ¿Qué es un bucle infinito y cómo se evita?', a: 'Es un ciclo cuya condición de parada nunca se cumple, dejando el programa congelado. Se evita actualizando correctamente la variable de control dentro del cuerpo del ciclo.' },
+          { q: 'Pregunta 4: Escribe la instrucción para incrementar un contador <code>intentos</code> de 1 en 1 en PSeInt.', a: '<code>intentos &lt;- intentos + 1;</code>' },
+          { q: 'Pregunta 5: Menciona las 3 estructuras fundamentales que se combinan en un proyecto integrador completo.', a: '<strong>Variables/Tipos de datos, Estructuras Condicionales (Si / Segun) y Estructuras Iterativas/Bucles (Para / Mientras / Repetir)</strong>.' }
+        ]
+      }
+    };
+
+    // ==========================================================================
+    // RENDERIZADO DINÁMICO DEL LIENZO DE PIZARRA
+    // ==========================================================================
+    function renderContent() {
+      const container = document.getElementById('pizarra-content');
+      const unitObj = curriculumData[currentUnit];
+      let html = `
+        <div class="mb-4 pb-2 border-b-2 border-[#54887D] flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#1269A8]">${unitObj.title}</h2>
+          <span class="text-xs font-bold uppercase tracking-wider bg-[#F7D615] text-slate-900 px-3 py-1 rounded-full">
+            1° Básico • Programación
+          </span>
+        </div>
+      `;
+
+      if (currentSection === 'teoria') {
+        html += unitObj.teoria;
+      } 
+      else if (currentSection === 'ejemplos') {
+        html += renderItemsByLevel(unitObj.ejemplos, 'ejemplo', true);
+      } 
+      else if (currentSection === 'ejercicios') {
+        html += renderItemsByLevel(unitObj.ejercicios, 'ejercicio', false);
+      } 
+      else if (currentSection === 'reflexion') {
+        html += unitObj.reflexion;
+      } 
+      else if (currentSection === 'evaluacion') {
+        html += `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>✅ Evaluación Formativa — Comprueba tu Aprendizaje</span>
+              <span class="level-pill level-avanzado">Autoevaluación Interactiva</span>
+            </div>
+            <p class="text-sm text-slate-700 mb-4">Responde mentalmente o en tu cuaderno cada pregunta y luego presiona <strong>"Mostrar solución"</strong> para verificar el procedimiento paso a paso.</p>
+        `;
+        unitObj.evaluacion.forEach((item, idx) => {
+          const solId = `eval-${currentUnit}-${idx}`;
+          html += `
+            <div class="item-box">
+              <p class="font-bold text-[#1269A8]">${item.q}</p>
+              <button class="btn-solution" onclick="toggleSolution('${solId}', this)">👁️ Mostrar solución</button>
+              <div id="${solId}" class="solution-box">
+                <strong class="text-[#1269A8]">Solución paso a paso:</strong><br>${item.a}
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Helper para agrupar los 15 Ejemplos y 15 Ejercicios por Nivel (Básico, Intermedio, Avanzado)
+    function renderItemsByLevel(itemsList, prefix, showOpenByDefault) {
+      const levels = [
+        { name: 'Básico', badgeClass: 'level-basico', desc: 'Fundamentos y conceptos esenciales (5 actividades)' },
+        { name: 'Intermedio', badgeClass: 'level-intermedio', desc: 'Aplicación y análisis de casos (5 actividades)' },
+        { name: 'Avanzado', badgeClass: 'level-avanzado', desc: 'Integración de múltiples reglas y proyectos (5 actividades)' }
+      ];
+
+      let out = '';
+      levels.forEach(lvl => {
+        const filtered = itemsList.filter(i => i.nivel === lvl.name);
+        out += `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Nivel ${lvl.name} <small class="text-xs font-normal text-slate-500 ml-2">${lvl.desc}</small></span>
+              <span class="level-pill ${lvl.badgeClass}">${lvl.name}</span>
+            </div>
+        `;
+
+        filtered.forEach((item, index) => {
+          const uniqueId = `${prefix}-${currentUnit}-${lvl.name}-${index}`;
+          const visibleClass = showOpenByDefault ? 'visible' : '';
+          const activeBtnClass = showOpenByDefault ? 'active' : '';
+          const btnLabel = showOpenByDefault ? '🙈 Ocultar solución' : '👁️ Mostrar solución';
+
+          out += `
+            <div class="item-box">
+              <p class="font-bold text-slate-800">${item.q}</p>
+              <button class="btn-solution ${activeBtnClass}" onclick="toggleSolution('${uniqueId}', this)">${btnLabel}</button>
+              <div id="${uniqueId}" class="solution-box ${visibleClass}">
+                <strong class="text-[#1269A8]">Resolución:</strong><br>${item.a}
+              </div>
+            </div>
+          `;
+        });
+
+        out += `</div>`;
+      });
+      return out;
+    }
+
+    // Inicializar pizarra al cargar el DOM
+    window.addEventListener('DOMContentLoaded', () => {
+      renderContent();
+    });
+  </script>
+</body>
+</html>

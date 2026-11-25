@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Interactiva de Estudio - Computación y Robótica 6° Primaria | Colegio Montano</title>
+  <!-- Tailwind CSS para diseño responsivo y utilidades -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ==========================================================================
+       MANUAL DE IDENTIDAD VISUAL - COLEGIO MONTANO
+       Paleta Oficial:
+       - Azul Principal: #1269A8
+       - Amarillo Brillante: #F7D615
+       - Verde Grisáceo: #54887D
+       - Azul Claro: #88B5C7
+       - Verde Oliva Claro: #A6B046
+       - Blanco Suave: #F2F5E9
+       ========================================================================== */
+    :root {
+      --cm-blue: #1269A8;
+      --cm-blue-dark: #0d4f80;
+      --cm-yellow: #F7D615;
+      --cm-teal: #54887D;
+      --cm-light-blue: #88B5C7;
+      --cm-olive: #A6B046;
+      --cm-bg: #F2F5E9;
+      --cm-white: #FFFFFF;
+      --cm-text: #1E293B;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #e2e8f0;
+      color: var(--cm-text);
+      margin: 0;
+      padding: 12px;
+      line-height: 1.6;
+    }
+
+    /* Marco Principal tipo Pizarra Digital */
+    #pizarra-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background-color: var(--cm-bg);
+      border: 5px solid var(--cm-yellow);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(18, 105, 168, 0.22), 0 4px 10px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 88vh;
+      transition: all 0.3s ease;
+    }
+
+    /* Modo Pantalla Completa */
+    #pizarra-container:fullscreen {
+      max-width: 100%;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border-width: 6px;
+      overflow-y: auto;
+    }
+
+    /* Encabezado de la Pizarra */
+    .pizarra-header {
+      background: linear-gradient(135deg, var(--cm-blue) 0%, #0e5488 100%);
+      color: var(--cm-white);
+      padding: 16px 24px;
+      border-bottom: 4px solid var(--cm-yellow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-box {
+      background-color: var(--cm-white);
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--cm-yellow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .logo-box img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Botón de Pantalla Completa */
+    .btn-fullscreen {
+      background-color: var(--cm-yellow);
+      color: #0f172a;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 2px solid #d9b800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-fullscreen:hover {
+      background-color: #ffe234;
+      transform: translateY(-1px);
+    }
+
+    .btn-fullscreen:active {
+      transform: translateY(1px);
+    }
+
+    /* Navegación Nivel 1: 4 Unidades (Pestañas Horizontales Principales) */
+    .unit-tabs-bar {
+      background-color: #0d4f80;
+      padding: 10px 16px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 3px solid var(--cm-teal);
+    }
+
+    .unit-tab {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+      border: none;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1 1 210px;
+    }
+
+    .unit-tab:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .unit-tab.active {
+      background-color: var(--cm-bg);
+      color: var(--cm-blue);
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.12);
+      border-top: 4px solid var(--cm-yellow);
+    }
+
+    .unit-tab .unit-badge {
+      font-size: 0.72rem;
+      background-color: var(--cm-olive);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .unit-tab.active .unit-badge {
+      background-color: var(--cm-teal);
+    }
+
+    /* Navegación Nivel 2: Secciones Pedagógicas dentro de cada Unidad */
+    .section-tabs-bar {
+      background-color: #e6ecd8;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--cm-light-blue);
+    }
+
+    .section-tab {
+      background-color: var(--cm-white);
+      color: var(--cm-blue);
+      border: 2px solid var(--cm-light-blue);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .section-tab:hover {
+      border-color: var(--cm-blue);
+      background-color: #f0f8ff;
+    }
+
+    .section-tab.active {
+      background-color: var(--cm-blue);
+      color: var(--cm-white);
+      border-color: var(--cm-blue);
+      box-shadow: 0 2px 6px rgba(18, 105, 168, 0.3);
+    }
+
+    /* Área de Lienzo / Contenido */
+    .pizarra-body {
+      padding: 24px;
+      flex: 1;
+    }
+
+    /* Tarjetas y Contenedores */
+    .cm-card {
+      background-color: var(--cm-white);
+      border: 2px solid var(--cm-teal);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .cm-card-title {
+      color: var(--cm-blue);
+      font-weight: 700;
+      font-size: 1.25rem;
+      border-bottom: 2px solid var(--cm-yellow);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cm-subtitle {
+      color: var(--cm-teal);
+      font-weight: 700;
+      font-size: 1.08rem;
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    /* Etiquetas de Nivel */
+    .level-pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .level-basico {
+      background-color: var(--cm-olive);
+      color: #ffffff;
+    }
+    .level-intermedio {
+      background-color: var(--cm-teal);
+      color: #ffffff;
+    }
+    .level-avanzado {
+      background-color: var(--cm-blue);
+      color: #ffffff;
+    }
+
+    /* Tarjetas de Ejemplos / Ejercicios */
+    .item-box {
+      background-color: rgba(136, 181, 199, 0.16);
+      border-left: 5px solid var(--cm-blue);
+      border-top: 1px solid var(--cm-light-blue);
+      border-right: 1px solid var(--cm-light-blue);
+      border-bottom: 1px solid var(--cm-light-blue);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Contenedor de Solución Oculta */
+    .solution-box {
+      display: none;
+      margin-top: 12px;
+      background-color: rgba(136, 181, 199, 0.32);
+      border: 1.5px dashed var(--cm-teal);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: #0f172a;
+    }
+
+    .solution-box.visible {
+      display: block;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Botón Mostrar/Ocultar Solución */
+    .btn-solution {
+      background-color: var(--cm-blue);
+      color: var(--cm-white);
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-solution:hover {
+      background-color: #0d4f80;
+    }
+
+    .btn-solution.active {
+      background-color: var(--cm-teal);
+    }
+
+    /* Bloques de código / etiquetas HTML / bloques mBlock */
+    code, .code-inline {
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.88em;
+    }
+
+    pre.code-block {
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.86rem;
+      margin-top: 8px;
+      border-left: 4px solid var(--cm-yellow);
+    }
+
+    /* Visualización de filas del teclado (Unidad II) */
+    .key-cap {
+      display: inline-block;
+      background: #ffffff;
+      border: 2px solid var(--cm-teal);
+      border-bottom-width: 4px;
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-weight: 700;
+      font-family: monospace;
+      color: var(--cm-blue);
+      margin: 2px;
+    }
+
+    /* Pie de pizarra */
+    .pizarra-footer {
+      background-color: var(--cm-blue);
+      color: #f1f5f9;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 0.85rem;
+      border-top: 3px solid var(--cm-yellow);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MARCO PRINCIPAL DE PIZARRA DIGITAL -->
+  <div id="pizarra-container">
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+    <header class="pizarra-header">
+      <div class="flex items-center gap-4">
+        <div class="logo-box">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s"
+            alt="Logo Colegio Montano"
+            onerror="this.src='https://placehold.co/120x52/1269A8/F7D615?text=COLEGIO+MONTANO'"
+          />
+        </div>
+        <div>
+          <span class="inline-block bg-[#A6B046] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mb-1">
+            Sexto Primaria • Computación y Robótica
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold text-white leading-tight">
+            Pizarra Digital Interactiva de Estudio
+          </h1>
+          <p class="text-xs sm:text-sm text-[#F7D615] font-semibold">
+            Colegio Montano • Plan Anual Integrado por Unidades
+          </p>
+        </div>
+      </div>
+
+      <!-- BOTÓN DE PANTALLA COMPLETA -->
+      <button id="btn-fullscreen" class="btn-fullscreen" onclick="toggleFullScreen()" title="Ampliar pizarra a pantalla completa">
+        <span id="fs-icon">⛶</span>
+        <span id="fs-text">Pantalla completa</span>
+      </button>
+    </header>
+
+    <!-- NAVEGACIÓN PRINCIPAL: 4 PESTAÑAS POR UNIDAD -->
+    <nav class="unit-tabs-bar" aria-label="Unidades del curso">
+      <button class="unit-tab active" data-unit="u1" onclick="selectUnit('u1')">
+        <span>Unidad I: Code Avengers</span>
+        <span class="unit-badge">Arquitectura y Lógica</span>
+      </button>
+      <button class="unit-tab" data-unit="u2" onclick="selectUnit('u2')">
+        <span>Unidad II: Typing Box</span>
+        <span class="unit-badge">Mecanografía</span>
+      </button>
+      <button class="unit-tab" data-unit="u3" onclick="selectUnit('u3')">
+        <span>Unidad III: Code Avengers</span>
+        <span class="unit-badge">Sitios Web de una Columna</span>
+      </button>
+      <button class="unit-tab" data-unit="u4" onclick="selectUnit('u4')">
+        <span>Unidad IV: Robótica</span>
+        <span class="unit-badge">mBlock y Sensores</span>
+      </button>
+    </nav>
+
+    <!-- NAVEGACIÓN SECUNDARIA: SECCIONES PEDAGÓGICAS -->
+    <nav class="section-tabs-bar" aria-label="Secciones de la unidad">
+      <button class="section-tab active" data-sec="teoria" onclick="selectSection('teoria')">📖 Teoría</button>
+      <button class="section-tab" data-sec="ejemplos" onclick="selectSection('ejemplos')">💡 Ejemplos Resueltos (15)</button>
+      <button class="section-tab" data-sec="ejercicios" onclick="selectSection('ejercicios')">✍️ Ejercicios Prácticos (15)</button>
+      <button class="section-tab" data-sec="reflexion" onclick="selectSection('reflexion')">🧠 Reflexión Crítica</button>
+      <button class="section-tab" data-sec="evaluacion" onclick="selectSection('evaluacion')">✅ Evaluación Formativa</button>
+    </nav>
+
+    <!-- LIENZO DINÁMICO DE CONTENIDO -->
+    <main id="pizarra-content" class="pizarra-body">
+      <!-- Renderizado dinámico mediante JavaScript -->
+    </main>
+
+    <!-- PIE DE PIZARRA -->
+    <footer class="pizarra-footer">
+      <strong>Colegio Montano</strong> — Guía Interactiva de Computación y Robótica (6° Primaria) • Optimizada para Canvas Education
+    </footer>
+  </div>
+
+  <!-- ==========================================================================
+       BASE DE DATOS PEDAGÓGICA Y LÓGICA DE INTERACTIVIDAD
+       ========================================================================== -->
+  <script>
+    // Estado actual de navegación
+    let currentUnit = 'u1';
+    let currentSection = 'teoria';
+
+    // Función para alternar Pantalla Completa (Fullscreen API)
+    function toggleFullScreen() {
+      const container = document.getElementById('pizarra-container');
+      const fsText = document.getElementById('fs-text');
+      const fsIcon = document.getElementById('fs-icon');
+
+      try {
+        if (!document.fullscreenElement) {
+          if (container.requestFullscreen) {
+            container.requestFullscreen();
+          } else if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          }
+        }
+      } catch (err) {
+        console.warn("No se pudo cambiar el modo de pantalla completa:", err);
+      }
+    }
+
+    // Escuchar cambios de estado en Fullscreen para actualizar etiqueta del botón
+    document.addEventListener('fullscreenchange', () => {
+      const fsText = document.getElementById('fs-text');
+      const fsIcon = document.getElementById('fs-icon');
+      if (document.fullscreenElement) {
+        fsText.textContent = 'Salir de pantalla completa';
+        fsIcon.textContent = '✕';
+      } else {
+        fsText.textContent = 'Pantalla completa';
+        fsIcon.textContent = '⛶';
+      }
+    });
+
+    // Alternar visibilidad de soluciones ocultas
+    function toggleSolution(id, btn) {
+      const box = document.getElementById(id);
+      if (!box) return;
+      const isVisible = box.classList.toggle('visible');
+      btn.classList.toggle('active', isVisible);
+      btn.innerHTML = isVisible ? '🙈 Ocultar solución' : '👁️ Mostrar solución';
+    }
+
+    // Seleccionar Unidad
+    function selectUnit(unitKey) {
+      currentUnit = unitKey;
+      document.querySelectorAll('.unit-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.unit === unitKey);
+      });
+      renderContent();
+    }
+
+    // Seleccionar Sección
+    function selectSection(secKey) {
+      currentSection = secKey;
+      document.querySelectorAll('.section-tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.sec === secKey);
+      });
+      renderContent();
+    }
+
+    // ==========================================================================
+    // CONTENIDO COMPLETO DE LAS 4 UNIDADES (6° PRIMARIA - COLEGIO MONTANO)
+    // ==========================================================================
+    const curriculumData = {
+      /* ======================================================================
+         UNIDAD I: CODE AVENGERS - ARQUITECTURA Y LÓGICA
+         ====================================================================== */
+      u1: {
+        title: "Unidad I: Code Avengers — Arquitectura y Lógica",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Partes de la Computadora (Hardware Interno y Externo)</span>
+              <span class="level-pill level-basico">Arquitectura</span>
+            </div>
+            <p class="mb-3">Una computadora funciona gracias a la integración perfecta entre componentes externos (periféricos) y componentes internos que procesan la información:</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🖥️ Componentes Externos y Gabinete</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Gabinete de la PC (Case):</strong> Estructura metálica y plástica que protege y organiza los componentes internos contra polvo, golpes y calor.</li>
+                  <li><strong>Monitor:</strong> Periférico de salida visual que muestra la interfaz gráfica mediante píxeles.</li>
+                  <li><strong>Teclado y Mouse:</strong> Periféricos de entrada que permiten introducir texto, comandos y señalar elementos en pantalla.</li>
+                  <li><strong>Parlantes:</strong> Periféricos de salida de audio que convierten señales eléctricas en ondas sonoras.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">⚙️ Componentes Internos Clave</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Fuente de poder (PSU):</strong> Transforma la corriente alterna (AC) del tomacorriente en corriente continua (DC) regulada para cada pieza.</li>
+                  <li><strong>Tarjeta madre (Motherboard):</strong> Circuito impreso principal que interconecta el procesador, memoria, almacenamiento y periféricos.</li>
+                  <li><strong>Procesador (CPU):</strong> Unidad Central de Procesamiento; es el "cerebro" que ejecuta instrucciones aritméticas y lógicas.</li>
+                  <li><strong>Memoria RAM:</strong> Memoria volátil de acceso rápido donde se cargan los programas activos mientras la PC está encendida.</li>
+                  <li><strong>Disco duro y Tarjeta de video:</strong> El disco (HDD/SSD) guarda datos de forma permanente; la tarjeta gráfica (GPU) procesa imágenes y video 3D.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Numbers Through Time: Sistemas Numéricos, Datos y Lógica Booleana</span>
+              <span class="level-pill level-intermedio">Sistemas y Lógica</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔢 Evolución de los Números y Bases</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Base 1 (Unario) y Números Romanos:</strong> Primeros sistemas de conteo (marcas de conteo y símbolos como I, V, X, L, C, D, M). No usan valor posicional ni cero.</li>
+                  <li><strong>Decimal (Base 10):</strong> Usa diez dígitos (0 al 9). Cada posición vale una potencia de 10.</li>
+                  <li><strong>Binario (Base 2):</strong> Lenguaje nativo de las computadoras usando solo <code>0</code> (apagado) y <code>1</code> (encendido).</li>
+                  <li><strong>Hexadecimal (Base 16):</strong> Usa 16 símbolos (<code>0-9</code> y <code>A-F</code>, donde A=10 hasta F=15). Muy usado en colores web y direcciones de memoria.</li>
+                  <li><strong>ASCII y Unicode:</strong> Estándares que asignan un código numérico a cada letra, símbolo y emoji (ej. 'A' = 65 en ASCII).</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">💾 Datos, Geolocalización y Lógica Booleana</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Bits, Bytes y Datos de Referencia:</strong> 1 <strong>bit</strong> es un 0 o 1. 1 <strong>Byte</strong> = 8 bits (1 carácter). Escala: KB (1,024 B), MB, GB, TB.</li>
+                  <li><strong>Almacenamiento a través del tiempo:</strong> Desde tarjetas perforadas y disquetes hasta CD/DVD, memorias USB, discos SSD y la nube.</li>
+                  <li><strong>Geolocalización:</strong> Ubicación geográfica precisa mediante coordenadas (latitud y longitud) usando satélites GPS, redes Wi-Fi y antenas.</li>
+                  <li><strong>Lógica Booleana y Puertas Lógicas:</strong> Operaciones con valores <code>Verdadero (1)</code> y <code>Falso (0)</code>:
+                    <br>• <strong>AND:</strong> Solo es 1 si ambas entradas son 1.
+                    <br>• <strong>OR:</strong> Es 1 si al menos una entrada es 1.
+                    <br>• <strong>NOT:</strong> Invierte el valor (1 pasa a 0, 0 pasa a 1).
+                  </li>
+                  <li><strong>Impactos de la tecnología:</strong> Transformación en la comunicación, medicina, educación, automatización y responsabilidad ética digital.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Hardware): Identifica la diferencia entre Memoria RAM y Disco Duro.', a: 'La <strong>Memoria RAM</strong> es temporal (volátil): guarda los programas abiertos y se borra al apagar la PC. El <strong>Disco Duro (HDD/SSD)</strong> es permanente: conserva tus archivos, fotos y el sistema operativo aunque desconectes la computadora.' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Unario y Romanos): Representa el número 14 en sistema unario (Base 1) y en números romanos.', a: '• En <strong>Base 1 (unario)</strong>: |||| |||| |||| (14 marcas individuales).<br>• En <strong>Números Romanos</strong>: <code>XIV</code> (10 + [5 - 1] = 14).' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Bits y Bytes): ¿Cuántos bits contiene una palabra de 5 letras como "ROBOT" codificada en ASCII estándar?', a: 'Cada letra en ASCII ocupa <strong>1 Byte = 8 bits</strong>.<br>Cálculo: 5 letras × 8 bits = <strong>40 bits</strong> (5 Bytes).' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Binario a Decimal): Convierte el número binario <code>1010</code> a sistema decimal.', a: 'Posiciones de derecha a izquierda (potencias de 2: 8, 4, 2, 1):<br>(1 × 8) + (0 × 4) + (1 × 2) + (0 × 1) = 8 + 0 + 2 + 0 = <strong>10</strong>.' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Puerta Lógica NOT): Si la entrada A = 1 (Encendido), ¿cuál es la salida de una puerta NOT?', a: 'La puerta <strong>NOT</strong> invierte el estado lógico. Si entrada = 1, la salida es <strong>0 (Apagado)</strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Decimal a Binario): Convierte el número decimal <code>25</code> a binario.', a: 'Dividimos sucesivamente entre 2 o sumamos potencias de 2 (16 + 8 + 1):<br>16 (1) + 8 (1) + 4 (0) + 2 (0) + 1 (1) = <strong><code>11001</code></strong> en binario.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Hexadecimal): Convierte el valor hexadecimal <code>2F</code> a decimal.', a: 'En hexadecimal, 2 está en la posición de 16¹ y F (que vale 15) en 16⁰:<br>(2 × 16) + (15 × 1) = 32 + 15 = <strong>47</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (ASCII): Si la letra "A" en ASCII es 65 (<code>01000001</code>), ¿qué letra representa el código decimal 68?', a: 'Contamos secuencialmente desde 65: A=65, B=66, C=67, <strong>D=68</strong>. En binario es <code>01000100</code>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Puertas Lógicas AND y OR): Evalúa las expresiones <code>(1 AND 0)</code> y <code>(1 OR 0)</code>.', a: '• <code>1 AND 0</code> = <strong>0</strong> (AND exige que ambas entradas sean 1).<br>• <code>1 OR 0</code> = <strong>1</strong> (OR requiere al menos un 1).' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Unidades de Almacenamiento): ¿Cuántas fotografías de 4 MB caben aproximadamente en una memoria USB de 2 GB?', a: '1 GB = 1,024 MB → 2 GB = 2,048 MB.<br>Dividimos: 2,048 MB ÷ 4 MB = <strong>512 fotografías</strong>.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Circuito Lógico Combinado): Calcula la salida de <code>(A AND B) OR (NOT C)</code> cuando A = 1, B = 0, C = 0.', a: 'Paso 1: <code>A AND B</code> → <code>1 AND 0</code> = 0.<br>Paso 2: <code>NOT C</code> → <code>NOT 0</code> = 1.<br>Paso 3: <code>0 OR 1</code> = <strong>1 (Verdadero)</strong>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Binario → Hexadecimal → ASCII): Decodifica el byte binario <code>01001010</code> a hexadecimal y encuentra su carácter ASCII (sabiendo que A = 65).', a: '1. Dividimos en dos nibbles de 4 bits: <code>0100</code> = 4 y <code>1010</code> = 10 (A en hex) → <strong><code>4A</code></strong>.<br>2. En decimal: (4 × 16) + 10 = 74.<br>3. Si A=65, 74 - 65 = 9 posiciones adelante → Letra <strong>"J"</strong>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Diagnóstico de Hardware Integrado): Al encender una PC, los ventiladores giran pero no hay imagen ni pitidos, y la pantalla dice "Sin señal". Analiza 3 componentes clave.', a: '1. <strong>Tarjeta de video / cable de monitor:</strong> Puede estar desconectada o dañada.<br>2. <strong>Memoria RAM:</strong> Si está mal insertada en la Tarjeta Madre, la CPU no completa el arranque (POST).<br>3. <strong>Fuente de poder:</strong> Puede enviar energía a ventiladores pero fallar en la línea de voltaje de la CPU.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Geolocalización y Datos): Una app de transporte envía coordenadas GPS cada 5 segundos. Si cada paquete de datos pesa 512 Bytes, ¿cuántos Kilobytes (KB) transmite en 1 minuto?', a: '1. En 1 minuto (60 s) hay 60 ÷ 5 = 12 envíos.<br>2. Total Bytes: 12 × 512 Bytes = 6,144 Bytes.<br>3. Convertir a KB: 6,144 ÷ 1,024 = <strong>6 KB</strong>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Unicode vs ASCII): Explica por qué el texto "Ñandú 😊" requiere Unicode (UTF-8) y no puede guardarse en ASCII de 7 bits.', a: 'ASCII estándar de 7 bits solo tiene 128 combinaciones (0-127), diseñadas para el alfabeto inglés básico. Caracteres como la <strong>"Ñ"</strong>, la tilde <strong>"ú"</strong> y los <strong>emojis (😊)</strong> requieren códigos mayores que solo <strong>Unicode</strong> puede representar usando múltiples bytes.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: Clasifica los siguientes componentes en <em>Entrada</em>, <em>Salida</em> o <em>Procesamiento Interno</em>: Teclado, Procesador (CPU), Parlantes, Mouse, Memoria RAM.', a: '• <strong>Entrada:</strong> Teclado, Mouse.<br>• <strong>Salida:</strong> Parlantes.<br>• <strong>Procesamiento Interno:</strong> Procesador (CPU), Memoria RAM.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: Convierte el número binario <code>1101</code> a decimal.', a: '(1 × 8) + (1 × 4) + (0 × 2) + (1 × 1) = 8 + 4 + 0 + 1 = <strong>13</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: Escribe el año 2026 en números romanos.', a: '2000 = MM, 20 = XX, 6 = VI → <strong>MMXXVI</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Cuántos Bytes equivalen a 32 bits?', a: '32 bits ÷ 8 bits/Byte = <strong>4 Bytes</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: Completa la tabla de verdad de la puerta <code>AND</code> para las entradas A = 1 y B = 1.', a: 'Cuando A = 1 y B = 1, <code>1 AND 1</code> = <strong>1</strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Convierte el número decimal <code>42</code> a binario.', a: '32 + 8 + 2 = 42 → <strong><code>101010</code></strong>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Convierte el número hexadecimal <code>1C</code> a decimal.', a: '1 × 16 + 12 (C) = 16 + 12 = <strong>28</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: Ordena cronológicamente los siguientes medios de almacenamiento del más antiguo al más moderno: Memoria USB, Tarjetas Perforadas, SSD (Estado Sólido), Disquete.', a: '1. Tarjetas Perforadas → 2. Disquete → 3. Memoria USB → 4. SSD (Estado Sólido).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: ¿Cuál es la función principal de la Fuente de Poder y de la Tarjeta Madre dentro del gabinete?', a: 'La <strong>Fuente de poder</strong> convierte y suministra energía eléctrica estable; la <strong>Tarjeta madre</strong> conecta y permite la comunicación de datos entre todos los componentes.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: Evalúa la expresión booleana <code>(0 OR 1) AND (NOT 0)</code>.', a: '<code>(0 OR 1)</code> = 1; <code>(NOT 0)</code> = 1; finalmente <code>1 AND 1</code> = <strong>1</strong>.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Convierte el número binario <code>11110101</code> a hexadecimal y a decimal.', a: '• Hexadecimal: <code>1111</code> = F (15), <code>0101</code> = 5 → <strong><code>F5</code></strong>.<br>• Decimal: (15 × 16) + 5 = 240 + 5 = <strong>245</strong>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Diseña una regla lógica usando puertas <code>AND</code>, <code>OR</code> y <code>NOT</code> para una alarma escolar que se active (1) solo si: (Es de noche [N=1] Y se detecta movimiento [M=1]) Y NO está el guardia presente [G=0].', a: 'Expresión lógica: <strong><code>(N AND M) AND (NOT G)</code></strong>.<br>Comprobación con N=1, M=1, G=0: <code>(1 AND 1) AND (NOT 0)</code> = <code>1 AND 1</code> = <strong>1 (Alarma activada)</strong>.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Un archivo de video pesa 1.5 GB. ¿Cuántos MB pesa exactamente y cabría en un CD tradicional de 700 MB?', a: '1.5 GB × 1,024 MB = <strong>1,536 MB</strong>. No cabría en un CD de 700 MB (necesitaría un DVD de 4.7 GB o una memoria USB).' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Explica cómo trabajan juntos la Geolocalización, el Procesador y la Memoria RAM cuando usas un mapa en tiempo real en un dispositivo móvil.', a: 'El chip GPS recibe señales de satélites (latitud/longitud), la <strong>RAM</strong> mantiene cargado el mapa visual en tiempo real para respuesta rápida, y el <strong>Procesador (CPU)</strong> calcula la ruta más corta y actualiza tu posición.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Si la palabra "HOLA" en códigos ASCII decimales es <code>72 - 79 - 76 - 65</code>, escribe su representación completa en binario de 8 bits por letra.', a: '• H (72): <code>01001000</code><br>• O (79): <code>01001111</code><br>• L (76): <code>01001100</code><br>• A (65): <code>01000001</code>' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad I</span>
+              <span class="level-pill level-avanzado">Pensamiento Lógico y Ético</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Por qué las computadoras modernas siguen utilizando el sistema binario (0 y 1) en lugar del sistema decimal (0 al 9) que usamos los humanos?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en la física de los circuitos electrónicos, el paso de corriente eléctrica (encendido/apagado) y la reducción de errores por variación de voltaje.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. Impacto de la Tecnología y Geolocalización: ¿Qué beneficios ofrece la geolocalización en emergencias o transporte, y qué riesgos de privacidad debemos cuidar al compartir nuestra ubicación?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Analiza el equilibrio entre seguridad personal, aplicaciones útiles y protección de datos personales.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. Si pudieras actualizar solo un componente de una computadora lenta para abrir varios programas a la vez sin que se trabe, ¿elegirías aumentar la Memoria RAM o cambiar el gabinete? Justifica técnicamente tu respuesta.</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuál es la función de la Tarjeta Madre (Motherboard) en una computadora?', a: 'Es la placa de circuito impreso principal que conecta físicamente y permite la comunicación eléctrica y de datos entre el procesador (CPU), la memoria RAM, el disco duro, la fuente de poder y los periféricos.' },
+          { q: 'Pregunta 2: Convierte el número binario <code>10110</code> a sistema decimal.', a: '(1 × 16) + (0 × 8) + (1 × 4) + (1 × 2) + (0 × 1) = 16 + 4 + 2 = <strong>22</strong>.' },
+          { q: 'Pregunta 3: ¿Qué diferencia fundamental existe entre los números romanos y el sistema decimal/binario?', a: 'Los números romanos <strong>no son posicionales</strong> ni cuentan con un símbolo para el cero (0), lo que dificulta operaciones matemáticas complejas; el decimal y el binario sí tienen valor posicional.' },
+          { q: 'Pregunta 4: Resuelve la operación lógica: Si A = 0, B = 1, ¿cuál es el resultado de <code>NOT (A OR B)</code>?', a: 'Primero dentro del paréntesis: <code>0 OR 1 = 1</code>. Luego aplicamos <code>NOT 1</code> = <strong>0 (Falso)</strong>.' },
+          { q: 'Pregunta 5: ¿Para qué sirve el sistema hexadecimal en la informática?', a: 'Permite representar grupos de 4 bits (un nibble) con un solo dígito (0-9, A-F), haciendo mucho más corto y legible escribir direcciones de memoria o códigos de color RGB en diseño web.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD II: TYPING BOX - MECANOGRAFÍA
+         ====================================================================== */
+      u2: {
+        title: "Unidad II: Typing Box — Mecanografía",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Filas del Teclado y Técnica de Mecanografía al Tacto</span>
+              <span class="level-pill level-basico">Ergonomía y Posición</span>
+            </div>
+            <p class="mb-3">La mecanografía al tacto consiste en escribir con fluidez y precisión usando los diez dedos sin mirar el teclado, partiendo siempre desde una posición base.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🏠 Fila Guía (Home Row)</h4>
+                <p class="text-sm mb-2">Es la fila central donde descansan los dedos. Las teclas <strong>F</strong> y <strong>J</strong> tienen un relieve táctil para ubicar los índices sin mirar.</p>
+                <div>
+                  <span class="key-cap">a</span><span class="key-cap">s</span><span class="key-cap">d</span><span class="key-cap">f</span>
+                  <span class="key-cap">g</span><span class="key-cap">h</span>
+                  <span class="key-cap">j</span><span class="key-cap">k</span><span class="key-cap">l</span><span class="key-cap">ñ</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-2">Pares clave: <code>fj</code> (índices), <code>dk</code> (medios), <code>sl</code> (anulares), <code>añ</code> (meñiques), <code>gh</code> (alcance central de índices).</p>
+              </div>
+
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">⬆️ Fila Superior (Top Row)</h4>
+                <p class="text-sm mb-2">Los dedos suben desde la fila guía para pulsar estas teclas y regresan inmediatamente a su posición base.</p>
+                <div>
+                  <span class="key-cap">q</span><span class="key-cap">w</span><span class="key-cap">e</span><span class="key-cap">r</span><span class="key-cap">t</span>
+                  <span class="key-cap">y</span><span class="key-cap">u</span><span class="key-cap">i</span><span class="key-cap">o</span><span class="key-cap">p</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-2">Pares clave: <code>ru</code> (índices), <code>ei</code> (medios), <code>wo</code> (anulares), <code>qy</code> / <code>tp</code> (meñiques e índices).</p>
+              </div>
+
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">⬇️ Fila Inferior (Bottom Row)</h4>
+                <p class="text-sm mb-2">Los dedos descienden ligeramente desde la fila guía manteniendo las muñecas rectas y elevadas.</p>
+                <div>
+                  <span class="key-cap">z</span><span class="key-cap">x</span><span class="key-cap">c</span><span class="key-cap">v</span><span class="key-cap">b</span>
+                  <span class="key-cap">n</span><span class="key-cap">m</span><span class="key-cap">,</span><span class="key-cap">.</span><span class="key-cap">-</span>
+                </div>
+                <p class="text-xs text-slate-600 mt-2">Pares clave: <code>vm</code>, <code>c,</code>, <code>x.</code>, <code>z-</code>, <code>bn</code>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Precisión, Fluidez y Uso de Caracteres Especiales</span>
+              <span class="level-pill level-intermedio">Control y Velocidad</span>
+            </div>
+            <ul class="list-disc pl-5 space-y-2 text-sm">
+              <li><strong>Caracteres acentuados (Tildes):</strong> En teclado en español (Latinoamérica/España), primero se pulsa la tecla de la tilde (<code>´</code>, ubicada a la derecha de la <code>P</code> o de la <code>Ñ</code>) y luego la vocal (<code>a, e, i, o, u</code>) para formar <code>á, é, í, ó, ú</code>.</li>
+              <li><strong>Uso correcto de mayúsculas:</strong> Se utiliza la tecla <strong>Shift (Mayús)</strong> opuesta a la mano que escribe la letra. Si escribes una letra mayúscula con la mano izquierda (ej. <code>A</code>), mantienes presionado <strong>Shift derecho</strong> con el meñique derecho, y viceversa. <em>Bloq Mayús</em> solo se usa para títulos completos en mayúscula.</li>
+              <li><strong>Patrones comunes y palabras desafiantes:</strong> Combinaciones frecuentes del idioma español como <code>ción</code>, <code>que</code>, <code>mente</code>, <code>trans</code> o consonantes seguidas que requieren ritmo constante.</li>
+              <li><strong>Métricas de desempeño:</strong> <strong>PPM / WPM</strong> (Palabras Por Minuto) y <strong>Precisión (%)</strong>. En 6° Primaria se prioriza superar el <strong>95% de precisión</strong> antes de acelerar la velocidad.</li>
+            </ul>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Asignación de dedos - Fila Guía): ¿Qué dedo debe pulsar las teclas F, G, J y H?', a: '• <strong>Índice izquierdo:</strong> pulsa <code>F</code> (posición base) y se estira hacia la derecha para <code>G</code>.<br>• <strong>Índice derecho:</strong> pulsa <code>J</code> (posición base) y se estira hacia la izquierda para <code>H</code>.' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Fila Superior): Describe el movimiento correcto para escribir la palabra "RUTA".', a: '1. <code>R</code>: Índice izquierdo sube de F a R y vuelve.<br>2. <code>U</code>: Índice derecho sube de J a U y vuelve.<br>3. <code>T</code>: Índice izquierdo sube en diagonal de F a T.<br>4. <code>A</code>: Meñique izquierdo pulsa A en la fila guía.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Fila Inferior): ¿Qué dedos pulsan el par de teclas <code>c,</code> y <code>x.</code>?', a: '• <strong>Dedo medio izquierdo</strong> baja de D a <code>C</code>; <strong>dedo medio derecho</strong> baja de K a <code>,</code> (coma).<br>• <strong>Dedo anular izquierdo</strong> baja de S a <code>X</code>; <strong>dedo anular derecho</strong> baja de L a <code>.</code> (punto).' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Barra Espaciadora): ¿Qué dedos deben presionar la barra espaciadora?', a: 'Únicamente los <strong>dedos pulgares</strong> (generalmente el pulgar derecho si eres diestro o alternando según fluidez), sin mover las manos de la fila guía.' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Postura Ergonómica): Enumera 3 reglas de postura frente al teclado.', a: '1. Espalda recta apoyada en el respaldo y pies firmes en el suelo.<br>2. Codos formando un ángulo de 90°.<br>3. Muñecas rectas y flotando ligeramente sobre el teclado (sin apoyarlas con fuerza en el borde de la mesa).' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Mayúsculas cruzadas): Explica cómo escribir correctamente el nombre propio "Carlos" y "Marta".', a: '• Para <strong>"Carlos"</strong>: <code>C</code> se pulsa con el medio izquierdo, por lo tanto el meñique derecho mantiene presionado <strong>Shift derecho</strong>.<br>• Para <strong>"Marta"</strong>: <code>M</code> se pulsa con el índice derecho, por lo tanto el meñique izquierdo mantiene presionado <strong>Shift izquierdo</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Caracteres Acentuados): Secuencia exacta de teclas para escribir "computación".', a: '<code>c - o - m - p - u - t - a - c - i - [tecla ´] - o - n</code>.<br>Nota: La tilde se presiona primero con el meñique derecho y luego la vocal <code>o</code> con el anular derecho.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Patrones comunes): Identifica qué filas intervienen en el patrón frecuente <code>-mente</code> (como en "rápidamente").', a: '• <code>m</code> y <code>n</code>: Fila inferior (índice derecho).<br>• <code>e</code> y <code>t</code>: Fila superior (medio e índice izquierdo).' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Cálculo de Precisión): Si un estudiante escribe 200 caracteres y comete 6 errores, ¿cuál es su porcentaje de precisión?', a: 'Caracteres correctos: 200 - 6 = 194.<br>Precisión: (194 ÷ 200) × 100 = <strong>97% de precisión</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Teclas con Shift - Signos): ¿Cómo se escriben los signos de interrogación <code>¿ ?</code> y exclamación <code>¡ !</code> en un teclado en español?', a: '• <code>¿</code> y <code>¡</code>: Se pulsan directamente en sus teclas dedicadas junto al retroceso (Backspace).<br>• <code>?</code> y <code>!</code>: Se obtienen manteniendo presionado <strong>Shift</strong> + la tecla del apóstrofo (<code>\'</code>) o del número <code>1</code>.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Palabras Desafiantes): Analiza la coordinación de manos para escribir la palabra "extraordinario" sin mirar el teclado.', a: 'Alternancia rápida: <code>e-x-t-r-a</code> (mano izquierda completa en las 3 filas) → <code>o</code> (derecha) → <code>r-d</code> (izquierda) → <code>i-n</code> (derecha) → <code>a</code> (izquierda) → <code>r</code> (izquierda) → <code>i-o</code> (derecha). Exige mantener el ritmo constante (metrónomo mental) para evitar que la mano izquierda se adelante.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Cálculo de PPM / WPM): En Typing Box, un alumno escribe 185 caracteres (incluyendo espacios) en 1 minuto. En mecanografía estándar, 1 palabra = 5 caracteres. ¿Cuántas PPM alcanzó?', a: 'Fórmula estándar: Total caracteres ÷ 5 = Palabras.<br>185 ÷ 5 = <strong>37 PPM (Palabras Por Minuto)</strong>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Diagnóstico de Error Habitual): Un estudiante escribe constantemente "qu e" en lugar de "que". ¿Cuál es la falla técnica y cómo se corrige?', a: '<strong>Falla:</strong> El pulgar derecho presiona la barra espaciadora antes de que el dedo medio izquierdo termine de bajar sobre la tecla <code>E</code> (desincronización mano-pulgar).<br><strong>Corrección:</strong> Practicar el patrón <code>que</code> lento haciendo una micro-pausa antes del espacio.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Oración Completa con Acentos, Mayúsculas y Puntuación): Desglosa los modificadores necesarios para: <em>"¡Él programó 10 algoritmos en Guatemala!"</em>', a: '• <code>¡</code> (directo) + <code>Shift Der + E</code> + <code>l</code><br>• <code>p-r-o-g-r-a-m-´-o</code><br>• <code>1-0</code> (fila numérica)<br>• <code>a-l-g-o-r-i-t-m-o-s e-n</code><br>• <code>Shift Der + G</code> + <code>u-a-t-e-m-a-l-a</code> + <code>Shift Der + 1 (!)</code>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Memoria Muscular): Explica qué ocurre en el cerebro cuando pasamos de mirar las teclas a escribir al tacto.', a: 'Se desarrolla la <strong>memoria muscular (procedimental)</strong>: las rutas neuronales automatizan la distancia y dirección exacta de cada tecla desde la fila guía, liberando la atención visual para leer y pensar en el contenido en lugar de buscar letras.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: Escribe 5 palabras que se formen únicamente con letras de la <strong>Fila Guía</strong> (<code>a, s, d, f, g, h, j, k, l, ñ</code>).', a: 'Ejemplos válidos: <strong>sal, hada, falda, gala, gas, salsa, llaga</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: Indica qué mano (izquierda o derecha) y qué dedo pulsa cada una de estas letras: <code>R, I, V, N, Ñ</code>.', a: '• <code>R</code>: Índice izquierdo.<br>• <code>I</code>: Medio derecho.<br>• <code>V</code>: Índice izquierdo.<br>• <code>N</code>: Índice derecho.<br>• <code>Ñ</code>: Meñique derecho.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: Identifica a qué fila pertenece cada grupo de teclas: (a) <code>qwerty</code>, (b) <code>asdfgh</code>, (c) <code>zxcvbn</code>.', a: '(a) Fila superior, (b) Fila guía, (c) Fila inferior.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Por qué las teclas <code>F</code> y <code>J</code> tienen una pequeña rayita o punto en relieve?', a: 'Sirven como <strong>guía táctil</strong> para que los dedos índices encuentren su posición inicial sin necesidad de bajar la mirada al teclado.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Qué tecla se utiliza para borrar un carácter hacia la izquierda y qué dedo la presiona?', a: 'La tecla <strong>Retroceso (Backspace)</strong> y se presiona con el <strong>meñique derecho</strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Indica qué tecla Shift (Izquierdo o Derecho) debes usar para escribir la inicial de: <em>Pedro, Ana, Luis, Sofía, Mateo</em>.', a: '• <strong>P</strong>edro (mano der.) → <strong>Shift Izquierdo</strong>.<br>• <strong>A</strong>na (mano izq.) → <strong>Shift Derecho</strong>.<br>• <strong>L</strong>uis (mano der.) → <strong>Shift Izquierdo</strong>.<br>• <strong>S</strong>ofía (mano izq.) → <strong>Shift Derecho</strong>.<br>• <strong>M</strong>ateo (mano der.) → <strong>Shift Izquierdo</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Coloca las tildes faltantes y describe la combinación de teclas para acentuar: <em>tecnologia, codigo, robotica, logica, facil</em>.', a: '• tecnolog<strong>í</strong>a (´ + i)<br>• c<strong>ó</strong>digo (´ + o)<br>• rob<strong>ó</strong>tica (´ + o)<br>• l<strong>ó</strong>gica (´ + o)<br>• f<strong>á</strong>cil (´ + a).' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: Escribe 4 palabras en español que contengan el patrón común <code>-ción</code>.', a: 'Ejemplos: <strong>computación, programación, información, educación, geolocalización</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: Si realizas una prueba de 2 minutos y escribes 320 caracteres con 8 errores, calcula tus <strong>PPM</strong> y tu <strong>Precisión (%)</strong>.', a: '• Palabras totales: 320 ÷ 5 = 64 palabras en 2 min → <strong>32 PPM</strong>.<br>• Precisión: ((320 - 8) ÷ 320) × 100 = <strong>97.5%</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: Ordena los pasos correctos para mantener la fluidez en Typing Box: (1) Mirar la pantalla y no las manos, (2) Ubicar índices en F y J, (3) Mantener un ritmo uniforme.', a: 'Orden lógico: <strong>(2) Ubicar índices en F y J → (1) Mirar la pantalla → (3) Mantener un ritmo uniforme</strong>.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Analiza la palabra desafiante <code>"desoxirribonucleico"</code>. ¿Qué letras requieren el uso de los dedos meñiques?', a: 'Las letras <strong><code>z</code> (no está), <code>a</code> (no está), <code>q</code> (no está), <code>p</code> (no está), <code>ñ</code> (no está)</strong> — ¡Ninguna! Todas las letras de esa palabra (d-e-s-o-x-i-r-b-n-u-c-l) se escriben con los dedos índices, medios y anulares.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Compara dos estudiantes: Estudiante A escribe a 45 PPM con 82% de precisión; Estudiante B escribe a 32 PPM con 98% de precisión. ¿Quién tiene mejor técnica de mecanografía y por qué?', a: 'El <strong>Estudiante B</strong> tiene mejor técnica. Una precisión del 82% implica casi 1 error por cada palabra, lo que obliga a perder mucho tiempo borrando y refuerza malos hábitos motores. La velocidad se construye sobre una base de >95% de precisión.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Redacta un párrafo de práctica de 2 líneas que incluya: al menos 3 letras mayúsculas (de ambas manos), 3 palabras con tilde y signos de puntuación (coma y punto).', a: 'Ejemplo modelo: <em>"En el Colegio Montano, los estudiantes de Sexto Primaria practican mecanografía con precisión, técnica y mucha dedicación."</em>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: ¿Por qué no se recomienda usar la tecla <code>Bloq Mayús</code> para escribir solo la primera letra de una oración?', a: 'Porque requiere <strong>dos pulsaciones extra</strong> innecesarias (activar y desactivar) y si olvidas desactivarla escribirás todo el resto de la oración en mayúsculas, rompiendo la fluidez y la precisión.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Diseña una rutina de calentamiento de 5 minutos antes de una evaluación en Typing Box usando las combinaciones de la Unidad II (<code>fj, dk, sl, añ, ru, ei, vm, bn</code>).', a: 'Minuto 1-2: Repetición rítmica fila guía (<code>fjfj dkdk slsl añaÑ ghgh</code>).<br>Minuto 3: Transición a fila superior (<code>ruru eiei wowo qyqy tptp</code>).<br>Minuto 4: Transición a fila inferior (<code>vmvm c,c, x.x. z-z- bnbn</code>).<br>Minuto 5: Palabras con tildes y mayúsculas cruzadas.' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad II</span>
+              <span class="level-pill level-avanzado">Hábitos y Ergonomía Digital</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. En una época donde existen pantallas táctiles y dictado por voz, ¿por qué sigue siendo una habilidad fundamental dominar la mecanografía al tacto con los 10 dedos?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en la programación de código (HTML, CSS, Python), redacción académica y productividad profesional.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Cómo afecta una mala postura de muñecas y espalda a largo plazo en la salud de un estudiante o programador?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿Por qué los entrenadores de mecanografía insisten en el lema <em>"Primero precisión, luego velocidad"</em>?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: Escribe las 10 letras que conforman la Fila Guía del teclado en español.', a: '<strong>A, S, D, F, G, H, J, K, L, Ñ</strong>.' },
+          { q: 'Pregunta 2: ¿Cuál es la regla del uso correcto de las teclas Shift (Izquierdo y Derecho)?', a: 'Siempre se presiona la tecla <strong>Shift de la mano contraria</strong> a la mano que va a pulsar la letra mayúscula.' },
+          { q: 'Pregunta 3: ¿Qué teclas pertenecen a la Fila Superior del teclado alfabético?', a: '<strong>Q, W, E, R, T, Y, U, I, O, P</strong>.' },
+          { q: 'Pregunta 4: Explica el procedimiento paso a paso para escribir la vocal acentuada "É" en mayúscula.', a: '1. Pulsar la tecla de la tilde (<code>´</code>).<br>2. Mantener presionado <strong>Shift derecho</strong> y pulsar la letra <strong><code>E</code></strong> con el dedo medio izquierdo.' },
+          { q: 'Pregunta 5: Un alumno escribió 250 caracteres en 1 minuto con 5 errores. Calcula sus PPM y su porcentaje de precisión.', a: '• PPM: 250 ÷ 5 = <strong>50 PPM</strong>.<br>• Precisión: (245 ÷ 250) × 100 = <strong>98%</strong>.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD III: CODE AVENGERS - SITIOS WEB DE UNA COLUMNA
+         ====================================================================== */
+      u3: {
+        title: "Unidad III: Code Avengers — Sitios Web de una Columna",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Estructura HTML: Etiquetas, Formato, Enlaces y Buenas Prácticas</span>
+              <span class="level-pill level-basico">HTML5</span>
+            </div>
+            <p class="mb-3"><strong>HTML (HyperText Markup Language)</strong> define la estructura y el contenido de una página web mediante etiquetas encerradas entre signos <code>&lt; &gt;</code>.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📄 Etiquetas Estructurales y de Texto</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Estructura base:</strong> <code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> (metadatos y <code>&lt;title&gt;</code>) y <code>&lt;body&gt;</code> (contenido visible).</li>
+                  <li><strong>Secciones semánticas:</strong> <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code> y <code>&lt;footer&gt;</code>.</li>
+                  <li><strong>Títulos y párrafos:</strong> Encabezados desde <code>&lt;h1&gt;</code> (principal) hasta <code>&lt;h6&gt;</code>, párrafos con <code>&lt;p&gt;</code> y saltos de línea simples con <code>&lt;br&gt;</code>.</li>
+                  <li><strong>Formato a texto:</strong> <code>&lt;strong&gt;</code> (negrita importante), <code>&lt;em&gt;</code> (énfasis/cursiva), <code>&lt;span&gt;</code> (fragmento en línea).</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🔗 Imágenes, Enlaces, Rutas y Guía de Estilo Google</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Imágenes:</strong> <code>&lt;img src="ruta.jpg" alt="Descripción"&gt;</code>. El atributo <code>alt</code> es obligatorio para accesibilidad.</li>
+                  <li><strong>Anclajes (Enlaces):</strong> <code>&lt;a href="destino.html"&gt;Texto&lt;/a&gt;</code>.</li>
+                  <li><strong>Rutas relativas vs absolutas:</strong> Relativa (<code>imagenes/foto.png</code> dentro de tu proyecto) vs Absoluta (<code>https://ejemplo.com/foto.png</code>).</li>
+                  <li><strong>Errores comunes HTML:</strong> Olvidar cerrar etiquetas (<code>&lt;/p&gt;</code>), anidar mal (<code>&lt;p&gt;&lt;strong&gt;texto&lt;/p&gt;&lt;/strong&gt;</code>) o escribir rutas con mayúsculas/espacios incorrectos.</li>
+                  <li><strong>Guía de Estilo HTML de Google:</strong> Usar minúsculas para etiquetas y atributos, indentar con 2 espacios y usar comillas dobles <code>""</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Diseño y Estilo CSS: Tipografía, Cajas, Sombras y Secciones</span>
+              <span class="level-pill level-intermedio">CSS3</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🎨 Fuentes, Enlaces y Fondos</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Sintaxis CSS:</strong> <code>selector { propiedad: valor; }</code>. Errores comunes: olvidar el punto y coma <code>;</code> o las llaves <code>{ }</code>.</li>
+                  <li><strong>Fuentes:</strong> <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>color</code> y <code>text-align</code>.</li>
+                  <li><strong>Formato a enlaces:</strong> Usar pseudoclases <code>a:link</code>, <code>a:visited</code>, <code>a:hover</code> (al pasar el mouse) y <code>text-decoration: none;</code>.</li>
+                  <li><strong>Fondos y listas con imagen:</strong> <code>background-color</code>, <code>background-image: url(...)</code>, y <code>list-style-image: url(...)</code> para viñetas personalizadas.</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📐 Modelo de Caja, Sombras y Guía Google CSS3</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Bordes y Márgenes:</strong> <code>border: 2px solid #1269A8;</code>, <code>border-radius: 10px;</code>, <code>margin</code> (espacio exterior) y <code>padding</code> (espacio interior).</li>
+                  <li><strong>Sombras:</strong> <code>box-shadow: 4px 4px 10px rgba(0,0,0,0.2);</code> para cajas y <code>text-shadow: 2px 2px 4px #000;</code> para textos.</li>
+                  <li><strong>Estilo a secciones (Una Columna):</strong> Centrar el contenedor con <code>max-width: 800px; margin: 0 auto;</code>.</li>
+                  <li><strong>Guía de Estilo Google para CSS3:</strong> Ordenar propiedades alfabéticamente, dejar un espacio después de <code>:</code>, usar minúsculas y abreviar colores hexadecimales cuando sea posible (ej. <code>#fff</code>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Párrafo y Salto de Línea): Escribe el código HTML para un título principal y un párrafo con un salto de línea interno.', a: '<pre class="code-block">&lt;h1&gt;Bienvenidos al Colegio Montano&lt;/h1&gt;\n&lt;p&gt;Primera línea del párrafo.&lt;br&gt;Segunda línea debajo.&lt;/p&gt;</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Formato al Texto): Muestra cómo resaltar una palabra en negrita semántica y otra en cursiva dentro de una oración.', a: '<pre class="code-block">&lt;p&gt;Aprender &lt;strong&gt;HTML5&lt;/strong&gt; es &lt;em&gt;muy divertido&lt;/em&gt;.&lt;/p&gt;</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Imagen con Ruta Relativa): Inserta una imagen llamada <code>robot.png</code> ubicada dentro de una carpeta llamada <code>img</code>.', a: '<pre class="code-block">&lt;img src="img/robot.png" alt="Robot educativo de sexto primaria"&gt;</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Enlace / Anclaje): Crea un enlace que lleve a la página <code>contacto.html</code>.', a: '<pre class="code-block">&lt;a href="contacto.html"&gt;Ir a Contacto&lt;/a&gt;</pre>' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (Regla CSS Básica): Cambia el color de fondo de toda la página a blanco suave (<code>#F2F5E9</code>) y la fuente a Arial.', a: '<pre class="code-block">body {\n  background-color: #f2f5e9;\n  font-family: Arial, sans-serif;\n}</pre>' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Detección de Error Común HTML): Encuentra y corrige 2 errores en: <code>&lt;P&gt;&lt;strong&gt;Hola mundo&lt;/P&gt;&lt;/strong&gt;</code>.', a: '1. Según la Guía de Estilo de Google, las etiquetas deben ir en <strong>minúsculas</strong> (<code>&lt;p&gt;</code>).<br>2. Las etiquetas estaban <strong>mal anidadas</strong> (se cerró <code>&lt;/p&gt;</code> antes que <code>&lt;/strong&gt;</code>).<br>Correcto: <code>&lt;p&gt;&lt;strong&gt;Hola mundo&lt;/strong&gt;&lt;/p&gt;</code>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Formato a Enlaces con CSS): Quita el subrayado de los enlaces y haz que cambien a color amarillo (<code>#F7D615</code>) al pasar el cursor.', a: '<pre class="code-block">a {\n  color: #1269a8;\n  text-decoration: none;\n}\na:hover {\n  color: #f7d615;\n}</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Bordes de Imágenes y Márgenes): Estiliza una imagen con borde azul sólido de 3px, esquinas redondeadas y margen inferior de 20px.', a: '<pre class="code-block">img {\n  border: 3px solid #1269a8;\n  border-radius: 12px;\n  margin-bottom: 20px;\n}</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Listas con Imagen): Cambia las viñetas tradicionales de una lista desordenada por un ícono personalizado <code>estrella.png</code>.', a: '<pre class="code-block">ul {\n  list-style-image: url("estrella.png");\n}</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Sombras de Texto y Cuadro): Aplica sombra a un encabezado <code>h1</code> y a una tarjeta <code>.tarjeta</code>.', a: '<pre class="code-block">h1 {\n  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);\n}\n.tarjeta {\n  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);\n}</pre>' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Diseño de Una Columna Centrada): Escribe el CSS para que un contenedor <code>&lt;main&gt;</code> tenga un ancho máximo de 800px, quede centrado horizontalmente y tenga relleno interno.', a: '<pre class="code-block">main {\n  background-color: #ffffff;\n  margin: 0 auto;\n  max-width: 800px;\n  padding: 24px;\n}</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Guía de Estilo Google CSS3): Refactoriza este código desordenado para que cumpla la Guía de Estilo de Google: <code>H2{COLOR:#FFFFFF;FONT-SIZE:24PX;BACKGROUND-COLOR:#1269A8;}</code>', a: '<pre class="code-block">h2 {\n  background-color: #1269a8;\n  color: #fff;\n  font-size: 24px;\n}</pre><em>Cambios: minúsculas, indentación de 2 espacios, espacio tras ":", orden alfabético de propiedades y color abreviado #fff.</em>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Anclaje Interno en la misma página): Crea un menú con un enlace que salte directamente hacia una sección inferior llamada "Proyectos".', a: '<pre class="code-block">&lt;nav&gt;\n  &lt;a href="#proyectos"&gt;Ver Proyectos&lt;/a&gt;\n&lt;/nav&gt;\n...\n&lt;section id="proyectos"&gt;\n  &lt;h2&gt;Mis Proyectos&lt;/h2&gt;\n&lt;/section&gt;</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Depuración CSS): ¿Por qué no funciona la segunda propiedad en este bloque CSS? <code>p { color: blue font-size: 18px; }</code>', a: 'Falta el <strong>punto y coma (<code>;</code>)</strong> después de <code>blue</code>. Sin el separador, el navegador interpreta <code>blue font-size: 18px</code> como un valor inválido e ignora ambas reglas.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Estructura Semántica Completa): Crea el esqueleto HTML5 limpio de un sitio web de una columna con encabezado, contenido principal y pie de página.', a: '<pre class="code-block">&lt;!DOCTYPE html&gt;\n&lt;html lang="es"&gt;\n  &lt;head&gt;\n    &lt;meta charset="utf-8"&gt;\n    &lt;title&gt;Mi Sitio Web&lt;/title&gt;\n  &lt;/head&gt;\n  &lt;body&gt;\n    &lt;header&gt;&lt;h1&gt;Portafolio&lt;/h1&gt;&lt;/header&gt;\n    &lt;main&gt;&lt;section&gt;&lt;p&gt;Contenido&lt;/p&gt;&lt;/section&gt;&lt;/main&gt;\n    &lt;footer&gt;&lt;p&gt;Colegio Montano&lt;/p&gt;&lt;/footer&gt;\n  &lt;/body&gt;\n&lt;/html&gt;</pre>' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: Escribe la etiqueta HTML correcta para el título más importante de una página y para un párrafo normal.', a: '<code>&lt;h1&gt;Título Principal&lt;/h1&gt;</code> y <code>&lt;p&gt;Texto del párrafo.&lt;/p&gt;</code>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: ¿Qué etiqueta se usa para insertar un salto de línea sin crear un párrafo nuevo?', a: 'La etiqueta vacía <code>&lt;br&gt;</code>.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: Completa los atributos faltantes para mostrar una imagen: <code>&lt;img ___="logo.png" ___="Logo Institucional"&gt;</code>.', a: '<code>&lt;img <strong>src</strong>="logo.png" <strong>alt</strong>="Logo Institucional"&gt;</code>.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: Escribe la propiedad CSS para cambiar el color del texto de todos los párrafos a verde grisáceo (<code>#54887D</code>).', a: '<code>p { color: #54887d; }</code>' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Para qué sirve la etiqueta <code>&lt;title&gt;</code> dentro del <code>&lt;head&gt;</code>?', a: 'Define el título que aparece en la pestaña del navegador web y en los resultados de búsqueda (no se muestra dentro del cuerpo de la página).' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Encuentra los 3 errores en este fragmento HTML: <code>&lt;a ref="https://google.com"&gt;Buscar&lt;a&gt; &lt;img src="foto.jpg"&gt;</code>.', a: '1. El atributo es <code>href</code>, no <code>ref</code>.<br>2. La etiqueta de cierre es <code>&lt;/a&gt;</code> (con diagonal).<br>3. A <code>&lt;img&gt;</code> le falta el atributo <code>alt="..."</code>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Escribe una regla CSS para que una sección con clase <code>.destacado</code> tenga un fondo <code>#88B5C7</code>, relleno interno de <code>15px</code> y bordes redondeados de <code>8px</code>.', a: '<pre class="code-block">.destacado {\n  background-color: #88b5c7;\n  border-radius: 8px;\n  padding: 15px;\n}</pre>' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: Explica la diferencia entre <code>margin</code> y <code>padding</code> en CSS.', a: '<strong>Margin</strong> es el espacio transparente <em>por fuera</em> del borde de un elemento (lo separa de otros elementos). <strong>Padding</strong> es el espacio interno entre el contenido y su propio borde.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: ¿Cómo se enlaza un archivo externo llamado <code>estilos.css</code> dentro de un documento HTML?', a: 'Dentro de <code>&lt;head&gt;</code> se coloca: <code>&lt;link rel="stylesheet" href="estilos.css"&gt;</code>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: Escribe el CSS para aplicar una sombra de texto gris suave a los títulos <code>h2</code>.', a: '<code>h2 { text-shadow: 2px 2px 5px #888; }</code>' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Si tu archivo <code>index.html</code> está en la carpeta raíz y tu foto <code>equipo.jpg</code> está dentro de <code>assets/fotos/</code>, escribe la ruta relativa exacta para mostrarla.', a: '<code>&lt;img src="assets/fotos/equipo.jpg" alt="Equipo de trabajo"&gt;</code>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Aplica la Guía de Estilo de Google para CSS3 al siguiente bloque: <code>.Caja{BORDER:1PX SOLID BLACK;MARGIN-TOP:10PX;BACKGROUND-COLOR:#000000;}</code>', a: '<pre class="code-block">.caja {\n  background-color: #000;\n  border: 1px solid #000;\n  margin-top: 10px;\n}</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: Crea un botón estilizado a partir de un enlace <code>&lt;a class="btn" href="#"&gt;Leer más&lt;/a&gt;</code> que tenga fondo azul <code>#1269A8</code>, texto blanco, sin subrayado, padding y sombra de caja.', a: '<pre class="code-block">.btn {\n  background-color: #1269a8;\n  border-radius: 6px;\n  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);\n  color: #fff;\n  display: inline-block;\n  padding: 10px 18px;\n  text-decoration: none;\n}</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: ¿Por qué un sitio web de "una columna" con <code>max-width</code> es mucho más fácil de leer en computadoras y celulares que un texto que ocupa todo el ancho de la pantalla?', a: 'Porque las líneas de texto demasiado largas fatigan la vista al saltar de una línea a otra. Limitar el ancho (ej. 700px-800px) y centrarlo mantiene una longitud óptima de lectura (50-75 caracteres por línea).' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Combina HTML y CSS: Escribe la estructura de una sección <code>&lt;section id="galeria"&gt;</code> con un subtítulo y una lista con imagen personalizada.', a: '<pre class="code-block">&lt;!-- HTML --&gt;\n&lt;section id="galeria"&gt;\n  &lt;h2&gt;Galería&lt;/h2&gt;\n  &lt;ul class="lista-icono"&gt;\n    &lt;li&gt;Proyecto 1&lt;/li&gt;\n  &lt;/ul&gt;\n&lt;/section&gt;\n\n/* CSS */\n.lista-icono {\n  list-style-image: url("check.png");\n}</pre>' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad III</span>
+              <span class="level-pill level-avanzado">Arquitectura Web y Estándares</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Por qué empresas tecnológicas como Google crean "Guías de Estilo" para HTML y CSS si el navegador igual muestra la página aunque el código esté desordenado?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Piensa en el trabajo en equipo, el mantenimiento de código por otros programadores y la reducción de errores.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Cuál es la importancia del atributo <code>alt</code> en las imágenes para la inclusión digital de personas con discapacidad visual?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿Qué ventajas tiene separar el contenido (HTML) del diseño visual (CSS) en lugar de mezclar todo?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuál es la diferencia entre las etiquetas <code>&lt;head&gt;</code> y <code>&lt;body&gt;</code> en un documento HTML?', a: '<code>&lt;head&gt;</code> contiene información técnica y metadatos para el navegador (título de pestaña, enlaces a CSS, codificación UTF-8), mientras que <code>&lt;body&gt;</code> contiene todo el contenido visible para el usuario (textos, imágenes, enlaces).' },
+          { q: 'Pregunta 2: ¿Qué pseudoclase CSS se utiliza para cambiar el estilo de un enlace justo cuando el usuario pasa el puntero del mouse encima?', a: 'La pseudoclase <strong><code>a:hover</code></strong>.' },
+          { q: 'Pregunta 3: Escribe dos propiedades CSS que se usan para centrar un bloque de una sola columna con ancho fijo o máximo.', a: '<code>max-width: 800px;</code> y <code>margin: 0 auto;</code>.' },
+          { q: 'Pregunta 4: Menciona 3 reglas importantes de la Guía de Estilo de Google para HTML y CSS.', a: '1. Escribir etiquetas, atributos y propiedades en <strong>minúsculas</strong>.<br>2. Indentar el código con <strong>2 espacios</strong> por nivel.<br>3. Terminar cada declaración CSS con <strong>punto y coma (;)</strong>.' },
+          { q: 'Pregunta 5: ¿Para qué sirve la propiedad <code>border-radius</code> y <code>box-shadow</code> en el diseño de tarjetas web?', a: '<code>border-radius</code> redondea las esquinas de un contenedor, y <code>box-shadow</code> proyecta una sombra para dar sensación de profundidad y separación respecto al fondo.' }
+        ]
+      },
+
+      /* ======================================================================
+         UNIDAD IV: ROBÓTICA - MBLOCK Y SENSORES
+         ====================================================================== */
+      u4: {
+        title: "Unidad IV: Robótica — mBlock y Sensores",
+        teoria: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>1. Entorno mBlock, Bloques Básicos y Lógica Compuesta</span>
+              <span class="level-pill level-basico">Programación por Bloques</span>
+            </div>
+            <p class="mb-3"><strong>mBlock</strong> es un entorno de programación visual basado en Scratch diseñado para controlar placas robóticas (como mBot / Arduino) mediante bloques encajables.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🤖 Entorno y Bloques Básicos de Acción</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Modos de conexión:</strong> Modo <em>En vivo (Live)</em> para probar desde la PC por cable USB/Bluetooth y modo <em>Subir (Upload)</em> para grabar el programa en la memoria del robot.</li>
+                  <li><strong>Bloques de Movimiento:</strong> Controlan la potencia (0% a 100%) y dirección de los motores:
+                    <br>• <em>Avanzar:</em> Ambos motores giran hacia adelante a igual velocidad.
+                    <br>• <em>Retroceder:</em> Ambos motores giran hacia atrás.
+                    <br>• <em>Giro a la izquierda / derecha:</em> Un motor avanza y el otro se detiene o gira en sentido contrario.
+                  </li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🧩 Bloques Compuestos y Lógica</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Bucle <code>Por siempre</code> y <code>Repetir (n)</code>:</strong> Permiten que el robot evalúe sensores continuamente o repita una maniobra un número exacto de veces (ej. 4 veces para trazar un cuadrado).</li>
+                  <li><strong>Condicional <code>Si ... entonces / Si no (If / Else)</code>:</strong> Toma decisiones autónomas según el valor de un sensor.</li>
+                  <li><strong>Operadores Matemáticos y Relacionales:</strong> Comparaciones como menor que (<code>&lt;</code>), mayor que (<code>&gt;</code>), igual (<code>=</code>) y conectores lógicos <code>Y (AND)</code>, <code>O (OR)</code>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>2. Actuadores y Combinaciones de Sensores</span>
+              <span class="level-pill level-intermedio">Percepción y Respuesta</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">📡 Sensores (Entradas del Robot)</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Sensor de Ultrasonido:</strong> Emite ondas sonoras imperceptibles y mide el tiempo que tardan en rebotar contra un objeto para calcular la <strong>distancia en centímetros (cm)</strong>.</li>
+                  <li><strong>Sensor Siguelíneas:</strong> Usa emisores y receptores infrarrojos (Sensor 1 y Sensor 2) para distinguir superficies oscuras (absorben luz, valor 0) de superficies claras/blancas (reflejan luz, valor 1).</li>
+                </ul>
+              </div>
+              <div class="item-box">
+                <h4 class="cm-subtitle mt-0">🚨 Actuadores (Salidas del Robot)</h4>
+                <ul class="list-disc pl-5 space-y-1 text-sm">
+                  <li><strong>Motores DC:</strong> Generan desplazamiento físico y giros.</li>
+                  <li><strong>LED RGB integrados:</strong> Emiten luz de colores configurables (Rojo, Verde, Azul) para indicar estados visuales (ej. rojo = peligro/obstáculo).</li>
+                  <li><strong>Buzzer (Zumbador):</strong> Emite tonos musicales o pitidos de alerta sonora.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        ejemplos: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejemplo 1 (Movimiento Básico): ¿Cómo lograr que el robot avance en línea recta durante 2 segundos y luego se detenga?', a: '1. Bloque <code>avanzar a potencia 50%</code>.<br>2. Bloque <code>esperar 2 segundos</code>.<br>3. Bloque <code>detener movimiento</code>.' },
+          { nivel: 'Básico', q: 'Ejemplo 2 (Giros): ¿Qué ocurre con los motores cuando programamos el bloque <code>girar a la derecha a potencia 50%</code>?', a: 'El motor izquierdo avanza hacia adelante mientras el motor derecho se detiene (o gira hacia atrás), haciendo que el chasis rote hacia la derecha.' },
+          { nivel: 'Básico', q: 'Ejemplo 3 (Bucle Repetir): ¿Cómo dibujar un triángulo equilátero usando un bucle <code>Repetir</code>?', a: 'Usar <code>repetir 3 veces</code>: dentro colocar <code>avanzar 1 segundo</code> y <code>girar a la derecha 120 grados</code> (ajustado por tiempo de giro).' },
+          { nivel: 'Básico', q: 'Ejemplo 4 (Sensor Ultrasonido): ¿Qué devuelve el bloque <code>distancia del sensor de ultrasonido (puerto 3)</code> si hay una pared a medio metro?', a: 'Devuelve el valor numérico <strong><code>50</code></strong> (medido en centímetros).' },
+          { nivel: 'Básico', q: 'Ejemplo 5 (LED y Buzzer): Programa una señal de retroceso segura como la de un camión.', a: 'Encender <strong>LED en color amarillo/rojo</strong> + tocar nota en el <strong>Buzzer</strong> + <strong>retroceder a potencia 40%</strong>.' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejemplo 6 (Combinación: Ultrasonido + LED + Buzzer): Crea una alerta de proximidad sin mover motores (sensor de parqueo).', a: '<pre class="code-block">por siempre:\n  si (distancia ultrasonido &lt; 15) entonces:\n    encender LED todos en ROJO\n    tocar nota C5 durante 0.2 segundos en Buzzer\n  si no:\n    encender LED todos en VERDE</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 7 (Combinación: Siguelíneas + Motores + Buzzer): ¿Cómo reacciona el robot en una pista negra con fondo blanco?', a: '• Si ambos sensores ven negro (<code>valor = 0</code>): <strong>Avanzar</strong>.<br>• Si sensor izquierdo sale a blanco y derecho ve negro: <strong>Girar a la derecha</strong>.<br>• Si ambos ven blanco (perdió la línea): <strong>Detener motores y sonar Buzzer</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejemplo 8 (Operadores Matemáticos): Un robot mide la distancia <code>D</code> en cm, pero necesitamos mostrarla en milímetros en pantalla.', a: 'Usamos el operador de multiplicación: <strong><code>D * 10</code></strong> (ej. 25 cm × 10 = 250 mm).' },
+          { nivel: 'Intermedio', q: 'Ejemplo 9 (Evasión con Ultrasonido + Iluminación LED + Motores): Programa un robot explorador autónomo.', a: '<pre class="code-block">por siempre:\n  si (distancia ultrasonido &lt; 20) entonces:\n    encender LED en ROJO\n    retroceder a potencia 50% por 0.5 s\n    girar a la derecha a potencia 50% por 0.6 s\n  si no:\n    encender LED en AZUL\n    avanzar a potencia 60%</pre>' },
+          { nivel: 'Intermedio', q: 'Ejemplo 10 (Modo Live vs Modo Upload): ¿Por qué si desconectas el cable USB en modo "En vivo" el robot deja de obedecer?', a: 'Porque en modo <strong>En vivo (Live)</strong> el código se ejecuta en la computadora y envía órdenes por cable; para que el robot funcione de forma autónoma con baterías debes usar <strong>Subir (Upload)</strong>.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejemplo 11 (Integración Total: Ultrasonido + Siguelíneas + LED + Motores + Buzzer): Un robot transporta materiales siguiendo una línea negra, pero debe detenerse si un compañero se cruza enfrente.', a: '<pre class="code-block">por siempre:\n  si (distancia ultrasonido &lt; 15) entonces:\n    detener movimiento\n    encender LED en ROJO\n    tocar Buzzer alerta\n  si no:\n    encender LED en VERDE\n    // Ejecutar lógica del sensor siguelíneas\n    si (siguelíneas == 0) entonces:\n      avanzar a potencia 50%\n    si no:\n      corregir giro hacia la línea</pre>' },
+          { nivel: 'Avanzado', q: 'Ejemplo 12 (Operadores Lógicos Compuestos): Programa una zona de precaución media cuando la distancia del ultrasonido esté entre 15 cm y 35 cm.', a: 'Condición compuesta usando el operador <code>Y (AND)</code>:<br><strong><code>si (distancia &gt;= 15) Y (distancia &lt;= 35) entonces: encender LED en AMARILLO</code></strong>.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 13 (Contador de Vueltas con Variable y Bucle): Haz que el robot dé exactamente 3 vueltas a un circuito cuadrado y luego celebre con luces y sonido.', a: '1. Crear variable <code>vueltas = 0</code>.<br>2. <code>repetir hasta que (vueltas = 3)</code>: ejecutar 4 veces (avanzar + girar 90°), luego sumar <code>1</code> a <code>vueltas</code>.<br>3. Al salir del bucle: encender LEDs arcoíris y tocar melodía en Buzzer.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 14 (Diagnóstico de Sensor Siguelíneas): El robot funciona bien en el aula, pero al llevarlo cerca de una ventana con luz solar directa el siguelíneas falla. ¿Por qué ocurre?', a: 'La luz solar contiene intensa <strong>radiación infrarroja</strong> que satura los receptores del sensor siguelíneas, confundiendo la línea negra con superficie brillante. Solución: proteger el sensor de la luz directa o recalibrar.' },
+          { nivel: 'Avanzado', q: 'Ejemplo 15 (Control Proporcional Simple con Operadores): Ajusta la velocidad de avance del robot según qué tan lejos esté de una pared (a menor distancia, menor velocidad).', a: 'Si la distancia es mayor a 10 cm, asignamos:<br><code>Potencia = distancia * 2</code> (con límite máximo de 100%). Si está a 40 cm avanza al 80%; si se acerca a 15 cm baja suavemente al 30%.' }
+        ],
+        ejercicios: [
+          // 5 BÁSICOS
+          { nivel: 'Básico', q: 'Ejercicio 1: Enumera los 3 movimientos básicos que puede realizar un robot móvil con dos motores.', a: '<strong>Avanzar (adelante), retroceder (atrás) y girar (izquierda/derecha)</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 2: ¿Qué sensor utiliza ondas de sonido para medir la distancia hacia un obstáculo?', a: 'El <strong>sensor de ultrasonido</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 3: ¿Qué elemento del robot emite señales luminosas de colores y cuál emite sonidos?', a: '• Luz: <strong>LED RGB</strong>.<br>• Sonido: <strong>Buzzer (zumbador)</strong>.' },
+          { nivel: 'Básico', q: 'Ejercicio 4: ¿Cuál es la diferencia entre el bloque <code>Repetir (10)</code> y el bloque <code>Por siempre</code>?', a: '<code>Repetir (10)</code> ejecuta las instrucciones exactamente 10 veces y luego continúa; <code>Por siempre</code> las repite de forma infinita mientras el robot esté encendido.' },
+          { nivel: 'Básico', q: 'Ejercicio 5: ¿Qué colores detecta principalmente el sensor siguelíneas y qué valores numéricos suele devolver en mBlock?', a: 'Detecta superficies oscuras/negras (<strong>0</strong>) y superficies claras/blancas (<strong>1</strong>).' },
+          // 5 INTERMEDIOS
+          { nivel: 'Intermedio', q: 'Ejercicio 6: Escribe la secuencia de bloques para que el robot avance 3 segundos, gire a la izquierda 1 segundo y retroceda 2 segundos.', a: '<code>avanzar 50%</code> → <code>esperar 3 s</code> → <code>girar izquierda 50%</code> → <code>esperar 1 s</code> → <code>retroceder 50%</code> → <code>esperar 2 s</code> → <code>detener movimiento</code>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 7: Completa la estructura condicional: <code>Si (distancia ultrasonido &lt; 10) entonces [_______] si no [_______]</code> para evitar chocar contra una pared.', a: '• Entonces: <strong>Detener movimiento / Retroceder y girar</strong>.<br>• Si no: <strong>Avanzar hacia adelante</strong>.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 8: Combina <strong>Ultrasonido + LED + Buzzer</strong>: Describe qué debería hacer el robot si un objeto está a menos de 8 cm.', a: 'Encender los <strong>LED en rojo intenso</strong> y activar un <strong>pitido rápido intermitente en el Buzzer</strong> para alertar colisión inminente.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 9: En el sensor siguelíneas (que tiene Sensor 1 izquierdo y Sensor 2 derecho), ¿qué significa que el valor combinado sea <code>1</code> (izquierda sobre negro) y <code>0</code> (derecha sobre blanco)?', a: 'Significa que el robot se está desviando hacia la derecha de la pista, por lo que debe <strong>girar ligeramente a la izquierda</strong> para volver a centrarse.' },
+          { nivel: 'Intermedio', q: 'Ejercicio 10: Usa un operador matemático para calcular el promedio de dos lecturas del sensor de ultrasonido guardadas en las variables <code>L1</code> y <code>L2</code>.', a: 'Fórmula de bloques: <strong><code>(L1 + L2) / 2</code></strong>.' },
+          // 5 AVANZADOS
+          { nivel: 'Avanzado', q: 'Ejercicio 11: Diseña la lógica completa para un robot que sigue una línea negra, enciende luz verde al avanzar, luz amarilla al girar y toca el buzzer si pierde completamente la línea.', a: '<pre class="code-block">por siempre:\n  si (S1 == negro Y S2 == negro) entonces:\n    encender LED VERDE + avanzar\n  si no, si (S1 == blanco Y S2 == negro) entonces:\n    encender LED AMARILLO + girar derecha\n  si no, si (S1 == negro Y S2 == blanco) entonces:\n    encender LED AMARILLO + girar izquierda\n  si no (ambos blanco):\n    detener motores + encender LED ROJO + sonar Buzzer</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 12: Integra <strong>Ultrasonido + Iluminación LED + Motores</strong> para crear un robot "guardián" que permanece quieto con luz azul, pero si detecta a alguien a menos de 40 cm avanza hacia él con luces rojas parpadeantes.', a: '<pre class="code-block">por siempre:\n  si (distancia ultrasonido &lt; 40) entonces:\n    encender LED ROJO\n    avanzar a potencia 70%\n  si no:\n    encender LED AZUL\n    detener movimiento</pre>' },
+          { nivel: 'Avanzado', q: 'Ejercicio 13: ¿Por qué en un robot real girar durante "1 segundo" no siempre produce un giro exacto de 90 grados?', a: 'Porque el ángulo de giro depende del <strong>nivel de carga de las baterías</strong> y de la <strong>fricción del piso</strong> (alfombra vs piso liso). Con baterías bajas el motor gira más lento en ese mismo segundo.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 14: Un alumno programó: <code>Si (distancia &lt; 20) entonces avanzar; Si no detener</code>, pero el robot no hace nada después del primer milisegundo. ¿Qué bloque compuesto olvidó colocar alrededor?', a: 'Olvidó encerrar la estructura condicional dentro de un bucle <strong><code>Por siempre</code></strong>. Sin ese bucle, el robot evalúa el sensor una sola vez al encenderse y termina el programa.' },
+          { nivel: 'Avanzado', q: 'Ejercicio 15: Combina los 4 elementos (Ultrasonido, Siguelíneas, LED, Motores y Buzzer) para describir el comportamiento de un vehículo autónomo escolar en una intersección con paso peatonal.', a: 'El vehículo sigue la ruta con el <strong>siguelíneas</strong> y luz LED verde. Si el <strong>ultrasonido</strong> detecta un peatón cruzando (&lt; 25 cm), detiene los <strong>motores</strong>, cambia los <strong>LED a rojo</strong> y emite un tono amable con el <strong>buzzer</strong> hasta que el camino quede despejado.' }
+        ],
+        reflexion: `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>🧠 Preguntas de Reflexión Crítica — Unidad IV</span>
+              <span class="level-pill level-avanzado">Robótica e Ingeniería</span>
+            </div>
+            <div class="space-y-4">
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">1. ¿Cómo se parecen los sensores y actuadores de un robot mBot a los sentidos y músculos del cuerpo humano?</p>
+                <p class="text-sm text-slate-600 mt-1"><em>Pista de análisis:</em> Compara el ultrasonido, el siguelíneas, la placa controladora y los motores con los ojos, oídos, cerebro y extremidades.</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">2. ¿Por qué la estructura condicional <code>Si / Si no (If / Else)</code> se considera la base de la inteligencia en los robots autónomos?</p>
+              </div>
+              <div class="item-box">
+                <p class="font-bold text-[#1269A8]">3. ¿Qué problemas reales de tu comunidad o escuela podrías resolver construyendo un robot con sensores de distancia y seguimiento de rutas?</p>
+              </div>
+            </div>
+          </div>
+        `,
+        evaluacion: [
+          { q: 'Pregunta 1: ¿Cuál es la función de la estructura condicional <code>Si ... entonces / Si no</code> en mBlock?', a: 'Permite que el robot tome decisiones evaluando una condición (por ejemplo, la lectura de un sensor): si es verdadera ejecuta un grupo de bloques, y si es falsa ejecuta otro grupo alternativo.' },
+          { q: 'Pregunta 2: Explica cómo funciona físicamente el sensor de ultrasonido para calcular la distancia.', a: 'Emite un pulso de sonido ultrasónico por uno de sus cilindros (emisor) y mide el tiempo que tarda el eco en regresar al otro cilindro (receptor) tras rebotar en un objeto.' },
+          { q: 'Pregunta 3: ¿Qué combinación de actuadores se utiliza para dar retroalimentación visual y sonora al usuario?', a: 'Las luces <strong>LED RGB</strong> (visual) y el <strong>Buzzer / zumbador</strong> (sonora).' },
+          { q: 'Pregunta 4: ¿Por qué es indispensable el bloque <code>Por siempre</code> cuando trabajamos con sensores en robótica?', a: 'Porque los sensores deben leerse de forma continua en tiempo real para que el robot pueda reaccionar inmediatamente ante cualquier cambio en su entorno.' },
+          { q: 'Pregunta 5: Si un robot siguelíneas avanza sobre una línea negra y su sensor derecho sale hacia el fondo blanco, ¿hacia qué lado debe girar para corregir su trayectoria?', a: 'Debe <strong>girar hacia la izquierda</strong> para volver a colocar ambos sensores sobre la línea negra.' }
+        ]
+      }
+    };
+
+    // ==========================================================================
+    // RENDERIZADO DINÁMICO DEL LIENZO DE PIZARRA
+    // ==========================================================================
+    function renderContent() {
+      const container = document.getElementById('pizarra-content');
+      const unitObj = curriculumData[currentUnit];
+      let html = `
+        <div class="mb-4 pb-2 border-b-2 border-[#54887D] flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-2xl font-bold text-[#1269A8]">${unitObj.title}</h2>
+          <span class="text-xs font-bold uppercase tracking-wider bg-[#F7D615] text-slate-900 px-3 py-1 rounded-full">
+            6° Primaria • Colegio Montano
+          </span>
+        </div>
+      `;
+
+      if (currentSection === 'teoria') {
+        html += unitObj.teoria;
+      } 
+      else if (currentSection === 'ejemplos') {
+        html += renderItemsByLevel(unitObj.ejemplos, 'ejemplo', true);
+      } 
+      else if (currentSection === 'ejercicios') {
+        html += renderItemsByLevel(unitObj.ejercicios, 'ejercicio', false);
+      } 
+      else if (currentSection === 'reflexion') {
+        html += unitObj.reflexion;
+      } 
+      else if (currentSection === 'evaluacion') {
+        html += `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>✅ Evaluación Formativa — Comprueba tu Aprendizaje</span>
+              <span class="level-pill level-avanzado">Autoevaluación Interactiva</span>
+            </div>
+            <p class="text-sm text-slate-700 mb-4">Responde mentalmente o en tu cuaderno cada pregunta y luego presiona <strong>"Mostrar solución"</strong> para verificar el procedimiento paso a paso.</p>
+        `;
+        unitObj.evaluacion.forEach((item, idx) => {
+          const solId = `eval-${currentUnit}-${idx}`;
+          html += `
+            <div class="item-box">
+              <p class="font-bold text-[#1269A8]">${item.q}</p>
+              <button class="btn-solution" onclick="toggleSolution('${solId}', this)">👁️ Mostrar solución</button>
+              <div id="${solId}" class="solution-box">
+                <strong class="text-[#1269A8]">Solución paso a paso:</strong><br>${item.a}
+              </div>
+            </div>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // Helper para agrupar los 15 Ejemplos y 15 Ejercicios por Nivel (Básico, Intermedio, Avanzado)
+    function renderItemsByLevel(itemsList, prefix, showOpenByDefault) {
+      const levels = [
+        { name: 'Básico', badgeClass: 'level-basico', desc: 'Fundamentos y conceptos esenciales (5 actividades)' },
+        { name: 'Intermedio', badgeClass: 'level-intermedio', desc: 'Aplicación y análisis de casos (5 actividades)' },
+        { name: 'Avanzado', badgeClass: 'level-avanzado', desc: 'Integración de múltiples reglas y resolución compleja (5 actividades)' }
+      ];
+
+      let out = '';
+      levels.forEach(lvl => {
+        const filtered = itemsList.filter(i => i.nivel === lvl.name);
+        out += `
+          <div class="cm-card">
+            <div class="cm-card-title">
+              <span>Nivel ${lvl.name} <small class="text-xs font-normal text-slate-500 ml-2">${lvl.desc}</small></span>
+              <span class="level-pill ${lvl.badgeClass}">${lvl.name}</span>
+            </div>
+        `;
+
+        filtered.forEach((item, index) => {
+          const uniqueId = `${prefix}-${currentUnit}-${lvl.name}-${index}`;
+          const visibleClass = showOpenByDefault ? 'visible' : '';
+          const activeBtnClass = showOpenByDefault ? 'active' : '';
+          const btnLabel = showOpenByDefault ? '🙈 Ocultar solución' : '👁️ Mostrar solución';
+
+          out += `
+            <div class="item-box">
+              <p class="font-bold text-slate-800">${item.q}</p>
+              <button class="btn-solution ${activeBtnClass}" onclick="toggleSolution('${uniqueId}', this)">${btnLabel}</button>
+              <div id="${uniqueId}" class="solution-box ${visibleClass}">
+                <strong class="text-[#1269A8]">Resolución:</strong><br>${item.a}
+              </div>
+            </div>
+          `;
+        });
+
+        out += `</div>`;
+      });
+      return out;
+    }
+
+    // Inicializar pizarra al cargar el DOM
+    window.addEventListener('DOMContentLoaded', () => {
+      renderContent();
+    });
+  </script>
+</body>
+</html>

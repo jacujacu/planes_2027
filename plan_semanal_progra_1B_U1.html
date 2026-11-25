@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizarra Digital Interactiva - Colegio Montano</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos FontAwesome para enriquecer la experiencia visual -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Tipografía institucional legible */
+        body {
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+            background-color: #F2F5E9;
+            color: #1e293b;
+        }
+        /* Animaciones suaves para transiciones de pestañas y acordeones */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Personalización de scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2F5E9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #88B5C7;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1269A8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#F7D615] selection:text-[#1269A8]">
+
+    <!-- ENCABEZADO INSTITUCIONAL COLEGIO MONTANO -->
+    <header class="bg-[#1269A8] text-white shadow-lg border-b-4 border-[#F7D615] sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <!-- Logo y Título Institucional -->
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-1.5 rounded-xl shadow-md flex-shrink-0">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s" 
+                         alt="Logo Colegio Montano" 
+                         onerror="this.src='https://placehold.co/60x60/1269A8/F7D615?text=CM'"
+                         class="w-12 h-12 object-contain rounded-lg">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-[#F7D615] text-[#1269A8] text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Colegio Montano</span>
+                        <span class="text-xs text-[#88B5C7] font-semibold hidden sm:inline">| Pizarra Digital Interactiva</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight mt-0.5">
+                        Programación y Robótica — Primero Básico
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Datos Rápidos del Docente y Unidad + Botón Pantalla Completa -->
+            <div class="flex items-center gap-3 ml-auto">
+                <div class="hidden md:flex flex-col text-right text-xs bg-[#0e5285] px-3 py-1.5 rounded-xl border border-[#88B5C7]/30">
+                    <span class="font-semibold text-[#F7D615]">Unidad I: Ensamblaje y Sensores</span>
+                    <span class="text-white/90">Docente: Prof. Jorge Castañeda</span>
+                </div>
+                <button onclick="toggleFullScreen()" id="fullscreen-btn"
+                        class="bg-[#F7D615] hover:bg-yellow-300 text-[#1269A8] font-bold px-4 py-2.5 rounded-xl shadow-md transition transform active:scale-95 flex items-center gap-2 text-sm cursor-pointer"
+                        title="Ampliar pizarra para proyección en aula">
+                    <i class="fa-solid fa-expand" id="fullscreen-icon"></i>
+                    <span id="fullscreen-text">Pantalla Completa</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MENÚ DE NAVEGACIÓN POR MES Y SEMANA (10 PLANES) -->
+        <nav class="bg-[#0d4f80] border-t border-[#88B5C7]/30">
+            <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <!-- Selector de Meses -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#88B5C7] mr-1 flex items-center gap-1">
+                        <i class="fa-regular fa-calendar-days"></i> Mes:
+                    </span>
+                    <button onclick="selectMonth('enero')" id="btn-month-enero"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#F7D615] text-[#1269A8] shadow">
+                        Enero (3 Planes)
+                    </button>
+                    <button onclick="selectMonth('febrero')" id="btn-month-febrero"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#1269A8] text-white hover:bg-[#54887D]">
+                        Febrero (4 Planes)
+                    </button>
+                    <button onclick="selectMonth('marzo')" id="btn-month-marzo"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#1269A8] text-white hover:bg-[#54887D]">
+                        Marzo (3 Planes)
+                    </button>
+                </div>
+
+                <!-- Selector de Semanas / Planes del Mes Seleccionado -->
+                <div class="flex items-center gap-2 flex-wrap" id="weeks-container">
+                    <!-- Se llena dinámicamente con JS -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL DE LA PIZARRA DIGITAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- TARJETA DE ENCABEZADO DEL PLAN ACTIVO -->
+        <section class="bg-white rounded-2xl shadow-md border-2 border-[#88B5C7] p-5 fade-in" id="plan-header-card">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#F2F5E9] pb-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="badge-plan-num" class="bg-[#1269A8] text-white text-xs font-extrabold px-3 py-1 rounded-full">Plan #1</span>
+                        <span id="badge-month-week" class="bg-[#54887D] text-white text-xs font-bold px-3 py-1 rounded-full">Enero — Semana 1</span>
+                        <span id="badge-date" class="bg-[#F2F5E9] text-[#1269A8] border border-[#88B5C7] text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-clock mr-1"></i> Fecha: Semana 1 - Enero
+                        </span>
+                    </div>
+                    <h2 id="plan-topic" class="text-2xl sm:text-3xl font-extrabold text-[#1269A8]">
+                        Componentes principales de un robot
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        <strong>Curso:</strong> Programación y Robótica &bull; <strong>Grado:</strong> Primero Básico &bull; <strong>Unidad:</strong> 1 &bull; <strong>Docente:</strong> Jorge Castañeda
+                    </p>
+                </div>
+
+                <!-- Hábito Montano Destacado -->
+                <div class="bg-[#F2F5E9] border-2 border-[#A6B046] rounded-2xl p-3.5 max-w-sm">
+                    <div class="flex items-center gap-2 text-[#54887D] font-extrabold text-xs uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-seedling text-[#A6B046] text-base"></i> Hábito Montano de la Sesión
+                    </div>
+                    <p id="plan-habit-title" class="font-bold text-[#1269A8] text-sm">1. Ser proactivo</p>
+                    <p id="plan-habit-desc" class="text-xs text-slate-700 mt-0.5">Asumir la responsabilidad en el cuidado y reconocimiento de cada pieza electrónica y mecánica del kit.</p>
+                </div>
+            </div>
+
+            <!-- Grid de Elementos Pedagógicos CNB e Institucionales -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+                <!-- Competencia CNB -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-bullseye text-[#54887D]"></i> Competencia (CNB)
+                    </h3>
+                    <p id="plan-competence" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Logro de Aprendizaje -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-award text-[#A6B046]"></i> Logro Observable
+                    </h3>
+                    <p id="plan-achievement" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Competencias Clave -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-brain text-[#54887D]"></i> Competencias Clave
+                    </h3>
+                    <div id="plan-key-skills" class="flex flex-wrap gap-1 mt-1"></div>
+                </div>
+
+                <!-- Recursos de la Sesión -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-toolbox text-[#1269A8]"></i> Recursos Necesarios
+                    </h3>
+                    <p id="plan-resources" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVEGACIÓN DE LA SECUENCIA DIDÁCTICA (4 PESTAÑAS INTERACTIVAS) -->
+        <section class="bg-white rounded-2xl shadow-lg border-2 border-[#1269A8] overflow-hidden">
+            <!-- Barra de Pestañas -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 bg-[#1269A8] p-2 gap-2" role="tablist">
+                <button onclick="selectTab(1)" id="tab-btn-1"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#F7D615] text-[#1269A8] shadow-md">
+                    <span class="bg-[#1269A8] text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">I</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Introducción Motivante</div>
+                        <div class="text-[11px] opacity-85 font-semibold">~5 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(2)" id="tab-btn-2"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">II</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Trabajo Individual</div>
+                        <div class="text-[11px] opacity-85 font-semibold">20 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(3)" id="tab-btn-3"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">III</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Trabajo Cooperativo</div>
+                        <div class="text-[11px] opacity-85 font-semibold">30 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(4)" id="tab-btn-4"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">IV</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Plenaria y Cierre</div>
+                        <div class="text-[11px] opacity-85 font-semibold">15 minutos</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Temporizador Visual Rápido para Proyección en Aula -->
+            <div class="bg-[#F2F5E9] border-b border-[#88B5C7] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs font-bold text-[#54887D]">
+                    <i class="fa-solid fa-stopwatch text-[#1269A8] text-base"></i>
+                    <span>Control de Tiempo en Pizarra:</span>
+                    <span id="timer-display" class="bg-white border border-[#88B5C7] text-[#1269A8] font-mono text-sm px-3 py-0.5 rounded-lg font-extrabold">05:00</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="setTimerMinutes(5)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">5m</button>
+                    <button onclick="setTimerMinutes(20)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">20m</button>
+                    <button onclick="setTimerMinutes(30)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">30m</button>
+                    <button onclick="setTimerMinutes(15)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">15m</button>
+                    <button onclick="toggleTimer()" id="timer-toggle-btn" class="text-xs bg-[#54887D] hover:bg-[#1269A8] text-white font-bold px-3 py-1 rounded-lg cursor-pointer ml-1">
+                        <i class="fa-solid fa-play"></i> Iniciar
+                    </button>
+                    <button onclick="resetTimer()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CONTENIDO DINÁMICO DE CADA PESTAÑA -->
+            <div class="p-6 min-h-[340px]" id="tab-content-area">
+                <!-- Se renderiza dinámicamente según el plan y la pestaña seleccionada -->
+            </div>
+        </section>
+
+        <!-- EVALUACIÓN EN TRES MOMENTOS + INSTRUMENTO INTERACTIVO DE PLENARIA -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Tres Momentos de Evaluación -->
+            <div class="lg:col-span-5 bg-white rounded-2xl shadow-md border-2 border-[#54887D] p-5 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold text-[#1269A8] flex items-center gap-2 border-b-2 border-[#F2F5E9] pb-3 mb-4">
+                        <i class="fa-solid fa-clipboard-check text-[#54887D]"></i> Evaluación (Tres Momentos)
+                    </h3>
+                    <div class="space-y-3" id="three-moments-eval">
+                        <!-- Llenado dinámico -->
+                    </div>
+                </div>
+                <div class="mt-4 bg-[#F2F5E9] p-3 rounded-xl border border-[#A6B046] text-xs text-slate-700">
+                    <strong class="text-[#54887D]"><i class="fa-solid fa-circle-info"></i> Nota Pedagógica Montano:</strong> La evaluación formativa acompaña el proceso de construcción y programación sin penalizar el error inicial, fomentando la mentalidad de crecimiento.
+                </div>
+            </div>
+
+            <!-- Lista de Cotejo / Rúbrica Interactiva para Plenaria -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border-2 border-[#1269A8] p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#F2F5E9] pb-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-[#1269A8] flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-[#F7D615] bg-[#1269A8] p-1.5 rounded-lg text-sm"></i>
+                            Instrumento de Evaluación — Plenaria Grupal
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Selecciona el nivel alcanzado por el equipo expositor para calcular el puntaje en vivo.</p>
+                    </div>
+                    <div class="bg-[#1269A8] text-white px-4 py-2 rounded-xl text-center">
+                        <div class="text-[10px] uppercase tracking-wider text-[#F7D615] font-bold">Puntaje Total</div>
+                        <div class="text-xl font-extrabold" id="rubric-score">0 / 100 pts</div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-[#F2F5E9] text-[#1269A8] border-b-2 border-[#88B5C7]">
+                                <th class="p-2.5 rounded-tl-xl font-extrabold">Criterio de Evaluación (25 pts c/u)</th>
+                                <th class="p-2.5 text-center font-bold">Excelente (25)</th>
+                                <th class="p-2.5 text-center font-bold">Satisfactorio (18)</th>
+                                <th class="p-2.5 text-center rounded-tr-xl font-bold">En Proceso (10)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200" id="rubric-body">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    1. Dominio del tema y claridad en la explicación
+                                    <span class="block text-[11px] font-normal text-slate-500">Usa vocabulario técnico de robótica con seguridad.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    2. Lógica o procedimiento seguido por el equipo
+                                    <span class="block text-[11px] font-normal text-slate-500">Evidencia secuencia estructurada de ensamblaje o código.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    3. Trabajo colaborativo y equidad en la participación
+                                    <span class="block text-[11px] font-normal text-slate-500">Todos los integrantes cumplen su rol y participan.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    4. Capacidad de respuesta a preguntas de la plenaria
+                                    <span class="block text-[11px] font-normal text-slate-500">Argumenta soluciones ante fallos o dudas del aula.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+                    <span id="rubric-feedback" class="text-xs font-bold text-[#54887D]">Marca los 4 criterios para obtener la retroalimentación.</span>
+                    <button onclick="resetRubric()" class="bg-[#F2F5E9] hover:bg-[#88B5C7]/40 text-[#1269A8] font-bold text-xs px-3 py-1.5 rounded-xl border border-[#88B5C7] transition cursor-pointer">
+                        <i class="fa-solid fa-eraser mr-1"></i> Reiniciar Rúbrica
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="bg-[#1269A8] text-white/80 text-xs py-4 mt-8 border-t-4 border-[#A6B046]">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p><strong>Colegio Montano</strong> &bull; Modelo Formativo Institucional y CNB Guatemala (Área de Tecnología / Robótica)</p>
+            <p>Planificación Unidad I &bull; Prof. Jorge Castañeda</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT CON LA BASE DE DATOS DE LOS 10 PLANES Y LÓGICA INTERACTIVA -->
+    <script>
+        // Base de datos estructurada de los 10 planes (3 Enero, 4 Febrero, 3 Marzo)
+        // Basados 100% en los temas de la Unidad I: Robótica (Ensamblaje y Sensores)
+        const plansData = {
+            enero: [
+                {
+                    id: 1,
+                    weekLabel: "Semana 1",
+                    dateLabel: "Enero — Semana 1",
+                    topic: "Componentes principales de un robot",
+                    habitTitle: "1. Ser proactivo",
+                    habitDesc: "Asumir responsabilidad en el inventario, cuidado y correcta manipulación de cada pieza mecánica y electrónica del kit.",
+                    competence: "Identifica la arquitectura física y electrónica de sistemas robóticos básicos, relacionando su estructura con el funcionamiento automatizado según el CNB.",
+                    achievement: "Clasifica correctamente los componentes estructurales, actuadores, controladores y fuentes de energía en un diagrama funcional y en el kit físico.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Comunicación", "Trabajo en equipo"],
+                    resources: "Kit de robótica (mBot Ranger / similar), pizarra digital, tarjetas de componentes, cuaderno de trabajo y guía visual.",
+                    tab1: {
+                        title: "Dinámica: ¿Robot o Máquina Tradicional?",
+                        type: "Juego de Clasificación Rápida",
+                        content: "Se proyectan 5 objetos cotidianos (licuadora, aspiradora inteligente, semáforo con sensor, ventilador, brazo industrial). En 3 minutos, los estudiantes votan con pulgar arriba/abajo si es un robot y justifican qué le falta o qué tiene para percibir, procesar y actuar.",
+                        questions: [
+                            "¿Qué diferencia a un ventilador común de un robot autónomo?",
+                            "Si el robot tuviera cuerpo humano, ¿qué pieza sería su cerebro y cuáles sus músculos?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Mapa de Arquitectura Robótica (Sin Copy-Paste)",
+                        instruction: "En tu cuaderno, dibuja el esquema de un robot y clasifica los 4 bloques fundamentales: Controlador (Cerebro), Actuadores (Motores), Estructura (Chasis) y Energía. Luego resuelve los siguientes retos de diagnóstico:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Un robot enciende sus luces LED, pero sus ruedas no giran al ejecutar el programa. ¿Qué componente y conexión debes revisar primero?",
+                                a: "Orientación: Verificar el voltaje de las baterías (los motores requieren más corriente que los LED) y revisar los puertos de conexión M1/M2 entre el controlador y los motores DC."
+                            },
+                            {
+                                q: "Reto 2: ¿Por qué el microcontrolador (placa base) no puede conectarse directamente a una fuente de 24V sin regulación?",
+                                a: "Orientación: Porque la lógica digital de los microcontroladores opera generalmente a 3.3V o 5V; un voltaje superior quemaría los circuitos integrados."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Auditoría de Kit y Roles de Ingeniería",
+                        roles: [
+                            "Líder de Inventario: Verifica cantidad y estado de piezas.",
+                            "Especialista Electrónico: Identifica puertos de entrada (sensores) y salida (motores).",
+                            "Arquitecto Mecánico: Clasifica vigas, tornillos, ruedas y orugas.",
+                            "Relator: Documenta la ficha técnica del kit en una matriz comparativa."
+                        ],
+                        product: "Tabla comparativa física/digital de 8 componentes del kit indicando: Nombre técnico, Función (Entrada/Proceso/Salida) y Puerto de conexión."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cuál es la diferencia técnica entre un puerto de entrada y un puerto de salida en la placa controladora?",
+                            "¿Qué sucedería en el equipo si se pierde una pieza clave de sujeción durante el inventario?"
+                        ],
+                        interactiveTool: {
+                            name: "Trivia Relámpago: Anatomía del Robot",
+                            desc: "El docente lanza 4 pistas técnicas sobre piezas del kit; el primer equipo en levantar la pieza física correspondiente y explicar su función gana un punto."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Sondeo visual mediante juego '¿Robot o Máquina?' para detectar saberes previos.",
+                        formative: "Formativa: Lista de verificación durante el inventario en equipo y revisión de esquemas individuales.",
+                        summative: "Sumativa: Matriz de clasificación de componentes y exposición en plenaria (Rúbrica)."
+                    }
+                },
+                {
+                    id: 2,
+                    weekLabel: "Semana 2",
+                    dateLabel: "Enero — Semana 2",
+                    topic: "Diseño y ensamblaje de un robot a partir de guía",
+                    habitTitle: "2. Comenzar con un fin en mente",
+                    habitDesc: "Visualizar el prototipo terminado antes de ajustar el primer tornillo, siguiendo planos técnicos con precisión y orden.",
+                    competence: "Aplica principios básicos de mecánica y diseño estructural en el ensamblaje ordenado de prototipos robóticos siguiendo especificaciones técnicas.",
+                    achievement: "Ensambla el chasis base y el sistema de tracción de un robot siguiendo una guía técnica sin errores de alineación ni piezas sobrantes.",
+                    keySkills: ["Trabajo en equipo", "Toma de decisiones", "Flexibilidad", "Resolución de problemas"],
+                    resources: "Kit de robótica Ranger, destornilladores hexagonales, guía de ensamblaje paso a paso, bandejas organizadoras.",
+                    tab1: {
+                        title: "Reto de Ingeniería: La Torre en 3 Minutos",
+                        type: "Actividad Práctica de Precisión",
+                        content: "Cada equipo recibe 6 piezas sueltas y una imagen proyectada por 30 segundos. Deben replicar exactamente la unión mecánica sin ver de nuevo la imagen, reflexionando sobre la importancia de leer planos antes de actuar.",
+                        questions: [
+                            "¿Qué pasa si apretamos todos los tornillos al máximo antes de verificar que las piezas encajan?",
+                            "¿Por qué el orden de los pasos en un manual de ensamblaje altera el resultado final?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Lectura de Planos y Cálculo de Simetría",
+                        instruction: "Analiza la guía de ensamblaje proyectada y responde individualmente en tu cuaderno antes de tocar las herramientas:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Si la guía indica tornillos M4x8mm para fijar el soporte del motor, ¿qué ocurre si utilizas por error tornillos M4x14mm?",
+                                a: "Orientación: El tornillo sobresaldrá demasiado y puede chocar con los engranajes internos del motor o dañar la carcasa plástica."
+                            },
+                            {
+                                q: "Reto 2: ¿Cómo garantizas que las dos ruedas motrices queden perfectamente paralelas al chasis?",
+                                a: "Orientación: Contando exactamente el mismo número de agujeros guía desde el borde frontal del chasis en ambos lados antes de fijar los soportes."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Línea de Ensamblaje Colaborativo",
+                        roles: [
+                            "Ingeniero de Planos: Lee las instrucciones y verifica orientación de piezas.",
+                            "Gestor de Piezas: Entrega exactamente los tornillos y tuercas requeridos en cada paso.",
+                            "Ensamblador Principal: Ejecuta el ajuste mecánico con las herramientas.",
+                            "Control de Calidad: Revisa firmeza, simetría y libertad de giro de ejes."
+                        ],
+                        product: "Chasis base ensamblado con motores instalados y cableado ordenado, aprobado por el sello de Control de Calidad."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cuál fue el paso más complejo del ensamblaje y cómo lo resolvió su equipo?",
+                            "¿Cómo verificaron que el centro de gravedad del robot quedara equilibrado?"
+                        ],
+                        interactiveTool: {
+                            name: "Inspección Cruzada entre Equipos",
+                            desc: "Cada equipo intercambia su prototipo con el grupo vecino por 2 minutos para realizar una auditoría mecánica buscando tornillos flojos o cables tensos."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Reto visual de replicación rápida para evaluar atención al detalle espacial.",
+                        formative: "Formativa: Supervisión en estaciones de trabajo verificando el respeto a los roles y uso seguro de herramientas.",
+                        summative: "Sumativa: Prototipo ensamblado funcionalmente y defensa de decisiones técnicas en plenaria."
+                    }
+                },
+                {
+                    id: 3,
+                    weekLabel: "Semana 3",
+                    dateLabel: "Enero — Semana 3",
+                    topic: "Programación y control de movimientos del Ranger",
+                    habitTitle: "3. Poner primero lo primero",
+                    habitDesc: "Priorizar la lógica secuencial del algoritmo en papel (pseudocódigo) antes de transferir instrucciones al robot físico.",
+                    competence: "Desarrolla algoritmos secuenciales para controlar la dirección, velocidad y tiempo de desplazamiento de un robot móvil.",
+                    achievement: "Programa secuencias de movimiento (avanzar, retroceder, girar en ángulos definidos) calibrando potencia y tiempo para completar una ruta.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Creatividad", "Toma de decisiones"],
+                    resources: "Robots Ranger ensamblados, computadoras/tablets con entorno de programación por bloques (mBlock), cinta métrica y cinta adhesiva.",
+                    tab1: {
+                        title: "Dinámica: Programa al Profesor",
+                        type: "Juego de Algoritmos Humanos",
+                        content: "Los estudiantes deben dar instrucciones exactas (pasos, grados de giro) para que el docente camine desde la pizarra hasta la puerta esquivando una silla. Si dicen 'dobla', el docente gira indefinidamente hasta que especifiquen grados o tiempo.",
+                        questions: [
+                            "¿Por qué un robot no entiende la orden 'gira un poquito a la derecha'?",
+                            "¿Qué dos variables controlan la distancia que recorre un robot sin sensores?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Cálculo de Velocidad, Tiempo y Giros",
+                        instruction: "Resuelve los siguientes problemas de cinemática básica aplicados a la programación por bloques:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Si tu robot avanza 30 cm en 1 segundo a potencia 50%, ¿cuántos segundos aproximadamente necesita a la misma potencia para recorrer 1.20 metros?",
+                                a: "Orientación: 1.20 metros = 120 cm. Dividiendo 120 cm / 30 cm = 4 segundos (sujeto a leve fricción del piso)."
+                            },
+                            {
+                                q: "Reto 2: Para que el robot gire sobre su propio eje hacia la derecha, ¿qué dirección debe tomar el motor izquierdo y cuál el motor derecho?",
+                                a: "Orientación: El motor izquierdo debe girar hacia adelante (potencia positiva) y el motor derecho hacia atrás (potencia negativa) a la misma velocidad."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Desafío Pista en 'L' y Retorno",
+                        roles: [
+                            "Programador Líder: Estructura los bloques de movimiento en la interfaz.",
+                            "Calibrador de Pista: Mide distancias reales y tiempos con cronómetro.",
+                            "Operador de Pruebas: Conecta, descarga el código y supervisa el recorrido.",
+                            "Analista de Errores (Debugger): Registra desviaciones y propone ajustes de potencia."
+                        ],
+                        product: "Programa funcional ejecutado en el Ranger que recorre un trayecto en 'L' (1m frente, giro 90°, 60cm frente) deteniéndose en la zona marcada."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué dos robots con exactamente el mismo código pueden desviarse ligeramente diferente en el piso?",
+                            "¿Cómo compensaron en el código si un motor giraba más rápido que el otro?"
+                        ],
+                        interactiveTool: {
+                            name: "Simulador Virtual de Trayectorias en Pizarra",
+                            desc: "Proyección de bloques de código con errores intencionales de potencia/giro para que los equipos predigan dónde terminará el robot antes de ejecutarlo."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Dinámica 'Programa al Profesor' para evidenciar la necesidad de precisión algorítmica.",
+                        formative: "Formativa: Revisión de cuaderno con cálculos de tiempo/distancia y depuración en pista.",
+                        summative: "Sumativa: Demostración práctica del recorrido en 'L' y explicación del algoritmo en plenaria."
+                    }
+                }
+            ],
+            febrero: [
+                {
+                    id: 4,
+                    weekLabel: "Semana 1",
+                    dateLabel: "Febrero — Semana 1",
+                    topic: "Concepto y tipos de sensores en robótica",
+                    habitTitle: "4. Buscar primero entender, luego ser entendido",
+                    habitDesc: "Comprender cómo el robot 'percibe' su entorno mediante señales físicas antes de imponerle acciones automáticas.",
+                    competence: "Distingue los principios de funcionamiento de sensores digitales y analógicos, relacionándolos con los sentidos humanos y su aplicación tecnológica.",
+                    achievement: "Clasifica sensores (ultrasónico, luz, sonido, sigue-líneas) según la magnitud física que miden y el tipo de señal que envían al controlador.",
+                    keySkills: ["Pensamiento crítico", "Comunicación", "Creatividad", "Inteligencia emocional"],
+                    resources: "Sensores del kit Ranger, pizarra digital, tabla de magnitudes físicas, hojas de trabajo.",
+                    tab1: {
+                        title: "Adivina el Sentido Tecnológico",
+                        type: "Recreo Cerebral Sensorial",
+                        content: "Con los ojos vendados, un voluntario debe identificar objetos usando solo el oído o el tacto. Se conecta esta experiencia con cómo un robot sin sensores está 'ciego y sordo' ante obstáculos.",
+                        questions: [
+                            "¿Qué animal utiliza un sistema natural idéntico al sensor ultrasónico?",
+                            "¿Qué diferencia hay entre detectar 'hay luz / no hay luz' y medir 'cuánta luz hay'?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Diferenciando Señales: Digital vs. Analógica",
+                        instruction: "Elabora en tu cuaderno un cuadro sinóptico sobre los sensores del kit Ranger y resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Clasifica los siguientes valores como señal Digital o Analógica: a) Botón pulsado (1) o suelto (0). b) Intensidad de luz ambiental de 0 a 1023.",
+                                a: "Orientación: a) Es Digital (solo dos estados discretos: 0 o 1). b) Es Analógica (rango continuo de múltiples valores)."
+                            },
+                            {
+                                q: "Reto 2: Si deseas diseñar un sistema de riego automático que solo active el agua cuando la tierra esté seca, ¿qué tipo de sensor necesitas?",
+                                a: "Orientación: Un sensor de humedad de suelo (analógico o digital con umbral calibrado) que envíe una señal de entrada al controlador."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Feria de Sensores del Kit Ranger",
+                        roles: [
+                            "Investigador Técnico: Consulta las especificaciones del sensor asignado.",
+                            "Diseñador Gráfico: Dibuja el diagrama de entrada/salida del sensor.",
+                            "Probador de Lecturas: Conecta el sensor en modo en vivo para leer valores reales en pantalla.",
+                            "Vocero: Prepara una demostración de 1 minuto para la clase."
+                        ],
+                        product: "Infografía técnica de un sensor del Ranger mostrando: Magnitud física, Rango de valores en tiempo real y Aplicación industrial."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué los sensores se consideran dispositivos de ENTRADA y los motores de SALIDA?",
+                            "¿Qué factores ambientales del aula pueden alterar la lectura de un sensor de luz o de sonido?"
+                        ],
+                        interactiveTool: {
+                            name: "Pasapalabra Tecnológico: Sensores",
+                            desc: "Dinámica grupal proyectada con definiciones clave (Ej. Con la U: Sensor que mide distancia mediante ondas de sonido de alta frecuencia -> Ultrasónico)."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Actividad sensorial y analogía con los sentidos humanos.",
+                        formative: "Formativa: Lectura de valores en vivo desde el software mBlock y validación de cuadros sinópticos.",
+                        summative: "Sumativa: Infografía técnica por equipo y exposición en plenaria."
+                    }
+                },
+                {
+                    id: 5,
+                    weekLabel: "Semana 2",
+                    dateLabel: "Febrero — Semana 2",
+                    topic: "Implementación de bucles en robótica",
+                    habitTitle: "7. Afilar la sierra",
+                    habitDesc: "Optimizar el código eliminando instrucciones repetitivas innecesarias para lograr programas más limpios, eficientes y fáciles de mantener.",
+                    competence: "Utiliza estructuras de control iterativas (bucles finitos e infinitos) para optimizar algoritmos robóticos repetitivos.",
+                    achievement: "Sustituye secuencias lineales extensas por bucles 'repetir' y 'por siempre', reduciendo al menos en un 60% los bloques de código.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Creatividad", "Toma de decisiones"],
+                    resources: "Robots Ranger, computadoras con mBlock, tarjetas de retos geométricos, pizarra digital.",
+                    tab1: {
+                        title: "Reto de Optimización: El Baile en 4 Pasos",
+                        type: "Dinámica Rítmica de Repetición",
+                        content: "El docente escribe en la pizarra 16 instrucciones seguidas (aplaudir, saltar, girar, aplaudir, saltar, girar...). Los estudiantes deben reescribir toda la rutina usando solo 4 líneas mediante la palabra clave 'REPETIR 4 VECES'.",
+                        questions: [
+                            "¿Qué ventaja tiene usar un bucle si luego queremos cambiar 'saltar' por 'agacharse' en toda la rutina?",
+                            "¿Cuándo conviene usar un bucle 'por siempre' en un robot?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Refactorización de Código Lineal a Bucles",
+                        instruction: "Observa el siguiente código lineal para dibujar un cuadrado y transfórmalo en tu cuaderno usando bucles:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Un código tiene 8 bloques alternando 'Avanzar 1s' y 'Girar 90° derecha'. ¿Cómo se expresa con un bucle y qué figura traza?",
+                                a: "Orientación: Se usa el bloque [Repetir 4 veces] con [Avanzar 1s] y [Girar 90° derecha] dentro. Traza un cuadrado perfecto."
+                            },
+                            {
+                                q: "Reto 2: Si cambias el bucle a [Repetir 3 veces] y el ángulo de giro a 120°, ¿qué figura geométrica recorrerá el robot?",
+                                a: "Orientación: Un triángulo equilátero (ya que la suma de ángulos externos de cualquier polígono cerrado es 360°; 360° / 3 = 120°)."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Patrullaje Geométrico Autónomo",
+                        roles: [
+                            "Matemático de Trayectoria: Calcula ángulos externos e iteraciones.",
+                            "Programador de Bucles: Implementa bucles finitos e infinitos en mBlock.",
+                            "Tester de Precisión: Verifica el cierre de la figura en el suelo.",
+                            "Documentador: Compara el antes (código largo) y después (código optimizado)."
+                        ],
+                        product: "Programa optimizado donde el Ranger traza un polígono regular (cuadrado o hexágono) y luego entra en un bucle infinito de patrullaje."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cuál es la diferencia fundamental entre un bucle 'Repetir X veces' y un bucle 'Por siempre'?",
+                            "¿Qué ocurre si colocamos una instrucción después de un bucle 'Por siempre'?"
+                        ],
+                        interactiveTool: {
+                            name: "Simulador de Polígonos en Pizarra",
+                            desc: "Juego interactivo donde los equipos ajustan el número de repeticiones y grados de giro para cerrar figuras geométricas sin salirse de la pista."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Dinámica 'El Baile en 4 Pasos' para introducir el concepto de iteración.",
+                        formative: "Formativa: Revisión del cálculo de ángulos externos y reducción de bloques en el entorno.",
+                        summative: "Sumativa: Ejecución de trayectoria poligonal con bucles y sustentación en plenaria."
+                    }
+                },
+                {
+                    id: 6,
+                    weekLabel: "Semana 3",
+                    dateLabel: "Febrero — Semana 3",
+                    topic: "Programación de luces de colores y luces mágicas",
+                    habitTitle: "6. Sinergizar",
+                    habitDesc: "Combinar la lógica de programación con el diseño visual creativo para comunicar estados del robot mediante señales luminosas.",
+                    competence: "Programa actuadores visuales (matriz LED / anillo RGB) integrando teoría del color y bucles para comunicar estados operativos de un sistema robótico.",
+                    achievement: "Configura combinaciones de color RGB y animaciones secuenciales ('luces mágicas') sincronizadas con los movimientos del robot.",
+                    keySkills: ["Creatividad", "Comunicación", "Trabajo en equipo", "Flexibilidad"],
+                    resources: "Robots Ranger (anillo LED RGB integrado), computadoras con mBlock, paleta de valores RGB proyectada.",
+                    tab1: {
+                        title: "Código Semáforo y Señales de Emergencia",
+                        type: "Actividad Visual Interactiva",
+                        content: "Se proyectan distintas luces de vehículos (ambulancia, direccionales, luz de freno). Los estudiantes deducen cómo las luces comunican intenciones sin necesidad de palabras.",
+                        questions: [
+                            "¿Cómo se forman todos los colores en una pantalla o LED RGB usando solo Rojo, Verde y Azul?",
+                            "¿Qué combinación de valores (0-255) produce el color amarillo o el blanco?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Mezcla Aditiva RGB en el Cuaderno",
+                        instruction: "Completa la tabla de valores RGB (0 a 255) y resuelve los ejercicios de lógica visual:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Si programas los LED del Ranger con R=255, G=0, B=255, ¿qué color observarás en el anillo?",
+                                a: "Orientación: Magenta / Morado brillante, resultado de combinar máxima intensidad de Rojo y Azul sin Verde."
+                            },
+                            {
+                                q: "Reto 2: ¿Cómo crearías un efecto de 'luz mágica' (barrido circular) en un anillo de 12 LEDs usando un bucle y una variable?",
+                                a: "Orientación: Encendiendo el LED 'i', esperando 0.1s, apagándolo e incrementando 'i' de 1 a 12 dentro de un bucle."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Diseño de Sistema de Señalización Inteligente",
+                        roles: [
+                            "Diseñador RGB: Define paletas de colores según el estado del robot.",
+                            "Programador de Animaciones: Codifica secuencias de luces mágicas con bucles.",
+                            "Sincronizador: Integra luces direccionales con giros y luz roja con frenado.",
+                            "Presentador: Explica el código de colores creado por el equipo."
+                        ],
+                        product: "Rutina de 'Robot Vehículo Inteligente' que enciende luces blancas al avanzar, intermitentes amarillas al girar, rojas al detenerse y un show de luces mágicas al finalizar."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué es indispensable agregar un pequeño bloque de 'esperar (0.1s)' dentro de una animación de luces mágicas?",
+                            "¿Qué aplicaciones reales tiene la señalización LED en la robótica industrial o médica?"
+                        ],
+                        interactiveTool: {
+                            name: "Mezclador RGB en Vivo",
+                            desc: "Dinámica rápida en pizarra donde el docente dice un color institucional (ej. Azul Montano o Amarillo) y los equipos dictan los valores aproximados de R, G y B."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Interpretación de señales luminosas cotidianas y conocimientos previos de color luz.",
+                        formative: "Formativa: Verificación de mezclas RGB y sincronización entre movimiento y encendido de LEDs.",
+                        summative: "Sumativa: Demostración del sistema de señalización y luces mágicas en plenaria."
+                    }
+                },
+                {
+                    id: 7,
+                    weekLabel: "Semana 4",
+                    dateLabel: "Febrero — Semana 4",
+                    topic: "Condicionantes y uso de sensores de sonido",
+                    habitTitle: "5. Pensar ganar-ganar",
+                    habitDesc: "Mantener un ambiente de aula respetuoso y regulado en volumen para que todos los equipos puedan calibrar sus sensores acústicos con éxito.",
+                    competence: "Implementa estructuras condicionales (Si-Entonces / Si-No) vinculadas a sensores de sonido para generar respuestas reactivas en el robot.",
+                    achievement: "Programa un robot capaz de iniciar, detenerse o cambiar de comportamiento al detectar un umbral de sonido calibrado.",
+                    keySkills: ["Inteligencia emocional", "Pensamiento crítico", "Resolución de problemas", "Trabajo en equipo"],
+                    resources: "Robots Ranger con sensor de sonido, computadoras con mBlock, medidor de nivel acústico en pantalla.",
+                    tab1: {
+                        title: "Dinámica: Estatuas Musicales Algorítmicas",
+                        type: "Juego de Condicionales en Acción",
+                        content: "El docente explica una regla condicional: 'SI escuchas una palmada, ENTONCES avanza; SI NO, quédate congelado'. Se prueba con diferentes intensidades de sonido para introducir el concepto de umbral.",
+                        questions: [
+                            "¿Qué pasa si el robot se activa con cualquier susurro del salón?",
+                            "¿Cómo podemos decirle al robot que ignore el ruido de fondo y solo reaccione a un aplauso fuerte?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Lógica Condicional y Calibración de Umbrales",
+                        instruction: "Analiza las siguientes situaciones de programación condicional y responde en tu cuaderno:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Si el ruido ambiente del aula marca un valor de 35 en el sensor y un aplauso marca 85, ¿qué condición matemática debes programar?",
+                                a: "Orientación: [Si (valor del sensor de sonido > 60) entonces...]. Un umbral intermedio (ej. 60) evita falsos positivos por ruido ambiental."
+                            },
+                            {
+                                q: "Reto 2: ¿Por qué el bloque condicional 'Si... entonces' debe colocarse dentro de un bucle 'Por siempre'?",
+                                a: "Orientación: Porque sin el bucle 'Por siempre', el robot revisaría el sonido solo una microfracción de segundo al encenderse y luego ignoraría cualquier aplauso."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Robot Activado por Comando Acústico",
+                        roles: [
+                            "Ingeniero Acústico: Mide el ruido base del aula y define el umbral óptimo.",
+                            "Programador de Condicionales: Estructura los bloques Si-Entonces-Si No.",
+                            "Probador de Campo: Evalúa la respuesta del robot a distintas distancias.",
+                            "Moderador de Silencio: Coordina con los equipos vecinos el momento de prueba."
+                        ],
+                        product: "Prototipo Ranger programado para permanecer en espera (luz azul) hasta escuchar un aplauso fuerte (> umbral), momento en el cual avanza 2 segundos con luz verde."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué diferencia hay entre usar 'Si... entonces' y 'Si... entonces... si no'?",
+                            "¿Cómo influyó el comportamiento y volumen del aula en la precisión de sus pruebas?"
+                        ],
+                        interactiveTool: {
+                            name: "Detector de Umbral en Vivo",
+                            desc: "Prueba sincronizada donde todos los equipos ponen sus robots en modo escucha y al unísono dan una sola palmada para verificar la reacción simultánea."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Juego 'Estatuas Algorítmicas' para comprender la estructura Si-Entonces.",
+                        formative: "Formativa: Revisión de la lectura de umbral acústico y correcta anidación dentro de bucles.",
+                        summative: "Sumativa: Prueba de activación sonora y explicación de condicionales en plenaria."
+                    }
+                }
+            ],
+            marzo: [
+                {
+                    id: 8,
+                    weekLabel: "Semana 1",
+                    dateLabel: "Marzo — Semana 1",
+                    topic: "Uso del sensor ultrasónico para navegación",
+                    habitTitle: "1. Ser proactivo",
+                    habitDesc: "Anticiparse a posibles colisiones programando mecanismos de evasión autónoma antes de que el prototipo impacte.",
+                    competence: "Diseña algoritmos de navegación autónoma utilizando el sensor ultrasónico y estructuras condicionales para detectar y evadir obstáculos.",
+                    achievement: "Programa un robot que mide distancias en centímetros y ejecuta maniobras de evasión automática sin chocar contra barreras.",
+                    keySkills: ["Resolución de problemas", "Pensamiento crítico", "Toma de decisiones", "Flexibilidad"],
+                    resources: "Robots Ranger con sensor ultrasónico frontal, computadoras con mBlock, cajas/obstáculos para laberinto.",
+                    tab1: {
+                        title: "Ecolocalización: El Secreto de los Murciélagos",
+                        type: "Situación Problema",
+                        content: "Se muestra un diagrama de cómo una onda sonora viaja, rebota en una pared y regresa al receptor. Se plantea: si el sonido viaja a 343 m/s, ¿cómo sabe el sensor a cuántos centímetros está la pared?",
+                        questions: [
+                            "¿Por qué el sensor ultrasónico tiene dos 'ojos' (uno con una T y otro con una R)?",
+                            "¿Qué pasa si el obstáculo frente al sensor es muy delgado o está en un ángulo muy inclinado?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Algoritmo de Evasión Autónoma",
+                        instruction: "Diseña el diagrama de flujo en tu cuaderno para un robot que navega solo y resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Si el robot avanza a alta velocidad (potencia 80%) y la condición es [distancia < 10 cm], ¿por qué podría alcanzar a rozar la pared?",
+                                a: "Orientación: Por la inercia del movimiento; a mayor velocidad se debe aumentar la distancia de detección (ej. < 20 cm) para darle tiempo de frenar y girar."
+                            },
+                            {
+                                q: "Reto 2: Escribe la lógica completa usando 'Si... entonces... si no' para que el robot avance cuando el camino esté libre y gire cuando haya obstáculo.",
+                                a: "Orientación: Por siempre -> Si (distancia ultrasónico < 20 cm) entonces [Detener, Retroceder 0.5s, Girar derecha 0.6s] Si no [Avanzar potencia 50%]."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Navegación Autónoma en Pista con Obstáculos",
+                        roles: [
+                            "Arquitecto de Navegación: Define distancias seguras y ángulos de evasión.",
+                            "Programador Ultrasónico: Codifica la lectura de distancia y toma de decisiones.",
+                            "Diseñador de Pista: Coloca obstáculos estratégicos respetando dimensiones.",
+                            "Analista de Telemetría: Observa puntos ciegos y ajusta el código."
+                        ],
+                        product: "Robot Ranger navegando de forma 100% autónoma durante 30 segundos en un recinto cerrado con obstáculos sin colisionar."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué significa la 'T' (Transmitter) y la 'R' (Receiver) en el módulo ultrasónico?",
+                            "¿Qué mejora harían al código si el robot queda atrapado en una esquina?"
+                        ],
+                        interactiveTool: {
+                            name: "Simulador de Radar Ultrasónico",
+                            desc: "Reto de precisión donde los equipos colocan una mano a una distancia secreta y el robot debe encender luz verde si está lejos (>25cm), amarilla si está cerca (10-25cm) y roja si está en peligro (<10cm)."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Preguntas exploratorias sobre ecolocalización y funcionamiento de emisión/recepción.",
+                        formative: "Formativa: Revisión de diagramas de flujo y ajuste de umbrales de distancia en pista.",
+                        summative: "Sumativa: Navegación autónoma libre de colisiones y argumentación en plenaria."
+                    }
+                },
+                {
+                    id: 9,
+                    weekLabel: "Semana 2",
+                    dateLabel: "Marzo — Semana 2",
+                    topic: "Programación para seguimiento de fuente de luz y desplazamientos sigilosos",
+                    habitTitle: "3. Poner primero lo primero",
+                    habitDesc: "Regular la potencia y velocidad de los motores con disciplina técnica para lograr desplazamientos controlados, suaves y precisos.",
+                    competence: "Integra sensores de intensidad lumínica y modulación de potencia motriz para programar comportamientos fototrópicos y desplazamientos sigilosos.",
+                    achievement: "Programa un robot capaz de orientarse hacia una fuente de luz modulando su velocidad (movimientos sigilosos) sin movimientos bruscos.",
+                    keySkills: ["Creatividad", "Pensamiento crítico", "Resolución de problemas", "Inteligencia emocional"],
+                    resources: "Robots Ranger (sensores de luz integrados en la placa Me Auriga), linternas o luz de celular, computadoras con mBlock.",
+                    tab1: {
+                        title: "Fototropismo: Como los Girasoles",
+                        type: "Conexión con la Naturaleza",
+                        content: "Se observa cómo los girasoles o las polillas buscan la luz. Se pregunta a los estudiantes: si nuestro robot tiene dos sensores de luz (uno a la izquierda y otro a la derecha), ¿cómo sabe hacia dónde girar?",
+                        questions: [
+                            "Si el sensor izquierdo lee 700 y el derecho lee 300, ¿hacia qué lado está la linterna?",
+                            "¿Qué pasaría en un 'movimiento sigiloso' si usamos potencia 100% en lugar de potencia 25%?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Comparación de Sensores y Control de Potencia",
+                        instruction: "Analiza la lógica de comparación entre dos sensores de luz y el control suave de motores:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Escribe la condición lógica para que el robot gire a la izquierda solo cuando la luz a la izquierda sea significativamente mayor que a la derecha.",
+                                a: "Orientación: [Si (Sensor Luz Izq > Sensor Luz Der + 50) entonces Girar a la izquierda a potencia baja (25%)]. Sumar 50 evita vibraciones por pequeñas variaciones."
+                            },
+                            {
+                                q: "Reto 2: ¿Por qué algunos motores DC no logran mover el robot si les pones una potencia demasiado baja (ej. 5% o 10%)?",
+                                a: "Orientación: Porque no superan la fricción estática inicial de los engranajes y orugas; existe un umbral mínimo de potencia (usualmente ~20-25%) para iniciar el movimiento sigiloso."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Misión Sigilosa: Seguidor de Haz de Luz",
+                        roles: [
+                            "Calibrador Óptico: Mide valores de luz ambiental vs. luz de linterna.",
+                            "Ingeniero de Tracción Suave: Determina la potencia mínima para movimiento sigiloso.",
+                            "Programador Fototrópico: Codifica la comparación izquierda/derecha y avance.",
+                            "Guía de Luz: Dirige el haz de linterna durante la demostración."
+                        ],
+                        product: "Robot Ranger que persigue suavemente el haz de una linterna en desplazamiento sigiloso y se detiene cuando la luz se apaga."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cómo resolvieron el problema de que el robot no avanzara cuando la potencia era muy baja?",
+                            "¿Qué aplicaciones reales tiene un robot seguidor de luz (ej. paneles solares inteligentes)?"
+                        ],
+                        interactiveTool: {
+                            name: "Carrera Lenta (Sigilosa)",
+                            desc: "Competencia inversa: gana el equipo cuyo robot recorra 50 cm siguiendo una luz en el MAYOR tiempo posible sin detenerse por completo."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Analogía biológica del fototropismo y predicción de lecturas de dos sensores.",
+                        formative: "Formativa: Ajuste de zona muerta (+50) entre sensores y calibración de potencia mínima.",
+                        summative: "Sumativa: Seguimiento fluido de fuente de luz y explicación del control de potencia en plenaria."
+                    }
+                },
+                {
+                    id: 10,
+                    weekLabel: "Semana 3",
+                    dateLabel: "Marzo — Semana 3",
+                    topic: "Sensor de línea, seguimiento de trayectoria y configuración de línea de meta",
+                    habitTitle: "6. Sinergizar",
+                    habitDesc: "Integrar todos los conocimientos de la Unidad I en un reto final colaborativo donde cada integrante aporta su fortaleza al equipo.",
+                    competence: "Integra sensores infrarrojos sigue-líneas, estructuras condicionales y contadores para ejecutar recorridos autónomos con detección de meta.",
+                    achievement: "Programa un robot seguidor de línea que completa un circuito cerrado y reconoce una marca de meta para detenerse y celebrar.",
+                    keySkills: ["Trabajo en equipo", "Resolución de problemas", "Pensamiento crítico", "Toma de decisiones", "Creatividad"],
+                    resources: "Robots Ranger con sensor sigue-líneas (infrarrojo doble), pista con línea negra sobre fondo blanco y marca de meta, computadoras con mBlock.",
+                    tab1: {
+                        title: "¿Cómo Ve el Suelo un Sensor Infrarrojo?",
+                        type: "Experimento de Reflexión de Luz",
+                        content: "Se explica cómo la luz infrarroja rebota en superficies blancas (valor alto) y es absorbida por el color negro (valor bajo). Se presentan los 4 estados posibles del sensor doble (0, 1, 2, 3).",
+                        questions: [
+                            "Si ambos sensores (izquierdo y derecho) están sobre la línea negra (estado 0), ¿qué debe hacer el robot?",
+                            "Si el sensor izquierdo se sale hacia lo blanco y el derecho sigue en negro, ¿hacia qué lado se desvió el robot y cómo debe corregir?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Tabla de Verdad del Seguidor de Línea y Meta",
+                        instruction: "Completa la tabla de decisión lógica en tu cuaderno para los 4 estados del sensor sigue-líneas:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En el sensor sigue-líneas de mBlock: 0 = ambos en negro, 1 = izq en negro / der en blanco, 2 = izq en blanco / der en negro, 3 = ambos en blanco. ¿Qué acción corresponde a cada número?",
+                                a: "Orientación: 0 -> Avanzar recto; 1 -> Girar suave a la izquierda; 2 -> Girar suave a la derecha; 3 -> Retroceder o buscar línea."
+                            },
+                            {
+                                q: "Reto 2: Si colocamos una barra negra transversal perpendicular al final del circuito como 'Línea de Meta', ¿cómo la diferencia el robot de una curva normal?",
+                                a: "Orientación: Mediante una variable contador o temporizador: tras haber recorrido el circuito (ej. > 10 segundos), si detecta una marca especial o doble cruce, ejecuta 'Detener motores' y enciende luces de victoria."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Gran Reto Integrador Unidad I: Circuito con Meta",
+                        roles: [
+                            "Ingeniero de Sensores IR: Verifica altura del sensor sigue-líneas (1-2 cm del suelo).",
+                            "Programador de Trayectoria: Codifica los 4 estados de corrección de rumbo.",
+                            "Especialista de Meta: Programa la detección de línea de meta y rutina LED de cierre.",
+                            "Capitán de Equipo: Coordina pruebas cronometradas y presentación final."
+                        ],
+                        product: "Robot Ranger completando el circuito de línea negra de forma autónoma y deteniéndose exactamente sobre la línea de meta con señal luminosa."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué la altura a la que se monta el sensor sigue-líneas afecta su lectura?",
+                            "¿Qué aprendizajes de ensamblaje, bucles y sensores de toda la Unidad I aplicaron hoy?"
+                        ],
+                        interactiveTool: {
+                            name: "Torneo Final de Unidad I: Desafío Montano",
+                            desc: "Demostración oficial en pista donde cada equipo presenta su robot, ejecuta el recorrido hasta la línea de meta y recibe retroalimentación con la rúbrica."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Deducción de los 4 estados binarios del sensor infrarrojo sobre blanco y negro.",
+                        formative: "Formativa: Calibración de altura del sensor IR y depuración de oscilaciones en curvas.",
+                        summative: "Sumativa: Evaluación integral de cierre de Unidad I (recorrido hasta meta + defensa en plenaria)."
+                    }
+                }
+            ]
+        };
+
+        // Estado actual de la pizarra
+        let currentMonth = 'enero';
+        let currentPlanIndex = 0; // Índice dentro del mes seleccionado
+        let currentTab = 1;
+
+        // Variables del temporizador
+        let timerSeconds = 300;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        // Inicialización al cargar la página
+        window.onload = function() {
+            selectMonth('enero');
+        };
+
+        // Función de Pantalla Completa para proyección en aula
+        function toggleFullScreen() {
+            const docEl = document.documentElement;
+            const icon = document.getElementById('fullscreen-icon');
+            const text = document.getElementById('fullscreen-text');
+
+            if (!document.fullscreenElement) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen().catch(err => {
+                        showToast("El navegador bloqueó pantalla completa automática; usa F11 si estás en ventana embebida.");
+                    });
+                }
+                icon.classList.replace('fa-expand', 'fa-compress');
+                text.textContent = "Salir Pantalla Completa";
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+                icon.classList.replace('fa-compress', 'fa-expand');
+                text.textContent = "Pantalla Completa";
+            }
+        }
+
+        // Escuchar cambios de fullscreen con tecla ESC
+        document.addEventListener('fullscreenchange', () => {
+            const icon = document.getElementById('fullscreen-icon');
+            const text = document.getElementById('fullscreen-text');
+            if (!document.fullscreenElement) {
+                icon.classList.replace('fa-compress', 'fa-expand');
+                text.textContent = "Pantalla Completa";
+            }
+        });
+
+        // Seleccionar Mes (Enero, Febrero, Marzo)
+        function selectMonth(month) {
+            currentMonth = month;
+            currentPlanIndex = 0;
+
+            // Actualizar estilos de botones de mes
+            document.querySelectorAll('.month-btn').forEach(btn => {
+                btn.classList.remove('bg-[#F7D615]', 'text-[#1269A8]', 'shadow');
+                btn.classList.add('bg-[#1269A8]', 'text-white');
+            });
+            const activeMonthBtn = document.getElementById(`btn-month-${month}`);
+            activeMonthBtn.classList.remove('bg-[#1269A8]', 'text-white');
+            activeMonthBtn.classList.add('bg-[#F7D615]', 'text-[#1269A8]', 'shadow');
+
+            // Renderizar botones de semanas correspondientes al mes
+            renderWeekButtons();
+            loadPlan(0);
+        }
+
+        // Renderizar menú de semanas dentro del mes activo
+        function renderWeekButtons() {
+            const container = document.getElementById('weeks-container');
+            const monthPlans = plansData[currentMonth];
+            
+            let html = `<span class="text-xs font-bold uppercase tracking-wider text-[#88B5C7] mr-1 flex items-center gap-1">
+                            <i class="fa-solid fa-layer-group"></i> Semana:
+                        </span>`;
+
+            monthPlans.forEach((plan, idx) => {
+                const isActive = idx === currentPlanIndex;
+                const activeClasses = isActive 
+                    ? 'bg-[#A6B046] text-white border-2 border-[#F7D615] shadow-md' 
+                    : 'bg-[#1269A8]/80 text-white hover:bg-[#54887D] border border-[#88B5C7]/40';
+                
+                html += `
+                    <button onclick="loadPlan(${idx})" 
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${activeClasses}">
+                        <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px]">Plan ${plan.id}</span>
+                        <span>${plan.weekLabel}</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Cargar toda la información del Plan seleccionado
+        function loadPlan(index) {
+            currentPlanIndex = index;
+            renderWeekButtons();
+
+            const plan = plansData[currentMonth][index];
+
+            // Actualizar Encabezado del Plan
+            document.getElementById('badge-plan-num').textContent = `Plan #${plan.id} de 10`;
+            document.getElementById('badge-month-week').textContent = `${capitalize(currentMonth)} — ${plan.weekLabel}`;
+            document.getElementById('badge-date').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> Fecha: ${plan.dateLabel}`;
+            document.getElementById('plan-topic').textContent = plan.topic;
+
+            // Hábito Montano
+            document.getElementById('plan-habit-title').textContent = plan.habitTitle;
+            document.getElementById('plan-habit-desc').textContent = plan.habitDesc;
+
+            // Elementos CNB
+            document.getElementById('plan-competence').textContent = plan.competence;
+            document.getElementById('plan-achievement').textContent = plan.achievement;
+            document.getElementById('plan-resources').textContent = plan.resources;
+
+            // Competencias Clave (Badges)
+            const skillsContainer = document.getElementById('plan-key-skills');
+            skillsContainer.innerHTML = plan.keySkills.map(skill => 
+                `<span class="bg-[#88B5C7]/30 text-[#1269A8] font-bold text-[11px] px-2 py-0.5 rounded-lg border border-[#88B5C7]">${skill}</span>`
+            ).join('');
+
+            // Evaluación en Tres Momentos
+            document.getElementById('three-moments-eval').innerHTML = `
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#F7D615]">
+                    <div class="text-xs font-extrabold text-[#1269A8] uppercase">1. Evaluación Inicial (Diagnóstica)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.initial}</p>
+                </div>
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#54887D]">
+                    <div class="text-xs font-extrabold text-[#54887D] uppercase">2. Evaluación Formativa (Proceso)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.formative}</p>
+                </div>
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#1269A8]">
+                    <div class="text-xs font-extrabold text-[#1269A8] uppercase">3. Evaluación Sumativa (Producto)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.summative}</p>
+                </div>
+            `;
+
+            // Reiniciar rúbrica al cambiar de plan y abrir Pestaña I
+            resetRubric();
+            selectTab(1);
+        }
+
+        // Seleccionar Pestaña de la Secuencia Didáctica (I, II, III, IV)
+        function selectTab(tabNum) {
+            currentTab = tabNum;
+
+            // Actualizar botones de pestañas
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const badge = btn.querySelector('span');
+                if (i === tabNum) {
+                    btn.classList.remove('bg-[#0e5285]', 'text-white', 'hover:bg-[#54887D]');
+                    btn.classList.add('bg-[#F7D615]', 'text-[#1269A8]', 'shadow-md');
+                    badge.classList.remove('bg-white/20', 'text-white');
+                    badge.classList.add('bg-[#1269A8]', 'text-white');
+                } else {
+                    btn.classList.remove('bg-[#F7D615]', 'text-[#1269A8]', 'shadow-md');
+                    btn.classList.add('bg-[#0e5285]', 'text-white', 'hover:bg-[#54887D]');
+                    badge.classList.remove('bg-[#1269A8]', 'text-white');
+                    badge.classList.add('bg-white/20', 'text-white');
+                }
+            }
+
+            // Ajustar tiempo sugerido en el temporizador según la pestaña
+            const defaultTimes = { 1: 5, 2: 20, 3: 30, 4: 15 };
+            setTimerMinutes(defaultTimes[tabNum]);
+
+            // Renderizar contenido de la pestaña
+            const plan = plansData[currentMonth][currentPlanIndex];
+            const area = document.getElementById('tab-content-area');
+            area.classList.remove('fade-in');
+            void area.offsetWidth; // Forzar reflow para animación
+            area.classList.add('fade-in');
+
+            if (tabNum === 1) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#F7D615] text-[#1269A8] text-xs font-extrabold px-3 py-1 rounded-full uppercase">${plan.tab1.type}</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab1.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: ~5 minutos
+                            </span>
+                        </div>
+                        <div class="bg-[#F2F5E9] p-5 rounded-2xl border-2 border-[#88B5C7] text-slate-800 text-base leading-relaxed">
+                            ${plan.tab1.content}
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-2 border-[#A6B046]">
+                            <h4 class="font-extrabold text-sm text-[#54887D] uppercase mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-comments"></i> Preguntas Exploratorias para Activar Conocimientos:
+                            </h4>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                                ${plan.tab1.questions.map(q => `<li class="font-medium">${q}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 2) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#54887D] text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Producción Propia &bull; Sin Copy-Paste</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab2.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 20 minutos
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-700 bg-[#F2F5E9] p-4 rounded-xl border border-[#88B5C7] font-medium">
+                            <i class="fa-solid fa-pen-to-square text-[#1269A8] mr-1"></i> ${plan.tab2.instruction}
+                        </p>
+                        <div class="space-y-4">
+                            ${plan.tab2.challenges.map((item, i) => `
+                                <div class="bg-white border-2 border-[#88B5C7] rounded-2xl p-4 shadow-sm">
+                                    <p class="font-bold text-[#1269A8] text-sm sm:text-base mb-3">${item.q}</p>
+                                    <button onclick="toggleSolution('sol-${i}')" 
+                                            class="bg-[#1269A8] hover:bg-[#54887D] text-white text-xs font-bold px-4 py-2 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-eye"></i> Mostrar / Ocultar Orientación de Autoevaluación
+                                    </button>
+                                    <div id="sol-${i}" class="hidden mt-3 bg-[#F2F5E9] border-l-4 border-[#A6B046] p-3.5 rounded-r-xl text-xs sm:text-sm text-slate-800 fade-in">
+                                        <strong class="text-[#54887D]"><i class="fa-solid fa-lightbulb text-[#A6B046] mr-1"></i> Guía de Verificación:</strong> ${item.a}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 3) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#A6B046] text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Aprendizaje Cooperativo por Roles</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab3.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 30 minutos
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-[#F2F5E9] p-4 rounded-2xl border-2 border-[#88B5C7]">
+                                <h4 class="font-extrabold text-sm text-[#1269A8] uppercase mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-users-gear text-[#54887D]"></i> Asignación de Roles en el Equipo:
+                                </h4>
+                                <ul class="space-y-2 text-xs sm:text-sm text-slate-800">
+                                    ${plan.tab3.roles.map(r => `
+                                        <li class="bg-white p-2.5 rounded-xl border border-[#88B5C7]/50 flex items-start gap-2">
+                                            <i class="fa-solid fa-check-circle text-[#A6B046] mt-0.5"></i>
+                                            <span>${r}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border-2 border-[#54887D] flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-extrabold text-sm text-[#54887D] uppercase mb-2 flex items-center gap-2">
+                                        <i class="fa-solid fa-trophy text-[#F7D615] bg-[#1269A8] p-1 rounded"></i> Producto Concreto Esperado:
+                                    </h4>
+                                    <p class="text-sm sm:text-base text-slate-800 font-semibold leading-relaxed mt-2">
+                                        ${plan.tab3.product}
+                                    </p>
+                                </div>
+                                <div class="mt-4 bg-[#F2F5E9] p-3 rounded-xl text-xs text-[#1269A8] font-semibold">
+                                    <i class="fa-solid fa-handshake mr-1"></i> Recuerda aplicar el Hábito Montano: <em>Sinergizar</em> y <em>Pensar ganar-ganar</em> durante las pruebas.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 4) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#1269A8] text-[#F7D615] text-xs font-extrabold px-3 py-1 rounded-full uppercase">Socialización y Síntesis</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">Plenaria de Rutas de Solución y Cierre</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 15 minutos
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-[#F2F5E9] p-4 rounded-2xl border-2 border-[#1269A8]">
+                                <h4 class="font-extrabold text-sm text-[#1269A8] uppercase mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-microphone-lines"></i> Preguntas Dirigidas de Verificación:
+                                </h4>
+                                <p class="text-xs text-slate-600 mb-3">Cada equipo expone brevemente su ruta de solución y responde:</p>
+                                <ul class="space-y-2 text-sm text-slate-800 list-disc pl-5">
+                                    ${plan.tab4.plenaryQuestions.map(pq => `<li class="font-semibold">${pq}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="bg-gradient-to-br from-[#1269A8] to-[#54887D] text-white p-5 rounded-2xl shadow-md flex flex-col justify-between">
+                                <div>
+                                    <span class="bg-[#F7D615] text-[#1269A8] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+                                        <i class="fa-solid fa-gamepad mr-1"></i> Dinámica / Simulador de Cierre
+                                    </span>
+                                    <h4 class="text-lg font-extrabold mt-2 text-[#F7D615]">${plan.tab4.interactiveTool.name}</h4>
+                                    <p class="text-sm text-white/95 mt-2 leading-relaxed">${plan.tab4.interactiveTool.desc}</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-white/20 text-xs text-[#F2F5E9] flex items-center justify-between">
+                                    <span>Evalúa al equipo expositor en la rúbrica inferior</span>
+                                    <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Acordeón para soluciones ocultas en Pestaña II
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        // Lógica del Temporizador de Aula
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function setTimerMinutes(mins) {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerSeconds = mins * 60;
+            updateTimerDisplay();
+            const btn = document.getElementById('timer-toggle-btn');
+            btn.innerHTML = `<i class="fa-solid fa-play"></i> Iniciar`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btn.innerHTML = `<i class="fa-solid fa-play"></i> Continuar`;
+            } else {
+                isTimerRunning = true;
+                btn.innerHTML = `<i class="fa-solid fa-pause"></i> Pausar`;
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        btn.innerHTML = `<i class="fa-solid fa-check"></i> Tiempo`;
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            const defaultTimes = { 1: 5, 2: 20, 3: 30, 4: 15 };
+            setTimerMinutes(defaultTimes[currentTab] || 5);
+        }
+
+        // Cálculo interactivo de la Rúbrica de Plenaria
+        function calculateRubric() {
+            let total = 0;
+            let answered = 0;
+            for (let i = 1; i <= 4; i++) {
+                const selected = document.querySelector(`input[name="crit${i}"]:checked`);
+                if (selected) {
+                    total += parseInt(selected.value, 10);
+                    answered++;
+                }
+            }
+            document.getElementById('rubric-score').textContent = `${total} / 100 pts`;
+
+            const fb = document.getElementById('rubric-feedback');
+            if (answered < 4) {
+                fb.textContent = `Faltan ${4 - answered} criterio(s) por evaluar.`;
+                fb.className = "text-xs font-bold text-[#54887D]";
+            } else {
+                if (total >= 85) {
+                    fb.textContent = "¡Desempeño Sobresaliente! Dominio técnico y trabajo sinérgico ejemplar.";
+                    fb.className = "text-xs font-extrabold text-[#1269A8]";
+                } else if (total >= 65) {
+                    fb.textContent = "Buen desempeño. Se recomienda reforzar la argumentación técnica en plenaria.";
+                    fb.className = "text-xs font-extrabold text-[#54887D]";
+                } else {
+                    fb.textContent = "En desarrollo. Acompañar al equipo en la revisión de lógica y roles.";
+                    fb.className = "text-xs font-extrabold text-amber-700";
+                }
+            }
+        }
+
+        function resetRubric() {
+            document.querySelectorAll('#rubric-body input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('rubric-score').textContent = "0 / 100 pts";
+            const fb = document.getElementById('rubric-feedback');
+            fb.textContent = "Marca los 4 criterios para obtener la retroalimentación.";
+            fb.className = "text-xs font-bold text-[#54887D]";
+        }
+
+        function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        // Notificación visual no intrusiva (sin alert)
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 right-5 bg-[#1269A8] text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border-2 border-[#F7D615] z-50 fade-in";
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+    </script>
+</body>
+</html>

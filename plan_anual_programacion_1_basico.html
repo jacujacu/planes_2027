@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Anual 2027 - Programación (1° Básico) | Colegio Montano</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+        /* Regla institucional: Todo énfasis o subtítulo en cursiva */
+        .enfasis-cm {
+            font-style: italic;
+        }
+        /* Barra de desplazamiento personalizada para pestañas en dispositivos móviles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animación suave para cambio de pestañas */
+        .tab-panel {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Contenedor Principal de la Pizarra Digital (Objetivo de Pantalla Completa) -->
+    <div id="pizarra-dashboard" class="flex-1 flex flex-col bg-[#FFFFFF] shadow-xl overflow-hidden">
+        
+        <!-- BARRA SUPERIOR INSTITUCIONAL (#1F3C88) -->
+        <header class="bg-[#1F3C88] text-[#FFFFFF] px-4 py-4 md:px-8 md:py-5 shadow-md">
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- Izquierda: Logo Oficial y Datos Identificadores -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-6">
+                    <!-- Logo Institucional Blanco -->
+                    <div class="flex-shrink-0 bg-[#1F3C88] p-1 rounded-lg flex items-center">
+                        <img 
+                            src="https://admisiones.colegiomontano.edu.gt/assets/img/logo-cm-blanco.webp" 
+                            alt="Logo Colegio Montano" 
+                            style="max-height: 50px; width: auto;"
+                            onerror="this.onerror=null; this.src='https://placehold.co/180x50/1F3C88/FFFFFF?text=COLEGIO+MONTANO';"
+                        >
+                    </div>
+
+                    <!-- Separador vertical en pantallas medianas/grandes -->
+                    <div class="hidden sm:block h-12 w-px bg-[#3F72AF]"></div>
+
+                    <!-- Encabezado con Datos del Docente y Curso -->
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                                Plan Anual Institucional
+                            </span>
+                            <span class="text-blue-200 text-sm enfasis-cm">
+                                Ciclo Escolar 2027
+                            </span>
+                        </div>
+                        <h1 class="text-xl md:text-2xl font-bold tracking-tight mt-1">
+                            Programación
+                        </h1>
+                        <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-blue-100 mt-1">
+                            <p><span class="enfasis-cm text-[#F2C94C]">Grado:</span> Primero Básico</p>
+                            <p><span class="enfasis-cm text-[#F2C94C]">Docente:</span> Prof. Jorge Castañeda</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Derecha: Botón de Pantalla Completa (#F2C94C) -->
+                <div class="flex items-center justify-end">
+                    <button 
+                        id="btn-fullscreen"
+                        onclick="togglePantallaCompleta()"
+                        class="bg-[#F2C94C] hover:bg-yellow-400 active:scale-95 text-[#1F3C88] font-bold px-4 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2 text-sm md:text-base cursor-pointer"
+                        title="Ampliar pizarra para proyección en aula"
+                    >
+                        <span>🖥️</span>
+                        <span id="fullscreen-text">Pantalla Completa</span>
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN HORIZONTAL POR PESTAÑAS -->
+        <nav class="bg-[#1F3C88] border-t border-[#3F72AF] px-2 md:px-8 pt-2">
+            <div class="max-w-7xl mx-auto flex overflow-x-auto no-scrollbar gap-1.5" role="tablist">
+                <button onclick="cambiarPestana('tab-1', this)" class="tab-btn active-tab bg-[#F2C94C] text-[#1F3C88] font-bold px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    I) Descriptor
+                </button>
+                <button onclick="cambiarPestana('tab-2', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    II) Objetivos
+                </button>
+                <button onclick="cambiarPestana('tab-3', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    III) Competencias
+                </button>
+                <button onclick="cambiarPestana('tab-4', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    IV) Indicadores
+                </button>
+                <button onclick="cambiarPestana('tab-5', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    V) Métodos
+                </button>
+                <button onclick="cambiarPestana('tab-6', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    VI) Bibliografía
+                </button>
+                <button onclick="cambiarPestana('tab-7', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    VII) Contenidos
+                </button>
+            </div>
+        </nav>
+
+        <!-- ÁREA DE CONTENIDO DE LA PIZARRA DIGITAL (#FFFFFF) -->
+        <main class="flex-1 bg-[#FFFFFF] p-4 md:p-8 overflow-y-auto">
+            <div class="max-w-7xl mx-auto">
+
+                <!-- PESTAÑA I: DESCRIPTOR DEL CURSO -->
+                <section id="tab-1" class="tab-panel block">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">I) Descriptor del Curso</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Introducción práctica a la robótica educativa y lógica algorítmica mediante seudocódigo en PSeInt</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Descripción Principal -->
+                        <div class="lg:col-span-2 bg-[#FFFFFF] border border-[#3F72AF]/30 rounded-2xl p-6 shadow-sm space-y-4 leading-relaxed text-slate-700">
+                            <h3 class="text-lg font-semibold text-[#3F72AF] enfasis-cm">Enfoque Pedagógico y Desarrollo Algorítmico</h3>
+                            <p>
+                                Este curso ofrece una introducción práctica y dinámica al mundo de la <span class="enfasis-cm text-[#1F3C88]">robótica y la programación</span>, orientada al desarrollo de habilidades lógicas fundamentales en los estudiantes de <span class="enfasis-cm text-[#1F3C88]">Primero Básico</span>.
+                            </p>
+                            <p>
+                                A través de la primera unidad, los estudiantes explorarán los conceptos esenciales de la robótica, desde el armado y funcionamiento estructural de un robot hasta la integración de sensores y la programación de movimientos específicos.
+                            </p>
+                            <p>
+                                Posteriormente, se adentrarán en el entorno de desarrollo <span class="enfasis-cm text-[#1F3C88]">PSeInt</span> para dominar los principios de la estructuración lógica mediante el <span class="enfasis-cm text-[#1F3C88]">seudocódigo</span>. Mediante ejercicios aplicados, desarrollarán competencias en el uso de variables, operadores, estructuras condicionales y bucles, adquiriendo una base sólida para diseñar algoritmos funcionales y resolver problemas de manera ordenada.
+                            </p>
+                        </div>
+
+                        <!-- Tarjeta de Valores y Creencias Institucionales -->
+                        <div class="bg-slate-50 border border-[#3F72AF]/30 rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-semibold text-[#1F3C88] enfasis-cm mb-3">Valores y Creencias Colegio Montano</h3>
+                            <p class="text-xs text-slate-500 enfasis-cm mb-4">Principios formativos transversales en cada sesión de programación:</p>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">1.</span> <span>Libertad de decisión con la responsabilidad de las consecuencias.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">2.</span> <span>Honestidad, sinceridad y humildad.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">3.</span> <span>Respeto profundo con las personas y el ambiente ecológico.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">4.</span> <span>Tolerancia a diferentes formas de pensar.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">5.</span> <span>Trabajar siempre en equipo y colaboración con compañeros.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">6.</span> <span>Amistad laboral entre el personal.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">7.</span> <span>Lealtad e identificación con el Colegio.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">8.</span> <span>Generosidad y solidaridad.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">9.</span> <span class="enfasis-cm text-[#1F3C88]">Calidad en todo lo que hacemos.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA II: OBJETIVOS GENERALES -->
+                <section id="tab-2" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">II) Objetivos Generales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Metas orientadas al pensamiento computacional, dominio de PSeInt y resolución algorítmica</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">1. Comprender los fundamentos de la programación</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Adquirir una comprensión sólida de la lógica de programación, la secuenciación de instrucciones y la resolución de problemas algorítmicos.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">2. Familiarizarse con el entorno de desarrollo PSeInt</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Utilizar eficazmente la herramienta PSeInt, dominando la escritura de seudocódigo, la administración de variables y las estructuras de control.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">3. Dominar variables, constantes y tipos de datos</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Definir, inicializar y asignar valores a variables y constantes, comprendiendo la función de los tipos de datos en la memoria del programa.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">4. Comprender las estructuras de control</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Dominar las estructuras condicionales (If, Switch/Select Case) y de repetición (bucles Para, Repetir, Mientras) aplicándolas en problemas reales.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">5. Desarrollar habilidades de resolución de problemas</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Analizar requerimientos, diseñar algoritmos estructurados y escribir código eficiente y funcional para solucionar desafíos específicos.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">6. Fomentar el pensamiento lógico y proyectos prácticos</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Descomponer problemas complejos en pasos lógicos y consolidar el aprendizaje mediante proyectos de robótica y simulación algorítmica.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA III: COMPETENCIAS -->
+                <section id="tab-3" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">III) Competencias del Área e Institucionales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Integración de las competencias técnicas de Programación con las Competencias CM</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Competencias Académicas del Área (7 columnas) -->
+                        <div class="lg:col-span-7 bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Competencias Académicas de Programación</h3>
+                                <span class="bg-[#3F72AF] text-[#FFFFFF] text-xs px-2.5 py-1 rounded-full">1° Básico</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">1. Fundamentos de la programación:</span> Comprende la lógica de programación, la secuenciación de instrucciones y la resolución de problemas algorítmicos.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">2. Dominio de PSeInt:</span> Utiliza eficazmente el entorno PSeInt para redactar, ejecutar y depurar algoritmos en seudocódigo.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">3. Gestión de variables y constantes:</span> Define, inicializa y asigna valores comprendiendo la relevancia de los tipos de datos.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">4. Aplicación de estructuras de control:</span> Emplea condicionales (If, Switch/Select Case) y ciclos iterativos (Para, Repetir, Mientras) en soluciones lógicas.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">5. Resolución algorítmica de problemas:</span> Analiza situaciones problemáticas y diseña algoritmos eficientes y funcionales.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">6. Pensamiento lógico y proyectos prácticos:</span> Descompone retos en pasos ordenados y los aplica en prácticas de robótica y simulación real.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Competencias CM Institucionales Fijas (5 columnas) -->
+                        <div class="lg:col-span-5 bg-[#1F3C88] text-[#FFFFFF] rounded-2xl p-6 shadow-md">
+                            <div class="border-b border-[#3F72AF] pb-3 mb-4">
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-2.5 py-0.5 rounded-full uppercase">Sello Institucional</span>
+                                <h3 class="text-lg font-bold text-[#FFFFFF] enfasis-cm mt-2">Competencias CM (Colegio Montano)</h3>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2.5 text-sm">
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Pensamiento crítico y resolución de problemas</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Colaboración y trabajo en equipo</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Competencias digitales</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Comunicación efectiva</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Creatividad e innovación</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Aprendizaje autónomo y adaptabilidad</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Conciencia global y cultural</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Ética y ciudadanía digital</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Gestión emocional y resiliencia</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Conciencia ecológica y sostenibilidad</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Desempeño de roles de liderazgo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA IV: INDICADORES DE LOGRO -->
+                <section id="tab-4" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">IV) Indicadores de Logro</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Evidencias de desempeño en lógica algorítmica, robótica y desarrollo en PSeInt</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Eje 1 -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="bg-[#1F3C88] text-[#F2C94C] font-bold px-3 py-1 rounded-full text-xs">Eje 1</span>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Comprensión de Conceptos Fundamentales</h3>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#3F72AF] font-bold">•</span>
+                                    <span>Define y explica con claridad conceptos clave de programación, tales como variables, constantes, tipos de datos y estructuras de control.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#3F72AF] font-bold">•</span>
+                                    <span>Identifica y describe la lógica subyacente en un problema dado y la traduce correctamente en seudocódigo estructurado.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Eje 2 -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="bg-[#1F3C88] text-[#F2C94C] font-bold px-3 py-1 rounded-full text-xs">Eje 2</span>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Habilidad en el Uso de PSeInt</h3>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#3F72AF] font-bold">•</span>
+                                    <span>Utiliza el entorno PSeInt para redactar y ejecutar seudocódigo que resuelva problemas específicos de entrada, proceso y salida.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#3F72AF] font-bold">•</span>
+                                    <span>Demuestra capacidad analítica para depurar, rastrear y corregir errores de sintaxis o lógica en el código de PSeInt.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Eje 3 -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="bg-[#1F3C88] text-[#F2C94C] font-bold px-3 py-1 rounded-full text-xs">Eje 3</span>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Pensamiento Lógico y Algorítmico</h3>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#3F72AF] font-bold">•</span>
+                                    <span>Diseña algoritmos coherentes y secuenciales para automatizar tareas en robótica y resolver problemas computacionales simples.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#3F72AF] font-bold">•</span>
+                                    <span>Analiza problemas complejos y los descompone en pasos lógicos manejables mediante diagramación y seudocódigo.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Eje 4 -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-4">
+                                <span class="bg-[#1F3C88] text-[#F2C94C] font-bold px-3 py-1 rounded-full text-xs">Eje 4</span>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Resolución de Problemas Prácticos</h3>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#3F72AF] font-bold">•</span>
+                                    <span>Aborda desafíos de programación de manera sistemática, identificando requisitos y diseñando soluciones algorítmicas óptimas.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-[#3F72AF] font-bold">•</span>
+                                    <span>Resuelve problemas prácticos integrando condicionales, operadores matemáticos y ciclos iterativos en PSeInt.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA V: MÉTODOS DIDÁCTICOS (CONTENIDO FIJO INSTITUCIONAL) -->
+                <section id="tab-5" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">V) Métodos Didácticos Institucionales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Modelo Activo-Colaborativo y Estructura del Período Doble (70 minutos)</p>
+                    </div>
+
+                    <!-- Banner Período Doble -->
+                    <div class="bg-[#1F3C88] text-[#FFFFFF] rounded-2xl p-6 mb-6 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div>
+                            <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full uppercase">Dinámica de Aula CM</span>
+                            <h3 class="text-xl font-bold mt-2 enfasis-cm">Método del Período Doble (70 Minutos)</h3>
+                            <p class="text-blue-100 text-sm mt-1">Secuencia didáctica estructurada en cuatro momentos para maximizar la participación activa y el aprendizaje significativo.</p>
+                        </div>
+                        <div class="bg-[#3F72AF] px-5 py-3 rounded-xl text-center flex-shrink-0">
+                            <span class="block text-2xl font-bold text-[#F2C94C]">70 min</span>
+                            <span class="text-xs uppercase tracking-wider enfasis-cm">Sesión Integrada</span>
+                        </div>
+                    </div>
+
+                    <!-- Los 4 Momentos del Período Doble -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 1</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Introducción Motivante</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Activación de presaberes mediante juegos de lógica, retos algorítmicos, dinamización inicial y lluvia de ideas conectadas con situaciones cotidianas.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 2</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Trabajo Individual</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Desarrollo de potencialidades, habilidades y destrezas individuales en la redacción de seudocódigo en PSeInt, depuración y pruebas de escritorio.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 3</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Trabajo en Equipo</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Interacción cooperativa con roles definidos bajo la consigna institucional: <span class="enfasis-cm font-semibold text-[#1F3C88]">todos para uno y uno para todos</span>.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 4</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Plenaria</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Exposición pública de algoritmos y demostraciones con robots, diálogo socrático guiado por el docente y socialización de la lectura previa en casa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Metodologías Clave -->
+                    <div class="bg-slate-50 border border-[#3F72AF]/40 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-4">Metodologías Clave</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                            <div class="bg-[#FFFFFF] p-4 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1">Aprendizaje Basado en Proyectos (ABP)</h4>
+                                <p class="text-slate-600">Resolución de problemas del mundo real mediante el diseño de algoritmos completos en PSeInt y retos integradores con sensores en robótica.</p>
+                            </div>
+                            <div class="bg-[#FFFFFF] p-4 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1">Constructivismo</h4>
+                                <p class="text-slate-600">El estudiante construye su propio conocimiento lógico mediante la experimentación directa, el ensayo-error controlado y la evaluación continua.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA VI: BIBLIOGRAFÍA -->
+                <section id="tab-6" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">VI) Bibliografía y Recursos Oficiales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Fuentes curriculares, software de desarrollo y manuales técnicos de referencia</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-10 h-10 rounded-xl flex items-center justify-center mb-4">
+                                    01
+                                </div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Currículo Nacional Base (CNB)</h3>
+                                <p class="text-sm text-slate-600 mt-2">Ministerio de Educación (MINEDUC), Guatemala. Lineamientos curriculares para el nivel medio, ciclo básico.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-10 h-10 rounded-xl flex items-center justify-center mb-4">
+                                    02
+                                </div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Portal Oficial PSeInt</h3>
+                                <p class="text-sm text-slate-600 mt-2">Entorno de desarrollo integrado y documentación oficial para el aprendizaje de lógica de programación mediante seudocódigo.</p>
+                            </div>
+                            <a href="https://pseint.sourceforge.net/" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 text-xs font-semibold text-[#3F72AF] hover:text-[#1F3C88] underline enfasis-cm">
+                                https://pseint.sourceforge.net/
+                            </a>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-10 h-10 rounded-xl flex items-center justify-center mb-4">
+                                    03
+                                </div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Manual de PSeInt</h3>
+                                <p class="text-sm text-slate-600 mt-2">Guía de referencia técnica sobre sintaxis, tipos de datos, operadores, estructuras condicionales y ciclos iterativos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA VII: CONTENIDOS POR UNIDADES -->
+                <section id="tab-7" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">VII) Contenidos Programáticos por Unidad</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Secuencia temática anual desglosada en Unidades I, II, III y IV</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        
+                        <!-- UNIDAD I -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad I: Robótica</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Ensamblaje y Sensores</span>
+                            </div>
+                            <div class="p-5 text-sm text-slate-700">
+                                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Componentes principales de un robot</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Diseño y ensamblaje de un robot a partir de guía</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Concepto y tipos de sensores en robótica</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Programación y control de movimientos del Ranger</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Implementación de bucles en robótica</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Condicionantes y uso de sensores de sonido</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Programación de luces de colores y luces mágicas</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Configuración de línea de meta en recorridos</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Uso del sensor ultrasónico para navegación</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Desplazamientos programados (movimientos sigilosos)</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Programación para seguimiento de fuente de luz</span></li>
+                                    <li class="flex items-start gap-1.5"><span class="text-[#1F3C88] font-bold">•</span> <span>Sensor de línea y seguimiento de trayectoria</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD II -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad II: Introducción a PSeInt</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Seudocódigo y Variables</span>
+                            </div>
+                            <div class="p-5 space-y-3 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">1. Introducción a PSeInt</h4>
+                                    <p class="text-xs">Presentación del entorno de desarrollo, configuración inicial y primeros pasos en PSeInt.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">2. Seudocódigo y Fundamentos</h4>
+                                    <p class="text-xs">Conceptos básicos de programación, uso del seudocódigo como lenguaje estructurado y práctica inicial de escritura.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">3. Administración de Variables y Constantes</h4>
+                                    <p class="text-xs">Definición y utilidad de variables y constantes, reglas para identificadores válidos y tipos de datos (texto, enteros, decimales y lógicos).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD III -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad III: Estructuras de Control y Operadores</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Condicionales</span>
+                            </div>
+                            <div class="p-5 space-y-3 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">1. Variables y Flujo de Datos</h4>
+                                    <p class="text-xs">Definición, inicialización y asignación de valores; identificación de entradas, procesos y salidas.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">2. Operadores y Funciones Matemáticas</h4>
+                                    <p class="text-xs">Operadores aritméticos y uso de funciones matemáticas integradas en PSeInt.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">3. Estructuras Condicionales (If y Switch / Select Case)</h4>
+                                    <p class="text-xs">Evaluación de condiciones (verdadero/falso), operadores relacionales, sintaxis condicional en PSeInt y selección múltiple.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD IV -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad IV: Bucles y Práctica de Programación</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Ciclos y Proyectos</span>
+                            </div>
+                            <div class="p-5 space-y-3 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">1. Bucles con Sintaxis Para</h4>
+                                    <p class="text-xs">Uso de ciclos controlados por contador en PSeInt, ejemplos guiados y ejercicios prácticos.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">2. Bucles con Sintaxis Repetir</h4>
+                                    <p class="text-xs">Uso de ciclos con evaluación al final en PSeInt y resolución de casos aplicados.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1 border-b border-slate-200 pb-0.5">3. Bucles Mientras y Proyectos Integradores</h4>
+                                    <p class="text-xs">Estructura iterativa Mientras, combinación de todas las estructuras de control aprendidas y presentación de proyectos prácticos.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- PIE DE PÁGINA INSTITUCIONAL -->
+        <footer class="bg-slate-100 border-t border-slate-200 px-4 py-3 text-center text-xs text-slate-500">
+            <span class="enfasis-cm text-[#1F3C88] font-medium">Colegio Montano</span> • Desarrollamos competencias para triunfar • Planificación Anual Interactiva 2027
+        </footer>
+
+    </div>
+
+    <!-- Script de Interactividad de Pestañas y Pantalla Completa -->
+    <script>
+        // Función para alternar entre las 7 pestañas con numerales romanos
+        function cambiarPestana(idPestana, botonSeleccionado) {
+            // Ocultar todos los paneles
+            const paneles = document.querySelectorAll('.tab-panel');
+            paneles.forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('block');
+            });
+
+            // Restablecer estilo de pestañas inactivas (#3F72AF)
+            const botones = document.querySelectorAll('.tab-btn');
+            botones.forEach(btn => {
+                btn.classList.remove('bg-[#F2C94C]', 'text-[#1F3C88]', 'font-bold');
+                btn.classList.add('bg-[#3F72AF]', 'text-[#FFFFFF]', 'font-medium');
+            });
+
+            // Mostrar panel activo
+            const panelActivo = document.getElementById(idPestana);
+            if (panelActivo) {
+                panelActivo.classList.remove('hidden');
+                panelActivo.classList.add('block');
+            }
+
+            // Resaltar pestaña activa con Amarillo Institucional (#F2C94C)
+            if (botonSeleccionado) {
+                botonSeleccionado.classList.remove('bg-[#3F72AF]', 'text-[#FFFFFF]', 'font-medium');
+                botonSeleccionado.classList.add('bg-[#F2C94C]', 'text-[#1F3C88]', 'font-bold');
+            }
+        }
+
+        // Función de Pantalla Completa para proyección en el aula
+        function togglePantallaCompleta() {
+            const pizarra = document.getElementById('pizarra-dashboard');
+
+            if (!document.fullscreenElement) {
+                if (pizarra.requestFullscreen) {
+                    pizarra.requestFullscreen().catch(err => {
+                        console.warn('No se pudo activar pantalla completa automáticamente:', err);
+                    });
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Actualizar texto del botón según el estado de pantalla completa
+        document.addEventListener('fullscreenchange', () => {
+            const textoBoton = document.getElementById('fullscreen-text');
+            if (document.fullscreenElement) {
+                textoBoton.textContent = 'Salir de Pantalla Completa';
+            } else {
+                textoBoton.textContent = 'Pantalla Completa';
+            }
+        });
+    </script>
+</body>
+</html>

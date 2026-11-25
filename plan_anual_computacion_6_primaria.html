@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Anual 2027 - Computación y Robótica | Colegio Montano</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+        /* Regla institucional: Todo énfasis o subtítulo en cursiva */
+        .enfasis-cm {
+            font-style: italic;
+        }
+        /* Barra de desplazamiento personalizada para pestañas en dispositivos móviles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Animación suave para cambio de pestañas */
+        .tab-panel {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Contenedor Principal de la Pizarra Digital (Objetivo de Pantalla Completa) -->
+    <div id="pizarra-dashboard" class="flex-1 flex flex-col bg-[#FFFFFF] shadow-xl overflow-hidden">
+        
+        <!-- BARRA SUPERIOR INSTITUCIONAL (#1F3C88) -->
+        <header class="bg-[#1F3C88] text-[#FFFFFF] px-4 py-4 md:px-8 md:py-5 shadow-md">
+            <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- Izquierda: Logo Oficial y Datos Identificadores -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-6">
+                    <!-- Logo Institucional Blanco -->
+                    <div class="flex-shrink-0 bg-[#1F3C88] p-1 rounded-lg flex items-center">
+                        <img 
+                            src="https://admisiones.colegiomontano.edu.gt/assets/img/logo-cm-blanco.webp" 
+                            alt="Logo Colegio Montano" 
+                            style="max-height: 50px; width: auto;"
+                            onerror="this.onerror=null; this.src='https://placehold.co/180x50/1F3C88/FFFFFF?text=COLEGIO+MONTANO';"
+                        >
+                    </div>
+
+                    <!-- Separador vertical en pantallas medianas/grandes -->
+                    <div class="hidden sm:block h-12 w-px bg-[#3F72AF]"></div>
+
+                    <!-- Encabezado con Datos del Docente y Curso -->
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                                Plan Anual Institucional
+                            </span>
+                            <span class="text-blue-200 text-sm enfasis-cm">
+                                Ciclo Escolar 2027
+                            </span>
+                        </div>
+                        <h1 class="text-xl md:text-2xl font-bold tracking-tight mt-1">
+                            Computación y Robótica
+                        </h1>
+                        <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm text-blue-100 mt-1">
+                            <p><span class="enfasis-cm text-[#F2C94C]">Grado:</span> Sexto Primaria</p>
+                            <p><span class="enfasis-cm text-[#F2C94C]">Docente:</span> Prof. Jorge Castañeda</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Derecha: Botón de Pantalla Completa (#F2C94C) -->
+                <div class="flex items-center justify-end">
+                    <button 
+                        id="btn-fullscreen"
+                        onclick="togglePantallaCompleta()"
+                        class="bg-[#F2C94C] hover:bg-yellow-400 active:scale-95 text-[#1F3C88] font-bold px-4 py-2.5 rounded-xl shadow-md transition-all flex items-center gap-2 text-sm md:text-base cursor-pointer"
+                        title="Ampliar pizarra para proyección en aula"
+                    >
+                        <span>🖥️</span>
+                        <span id="fullscreen-text">Pantalla Completa</span>
+                    </button>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN HORIZONTAL POR PESTAÑAS -->
+        <nav class="bg-[#1F3C88] border-t border-[#3F72AF] px-2 md:px-8 pt-2">
+            <div class="max-w-7xl mx-auto flex overflow-x-auto no-scrollbar gap-1.5" role="tablist">
+                <button onclick="cambiarPestana('tab-1', this)" class="tab-btn active-tab bg-[#F2C94C] text-[#1F3C88] font-bold px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    I) Descriptor
+                </button>
+                <button onclick="cambiarPestana('tab-2', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    II) Objetivos
+                </button>
+                <button onclick="cambiarPestana('tab-3', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    III) Competencias
+                </button>
+                <button onclick="cambiarPestana('tab-4', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    IV) Indicadores
+                </button>
+                <button onclick="cambiarPestana('tab-5', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    V) Métodos
+                </button>
+                <button onclick="cambiarPestana('tab-6', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    VI) Bibliografía
+                </button>
+                <button onclick="cambiarPestana('tab-7', this)" class="tab-btn bg-[#3F72AF] text-[#FFFFFF] hover:bg-[#4c82c4] font-medium px-4 py-2.5 rounded-t-xl text-sm whitespace-nowrap transition-colors cursor-pointer">
+                    VII) Contenidos
+                </button>
+            </div>
+        </nav>
+
+        <!-- ÁREA DE CONTENIDO DE LA PIZARRA DIGITAL (#FFFFFF) -->
+        <main class="flex-1 bg-[#FFFFFF] p-4 md:p-8 overflow-y-auto">
+            <div class="max-w-7xl mx-auto">
+
+                <!-- PESTAÑA I: DESCRIPTOR DEL CURSO -->
+                <section id="tab-1" class="tab-panel block">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">I) Descriptor del Curso</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Finalidad formativa, enfoque tecnológico y valores institucionales</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <!-- Descripción Principal -->
+                        <div class="lg:col-span-2 bg-[#FFFFFF] border border-[#3F72AF]/30 rounded-2xl p-6 shadow-sm space-y-4 leading-relaxed text-slate-700">
+                            <h3 class="text-lg font-semibold text-[#3F72AF] enfasis-cm">Enfoque Pedagógico y Tecnológico</h3>
+                            <p>
+                                Este curso está orientado a proporcionar a los estudiantes de <span class="enfasis-cm text-[#1F3C88]">Sexto Primaria</span> una formación integral en el uso de herramientas tecnológicas y de programación básicas, con un enfoque en el desarrollo de habilidades prácticas en áreas clave como la <span class="enfasis-cm text-[#1F3C88]">computación, la creación de contenido web, mecanografía y robótica</span>.
+                            </p>
+                            <p>
+                                A lo largo del ciclo escolar, los estudiantes explorarán los componentes fundamentales de una computadora, aprenderán sobre los sistemas de numeración y la lógica booleana, y desarrollarán proyectos interactivos utilizando tecnologías accesibles como <span class="enfasis-cm text-[#1F3C88]">HTML, CSS y mBlock</span>.
+                            </p>
+                            <p>
+                                Se fomentará la creatividad y el pensamiento lógico a través de la programación de robots, la creación de sitios web de una columna y el dominio de la mecanografía para optimizar la precisión y velocidad en la escritura. El curso se estructura en cuatro unidades progresivas que enfatizan la resolución de problemas prácticos, articulando tanto el aprendizaje autónomo como el trabajo colaborativo.
+                            </p>
+                        </div>
+
+                        <!-- Tarjeta de Valores y Creencias Institucionales -->
+                        <div class="bg-slate-50 border border-[#3F72AF]/30 rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-semibold text-[#1F3C88] enfasis-cm mb-3">Valores y Creencias Colegio Montano</h3>
+                            <p class="text-xs text-slate-500 enfasis-cm mb-4">Vivencia transversal en cada sesión de clase y práctica de laboratorio:</p>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">1.</span> <span>Libertad de decisión con responsabilidad de las consecuencias.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">2.</span> <span>Honestidad y sinceridad.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">3.</span> <span>Humildad.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">4.</span> <span>Respeto profundo con las personas y el ambiente ecológico.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">5.</span> <span>Tolerancia a diferentes formas de pensar.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">6.</span> <span>Trabajar siempre en equipo.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">7.</span> <span>Amistad laboral entre el personal.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">8.</span> <span>Lealtad e identificación con el Colegio.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">9.</span> <span>Generosidad y solidaridad.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#1F3C88] font-bold">10.</span> <span class="enfasis-cm text-[#1F3C88]">Calidad en todo lo que hacemos.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA II: OBJETIVOS GENERALES -->
+                <section id="tab-2" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">II) Objetivos Generales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Propósitos formativos orientados a la comprensión tecnológica y pensamiento crítico</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">1. Comprender los componentes y el funcionamiento básico de una computadora</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Identificar las partes fundamentales de una PC, desde el gabinete hasta los periféricos, comprendiendo su función en el procesamiento de datos y explorando los sistemas numéricos (binario, decimal, hexadecimal).</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">2. Desarrollar habilidades en programación web básica</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Aprender los principios fundamentales de la estructuración y diseño web mediante etiquetas HTML y hojas de estilo CSS para personalizar creaciones digitales.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">3. Fomentar el aprendizaje de mecanografía</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Dominar las técnicas de mecanografía táctil, mejorando velocidad y precisión en las filas guía, superior e inferior, incluyendo caracteres acentuados y mayúsculas.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">4. Aplicar la lógica booleana y la programación de robots</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Utilizar bloques de programación en mBlock para controlar robots y automatizar procesos mediante movimientos, condicionales, repeticiones y operadores matemáticos.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">5. Desarrollar el pensamiento crítico y la resolución de problemas</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Aplicar lógica booleana, operaciones matemáticas y estructuras de control en proyectos tecnológicos para resolver desafíos con creatividad y eficiencia.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">6. Fomentar la colaboración y el trabajo en equipo</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Intercambiar ideas y soluciones en proyectos grupales de robótica y creación de contenido digital para alcanzar metas compartidas de manera efectiva.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">7. Promover la comprensión de los impactos de la tecnología</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Analizar la evolución del almacenamiento de datos y la comunicación, reflexionando sobre la ética digital, el impacto ambiental y la seguridad informática.</p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-5 shadow-sm hover:border-[#1F3C88] transition-colors">
+                            <h3 class="text-base font-bold text-[#1F3C88] enfasis-cm mb-2">8. Desarrollar habilidades de autorregulación y aprendizaje autónomo</h3>
+                            <p class="text-sm text-slate-700 leading-relaxed">Gestionar el propio proceso de aprendizaje mediante la autoevaluación, prácticas guiadas y acompañamiento conjunto entre docente y padres de familia.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA III: COMPETENCIAS -->
+                <section id="tab-3" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">III) Competencias del Área e Institucionales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Articulación de competencias específicas de Computación y Robótica con las Competencias CM</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Competencias Académicas del Área (7 columnas) -->
+                        <div class="lg:col-span-7 bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm">
+                            <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Competencias Académicas del Área</h3>
+                                <span class="bg-[#3F72AF] text-[#FFFFFF] text-xs px-2.5 py-1 rounded-full">6° Primaria</span>
+                            </div>
+                            <ul class="space-y-3 text-sm text-slate-700">
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">Identificación y comprensión de los componentes de la computadora:</span> Reconoce las partes que conforman una computadora y su rol en el procesamiento de datos.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">Desarrollo de habilidades en programación:</span> Utiliza HTML y CSS para la creación y personalización de sitios web, y aplica bloques de programación en robótica para controlar y automatizar procesos.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">Mecanografía precisa:</span> Mejora la velocidad y precisión en la escritura mediante el dominio táctil del teclado y el uso correcto de caracteres especiales.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">Aplicación de lógica booleana y estructuras de control:</span> Emplea lógica booleana, condicionales, bucles y operadores matemáticos en la programación de robots y soluciones digitales.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">Desarrollo de proyectos colaborativos:</span> Trabaja en equipo para diseñar sitios web, programar robots y resolver retos tecnológicos.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">Reflexión sobre los impactos sociales y éticos de la tecnología:</span> Comprende los efectos de la tecnología en la sociedad y fomenta el uso responsable y ético de las herramientas digitales.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">Uso y comprensión de sistemas numéricos:</span> Entiende y convierte entre sistemas binario, decimal, hexadecimal y romano aplicados al almacenamiento de datos.
+                                </li>
+                                <li class="p-3 bg-slate-50 rounded-xl border-l-4 border-[#3F72AF]">
+                                    <span class="font-semibold text-[#1F3C88] enfasis-cm">Geolocalización y almacenamiento de datos:</span> Aplica conceptos de geolocalización y analiza la evolución histórica del almacenamiento de información.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Competencias CM Institucionales Fijas (5 columnas) -->
+                        <div class="lg:col-span-5 bg-[#1F3C88] text-[#FFFFFF] rounded-2xl p-6 shadow-md">
+                            <div class="border-b border-[#3F72AF] pb-3 mb-4">
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-2.5 py-0.5 rounded-full uppercase">Sello Institucional</span>
+                                <h3 class="text-lg font-bold text-[#FFFFFF] enfasis-cm mt-2">Competencias CM (Colegio Montano)</h3>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2.5 text-sm">
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Pensamiento crítico y resolución de problemas</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Colaboración y trabajo en equipo</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Competencias digitales</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Comunicación efectiva</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Creatividad e innovación</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Aprendizaje autónomo y adaptabilidad</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Conciencia global y cultural</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Ética y ciudadanía digital</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Gestión emocional y resiliencia</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Conciencia ecológica y sostenibilidad</span>
+                                </div>
+                                <div class="bg-[#3F72AF]/40 border border-[#3F72AF] rounded-xl px-3.5 py-2.5 flex items-center gap-2.5">
+                                    <span class="text-[#F2C94C] font-bold">✓</span>
+                                    <span class="enfasis-cm">Desempeño de roles de liderazgo</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA IV: INDICADORES DE LOGRO -->
+                <section id="tab-4" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">IV) Indicadores de Logro por Unidad</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Criterios observables de evaluación y desempeño estudiantil</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Unidad I -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3 flex items-center justify-between">
+                                <h3 class="font-bold enfasis-cm">Unidad I: Hardware y Sistemas Numéricos</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-2.5 py-0.5 rounded-full">Code Avengers</span>
+                            </div>
+                            <ul class="p-5 space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Identifica y describe correctamente los componentes clave de una computadora (tarjeta madre, procesador, memoria RAM y periféricos).</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Explica el funcionamiento básico de cada parte de la computadora y su papel en el procesamiento de datos.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Comprende y utiliza de manera correcta los sistemas numéricos binario, decimal y hexadecimal en ejercicios prácticos.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Aplica la lógica booleana y puertas lógicas en la solución de problemas simples de programación.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Resuelve problemas prácticos relacionados con el almacenamiento de archivos a través del tiempo y los impactos de la tecnología.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Unidad II -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3 flex items-center justify-between">
+                                <h3 class="font-bold enfasis-cm">Unidad II: Mecanografía Táctil</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-2.5 py-0.5 rounded-full">Typing Box</span>
+                            </div>
+                            <ul class="p-5 space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Muestra habilidad en la mecanografía, escribiendo con precisión y velocidad utilizando las filas guía, superior e inferior del teclado.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Identifica y utiliza correctamente las teclas de acentuación, mayúsculas y caracteres especiales en la escritura.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Escribe con fluidez palabras desafiantes y reconoce patrones comunes en la escritura digital.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Completa ejercicios de mecanografía que demuestran el dominio de las teclas, combinaciones y precisión sin mirar el teclado.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Unidad III -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3 flex items-center justify-between">
+                                <h3 class="font-bold enfasis-cm">Unidad III: Desarrollo Web (HTML y CSS)</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-2.5 py-0.5 rounded-full">Code Avengers</span>
+                            </div>
+                            <ul class="p-5 space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Crea y edita sitios web sencillos utilizando HTML y CSS, aplicando las etiquetas básicas y formatos de texto de manera efectiva.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Resuelve errores comunes en HTML y CSS, tales como problemas de sintaxis, mal uso de etiquetas o estilos incorrectos.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Utiliza correctamente imágenes y enlaces en sus sitios web, mejorando la interactividad y presentación de la página.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Aplica conceptos de diseño web como márgenes, bordes, sombras y tipografía para mejorar la estética de sus proyectos.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Personaliza enlaces, fondos y secciones de su sitio web siguiendo las guías de estilo de Google.</span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Unidad IV -->
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3 flex items-center justify-between">
+                                <h3 class="font-bold enfasis-cm">Unidad IV: Programación y Robótica</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-2.5 py-0.5 rounded-full">mBlock</span>
+                            </div>
+                            <ul class="p-5 space-y-2.5 text-sm text-slate-700">
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Programa robots utilizando bloques básicos de mBlock (movimiento, giro y retroceso) para ejecutar tareas simples.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Implementa bloques compuestos como <span class="enfasis-cm">Si Sino (If Else)</span> y <span class="enfasis-cm">Repetir</span> para introducir lógica en la automatización.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Usa operadores matemáticos para construir algoritmos complejos en robótica con precisión.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Integra sensores y actuadores (ultrasonido, siguelíneas, LED, buzzer y motores) para potenciar el rendimiento de los robots.</span></li>
+                                <li class="flex items-start gap-2"><span class="text-[#3F72AF] font-bold">•</span><span>Depura y ajusta programas de robótica para garantizar que las acciones se ejecuten de forma eficiente.</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA V: MÉTODOS DIDÁCTICOS (CONTENIDO FIJO INSTITUCIONAL) -->
+                <section id="tab-5" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">V) Métodos Didácticos Institucionales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Modelo Activo-Colaborativo y Estructura del Período Doble (70 minutos)</p>
+                    </div>
+
+                    <!-- Banner Período Doble -->
+                    <div class="bg-[#1F3C88] text-[#FFFFFF] rounded-2xl p-6 mb-6 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div>
+                            <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full uppercase">Dinámica de Aula CM</span>
+                            <h3 class="text-xl font-bold mt-2 enfasis-cm">Método del Período Doble (70 Minutos)</h3>
+                            <p class="text-blue-100 text-sm mt-1">Secuencia didáctica estructurada en cuatro momentos para maximizar la participación activa y el aprendizaje significativo.</p>
+                        </div>
+                        <div class="bg-[#3F72AF] px-5 py-3 rounded-xl text-center flex-shrink-0">
+                            <span class="block text-2xl font-bold text-[#F2C94C]">70 min</span>
+                            <span class="text-xs uppercase tracking-wider enfasis-cm">Sesión Integrada</span>
+                        </div>
+                    </div>
+
+                    <!-- Los 4 Momentos del Período Doble -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 1</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Introducción Motivante</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Activación de presaberes mediante juegos lógicos, dinamización inicial, retos rápidos y lluvia de ideas conectadas con la tecnología cotidiana.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 2</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Trabajo Individual</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Desarrollo de potencialidades, habilidades y destrezas individuales en ejercicios de codificación, mecanografía y resolución lógica autónoma.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 3</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Trabajo en Equipo</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Interacción cooperativa con roles definidos bajo la consigna institucional: <span class="enfasis-cm font-semibold text-[#1F3C88]">todos para uno y uno para todos</span>.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl p-5 shadow-sm flex flex-col">
+                            <span class="bg-[#F2C94C] text-[#1F3C88] font-bold text-xs px-3 py-1 rounded-full self-start mb-3">Momento 4</span>
+                            <h4 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-2">Plenaria</h4>
+                            <p class="text-sm text-slate-700 leading-relaxed flex-1">
+                                Exposición pública de prototipos y código, diálogo socrático guiado por el docente y socialización de la lectura previa en casa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Metodologías Clave -->
+                    <div class="bg-slate-50 border border-[#3F72AF]/40 rounded-2xl p-6">
+                        <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm mb-4">Metodologías Clave y Recursos Complementarios</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                            <div class="bg-[#FFFFFF] p-4 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1">Aprendizaje Basado en Proyectos (ABP)</h4>
+                                <p class="text-slate-600">Diseño y construcción de sitios web funcionales y robots autónomos que resuelven problemas reales.</p>
+                            </div>
+                            <div class="bg-[#FFFFFF] p-4 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1">Constructivismo</h4>
+                                <p class="text-slate-600">El estudiante construye su propio conocimiento mediante la experimentación práctica, el ensayo-error y la depuración.</p>
+                            </div>
+                            <div class="bg-[#FFFFFF] p-4 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1">Recursos Audiovisuales y Plataformas</h4>
+                                <p class="text-slate-600">Apoyo con videos explicativos, simuladores interactivos y plataformas digitales especializadas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA VI: BIBLIOGRAFÍA -->
+                <section id="tab-6" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">VI) Bibliografía y Recursos Digitales</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Fuentes curriculares y plataformas tecnológicas de referencia del curso</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex items-start gap-4">
+                            <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">
+                                01
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Currículo Nacional Base (CNB)</h3>
+                                <p class="text-sm text-slate-600 mt-1">Ministerio de Educación (MINEDUC), Guatemala. Lineamientos oficiales para el nivel de Educación Primaria.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex items-start gap-4">
+                            <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">
+                                02
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Plataforma Code Avengers</h3>
+                                <p class="text-sm text-slate-600 mt-1">Entorno interactivo para fundamentos de ciencias de la computación, HTML5 y CSS3.</p>
+                                <a href="https://account.codeavengers.com/login" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 text-xs font-semibold text-[#3F72AF] hover:text-[#1F3C88] underline enfasis-cm">
+                                    https://account.codeavengers.com/login
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex items-start gap-4">
+                            <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">
+                                03
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Typing Box (Mecanografía)</h3>
+                                <p class="text-sm text-slate-600 mt-1">Herramienta de entrenamiento progresivo para el dominio táctil del teclado en español y precisión ortográfica.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-[#FFFFFF] border border-[#3F72AF]/40 rounded-2xl p-6 shadow-sm flex items-start gap-4">
+                            <div class="bg-[#1F3C88] text-[#F2C94C] font-bold w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 text-lg">
+                                04
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-[#1F3C88] enfasis-cm">Entorno de Programación mBlock</h3>
+                                <p class="text-sm text-slate-600 mt-1">Software de programación visual por bloques basado en Scratch para robótica educativa y control de sensores.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PESTAÑA VII: CONTENIDOS POR UNIDADES -->
+                <section id="tab-7" class="tab-panel hidden">
+                    <div class="border-l-4 border-[#F2C94C] pl-4 mb-6">
+                        <h2 class="text-2xl font-bold text-[#1F3C88]">VII) Contenidos Programáticos por Unidad</h2>
+                        <p class="text-[#3F72AF] enfasis-cm text-sm mt-0.5">Secuencia temática anual desglosada en Unidades I, II, III y IV</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        
+                        <!-- UNIDAD I -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad I: Code Avengers</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Arquitectura y Lógica</span>
+                            </div>
+                            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-2 border-b border-slate-200 pb-1">Partes de la Computadora</h4>
+                                    <ul class="space-y-1">
+                                        <li>• Gabinete de la PC</li>
+                                        <li>• Monitor, teclado y mouse</li>
+                                        <li>• Parlantes</li>
+                                        <li>• Fuente de poder</li>
+                                        <li>• Tarjeta madre (Motherboard)</li>
+                                        <li>• Procesador (CPU)</li>
+                                        <li>• Memoria RAM</li>
+                                        <li>• Disco duro y tarjeta de vídeo</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-2 border-b border-slate-200 pb-1">Numbers through Time</h4>
+                                    <ul class="space-y-1">
+                                        <li>• Geolocalización</li>
+                                        <li>• ASCII y Unicode</li>
+                                        <li>• Base 1 y números romanos</li>
+                                        <li>• Decimal y hexadecimal</li>
+                                        <li>• Binario (Base 2)</li>
+                                        <li>• Bits, bytes y datos de referencia</li>
+                                        <li>• Almacenamiento a través del tiempo</li>
+                                        <li>• Lógica booleana y puertas lógicas</li>
+                                        <li>• Impactos de la tecnología</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD II -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad II: Typing Box</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Mecanografía</span>
+                            </div>
+                            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-2 border-b border-slate-200 pb-1">Filas del Teclado</h4>
+                                    <ul class="space-y-1">
+                                        <li><span class="font-semibold text-[#1F3C88] enfasis-cm">Fila guía:</span> teclas fj, dk, sl, añ, gh</li>
+                                        <li><span class="font-semibold text-[#1F3C88] enfasis-cm">Fila superior:</span> teclas ru, ei, wo, qy, tp</li>
+                                        <li><span class="font-semibold text-[#1F3C88] enfasis-cm">Fila inferior:</span> teclas vm, c,, x., z-, bn</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-2 border-b border-slate-200 pb-1">Precisión y Fluidez</h4>
+                                    <ul class="space-y-1">
+                                        <li>• Caracteres acentuados</li>
+                                        <li>• Nivel básico 1</li>
+                                        <li>• Palabras desafiantes 1</li>
+                                        <li>• Uso correcto de mayúsculas</li>
+                                        <li>• Patrones comunes 1</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD III -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad III: Code Avengers</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">Sitios Web de una Columna</span>
+                            </div>
+                            <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-2 border-b border-slate-200 pb-1">Estructura HTML</h4>
+                                    <ul class="space-y-1">
+                                        <li>• Etiquetas de párrafo y salto de línea</li>
+                                        <li>• Agregar título y formato al texto</li>
+                                        <li>• Errores comunes de HTML 1 y 2</li>
+                                        <li>• Etiqueta de imagen y anclaje</li>
+                                        <li>• Repaso de conceptos básicos web</li>
+                                        <li>• Dar formato a secciones de texto</li>
+                                        <li>• Guía de estilo de HTML de Google</li>
+                                        <li>• Etiquetas estructurales y rutas</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-2 border-b border-slate-200 pb-1">Diseño y Estilo CSS</h4>
+                                    <ul class="space-y-1">
+                                        <li>• Introducción y errores comunes CSS</li>
+                                        <li>• Uso de diferentes fuentes</li>
+                                        <li>• Dar formato a enlaces con CSS</li>
+                                        <li>• Guía de estilo de Google para CSS3</li>
+                                        <li>• Bordes de imágenes y márgenes</li>
+                                        <li>• Sombras de cuadro y de texto</li>
+                                        <li>• Estilo de fondo y listas con imagen</li>
+                                        <li>• Dar estilo a secciones</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD IV -->
+                        <div class="bg-[#FFFFFF] border-2 border-[#3F72AF] rounded-2xl overflow-hidden shadow-sm">
+                            <div class="bg-[#1F3C88] text-[#FFFFFF] px-5 py-3.5 flex items-center justify-between">
+                                <h3 class="font-bold text-lg enfasis-cm">Unidad IV: Robótica</h3>
+                                <span class="bg-[#F2C94C] text-[#1F3C88] text-xs font-bold px-3 py-1 rounded-full">mBlock y Sensores</span>
+                            </div>
+                            <div class="p-5 space-y-3 text-sm text-slate-700">
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1">Entorno y Bloques Básicos</h4>
+                                    <p>Ingreso a mBlock, programación con bloques básicos: movimiento, giro y retroceso.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1">Bloques Compuestos y Lógica</h4>
+                                    <p>Estructuras condicionales <span class="enfasis-cm">Si sino (If Else)</span>, bucles <span class="enfasis-cm">Repetir</span> y operadores matemáticos.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-[#3F72AF] enfasis-cm mb-1">Uso y Combinaciones de Sensores</h4>
+                                    <ul class="space-y-1 mt-1">
+                                        <li>• Ultrasonido, siguelíneas, LED y buzzer</li>
+                                        <li>• Ultrasonido, siguelíneas, motores y buzzer</li>
+                                        <li>• Ultrasonido, siguelíneas, LED, motores y buzzer</li>
+                                        <li>• Ultrasonido, iluminación LED y motores</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- PIE DE PÁGINA INSTITUCIONAL -->
+        <footer class="bg-slate-100 border-t border-slate-200 px-4 py-3 text-center text-xs text-slate-500">
+            <span class="enfasis-cm text-[#1F3C88] font-medium">Colegio Montano</span> • Desarrollamos competencias para triunfar • Planificación Anual Interactiva 2027
+        </footer>
+
+    </div>
+
+    <!-- Script de Interactividad de Pestañas y Pantalla Completa -->
+    <script>
+        // Función para alternar entre las 7 pestañas con numerales romanos
+        function cambiarPestana(idPestana, botonSeleccionado) {
+            // Ocultar todos los paneles
+            const paneles = document.querySelectorAll('.tab-panel');
+            paneles.forEach(panel => {
+                panel.classList.add('hidden');
+                panel.classList.remove('block');
+            });
+
+            // Restablecer estilo de pestañas inactivas (#3F72AF)
+            const botones = document.querySelectorAll('.tab-btn');
+            botones.forEach(btn => {
+                btn.classList.remove('bg-[#F2C94C]', 'text-[#1F3C88]', 'font-bold');
+                btn.classList.add('bg-[#3F72AF]', 'text-[#FFFFFF]', 'font-medium');
+            });
+
+            // Mostrar panel activo
+            const panelActivo = document.getElementById(idPestana);
+            if (panelActivo) {
+                panelActivo.classList.remove('hidden');
+                panelActivo.classList.add('block');
+            }
+
+            // Resaltar pestaña activa con Amarillo Institucional (#F2C94C)
+            if (botonSeleccionado) {
+                botonSeleccionado.classList.remove('bg-[#3F72AF]', 'text-[#FFFFFF]', 'font-medium');
+                botonSeleccionado.classList.add('bg-[#F2C94C]', 'text-[#1F3C88]', 'font-bold');
+            }
+        }
+
+        // Función de Pantalla Completa para proyección en el aula
+        function togglePantallaCompleta() {
+            const pizarra = document.getElementById('pizarra-dashboard');
+            const textoBoton = document.getElementById('fullscreen-text');
+
+            if (!document.fullscreenElement) {
+                if (pizarra.requestFullscreen) {
+                    pizarra.requestFullscreen().catch(err => {
+                        console.warn('No se pudo activar pantalla completa automáticamente:', err);
+                    });
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Actualizar texto del botón según el estado de pantalla completa
+        document.addEventListener('fullscreenchange', () => {
+            const textoBoton = document.getElementById('fullscreen-text');
+            if (document.fullscreenElement) {
+                textoBoton.textContent = 'Salir de Pantalla Completa';
+            } else {
+                textoBoton.textContent = 'Pantalla Completa';
+            }
+        });
+    </script>
+</body>
+</html>
