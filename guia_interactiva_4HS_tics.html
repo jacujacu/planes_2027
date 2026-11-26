@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guías de Estudio Interactivas - TICS 4to Bachillerato | Colegio Montano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Tipografía Institucional y Estilos Base */
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            margin: 0;
+            padding: 12px;
+            color: #1e293b;
+        }
+
+        /* Paleta Oficial Colegio Montano */
+        :root {
+            --cm-azul-principal: #1269A8;
+            --cm-amarillo: #F7D615;
+            --cm-verde-grisaceo: #54887D;
+            --cm-azul-claro: #88B5C7;
+            --cm-verde-oliva: #A6B046;
+            --cm-blanco-suave: #F2F5E9;
+        }
+
+        /* Marco Principal de la Pizarra Digital */
+        #pizarra-frame {
+            background-color: var(--cm-blanco-suave);
+            border: 5px solid var(--cm-amarillo);
+            border-radius: 12px;
+            box-shadow: 0 12px 30px rgba(18, 105, 168, 0.22);
+            max-width: 1380px;
+            margin: 0 auto;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 92vh;
+        }
+
+        /* Modo Pantalla Completa */
+        #pizarra-frame:fullscreen {
+            max-width: 100%;
+            width: 100vw;
+            height: 100vh;
+            border-radius: 0;
+            overflow-y: auto;
+        }
+
+        /* Encabezado Institucional */
+        .pizarra-header {
+            background: linear-gradient(135deg, #1269A8 0%, #0d4f80 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--cm-amarillo);
+        }
+
+        /* Pestañas de Unidades (Nivel 1) */
+        .unit-tab {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 2px solid transparent;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+        .unit-tab:hover {
+            background-color: rgba(255, 255, 255, 0.25);
+        }
+        .unit-tab.active {
+            background-color: var(--cm-amarillo);
+            color: #1269A8;
+            font-weight: 700;
+            border-color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Pestañas de Secciones Pedagógicas (Nivel 2) */
+        .sec-tab {
+            background-color: #ffffff;
+            color: #1269A8;
+            border: 2px solid var(--cm-verde-grisaceo);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .sec-tab:hover {
+            background-color: #e6f0f5;
+        }
+        .sec-tab.active {
+            background-color: var(--cm-azul-principal);
+            color: #ffffff;
+            border-color: var(--cm-azul-principal);
+            font-weight: 700;
+            box-shadow: 0 3px 8px rgba(18, 105, 168, 0.25);
+        }
+
+        /* Botón Pantalla Completa */
+        .btn-fullscreen {
+            background-color: var(--cm-amarillo);
+            color: #1269A8;
+            font-weight: 700;
+            border: 2px solid #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-fullscreen:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(247, 214, 21, 0.45);
+        }
+
+        /* Tarjetas y Contenedores */
+        .cm-card {
+            background-color: #ffffff;
+            border: 2px solid var(--cm-verde-grisaceo);
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .cm-card-exercise {
+            background-color: rgba(136, 181, 199, 0.22);
+            border: 2px solid var(--cm-azul-claro);
+            border-radius: 12px;
+        }
+
+        .cm-solution-box {
+            background-color: rgba(136, 181, 199, 0.35);
+            border-left: 5px solid var(--cm-azul-principal);
+            border-radius: 8px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .cm-solution-box.visible {
+            display: block;
+        }
+
+        /* Etiquetas de Nivel */
+        .badge-basico {
+            background-color: var(--cm-verde-oliva);
+            color: #ffffff;
+        }
+        .badge-intermedio {
+            background-color: var(--cm-verde-grisaceo);
+            color: #ffffff;
+        }
+        .badge-avanzado {
+            background-color: var(--cm-azul-principal);
+            color: #ffffff;
+        }
+
+        /* Botón Mostrar/Ocultar Solución */
+        .btn-toggle-sol {
+            background-color: var(--cm-azul-principal);
+            color: #ffffff;
+            transition: background-color 0.2s ease;
+        }
+        .btn-toggle-sol:hover {
+            background-color: #0e5285;
+        }
+        .btn-toggle-sol.open {
+            background-color: var(--cm-verde-grisaceo);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Ocultar scrollbar en pestañas horizontales móviles */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body>
+
+    <!-- MARCO PRINCIPAL DE PIZARRA DIGITAL -->
+    <div id="pizarra-frame">
+        
+        <!-- BARRA SUPERIOR INSTITUCIONAL -->
+        <header class="pizarra-header px-4 sm:px-6 py-4">
+            <div class="flex flex-col lg:flex-row justify-between items-center gap-4">
+                
+                <!-- Identidad Institucional y Datos del Curso -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <div class="bg-white p-1.5 rounded-xl shadow-md shrink-0">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s" 
+                             alt="Logo Colegio Montano" 
+                             class="h-12 w-auto object-contain rounded-lg"
+                             onerror="this.src='https://placehold.co/120x50/1269A8/F7D615?text=MONTANO'">
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap justify-center sm:justify-start items-center gap-2">
+                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full uppercase tracking-wider" style="background-color: #A6B046; color: #fff;">
+                                Pizarra Digital Interactiva
+                            </span>
+                            <span class="text-xs font-semibold text-yellow-200">Colegio Montano</span>
+                        </div>
+                        <h1 class="text-lg sm:text-2xl font-bold tracking-tight mt-0.5">
+                            Guías de Estudio • TICS (Subárea de TIC I)
+                        </h1>
+                        <p class="text-xs sm:text-sm text-blue-100">
+                            <strong>Grado:</strong> Cuarto Bachillerato en Ciencias y Letras &nbsp;|&nbsp; <strong>Docente:</strong> Jorge Castañeda
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Botón Fullscreen -->
+                <button id="btn-fs" onclick="toggleFullscreen()" class="btn-fullscreen px-4 py-2.5 rounded-xl text-sm flex items-center gap-2 shrink-0 cursor-pointer">
+                    <span>[ ⛶ Pantalla completa ]</span>
+                </button>
+            </div>
+
+            <!-- PESTAÑAS DE UNIDADES (Extraídas de la Pestaña Contenidos del Plan Anual) -->
+            <div class="mt-4 pt-3 border-t border-white/20">
+                <div class="text-xs uppercase tracking-wider text-yellow-200 font-bold mb-2">
+                    Selecciona la Unidad Curricular:
+                </div>
+                <div id="unit-tabs-container" class="flex overflow-x-auto no-scrollbar gap-2 pb-1">
+                    <button onclick="selectUnit(0)" id="utab-0" class="unit-tab active px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        Unidad I: Procesamiento y Productividad
+                    </button>
+                    <button onclick="selectUnit(1)" id="utab-1" class="unit-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        Unidad II: Construcción Colectiva y Web
+                    </button>
+                    <button onclick="selectUnit(2)" id="utab-2" class="unit-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        Unidad III: Navegación y Gestión Documental
+                    </button>
+                    <button onclick="selectUnit(3)" id="utab-3" class="unit-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        Unidad IV: Impacto, Equidad y Prevención
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- BARRA DE NAVEGACIÓN DE SECCIONES PEDAGÓGICAS -->
+        <nav class="bg-white/80 backdrop-blur-sm border-b-2 px-4 sm:px-6 py-3 sticky top-0 z-20" style="border-color: #54887D;">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex overflow-x-auto no-scrollbar gap-2 w-full md:w-auto">
+                    <button onclick="selectSection('teoria')" id="stab-teoria" class="sec-tab active px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        📘 Teoría
+                    </button>
+                    <button onclick="selectSection('ejemplos')" id="stab-ejemplos" class="sec-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        💡 Ejemplos (15)
+                    </button>
+                    <button onclick="selectSection('ejercicios')" id="stab-ejercicios" class="sec-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        ✍️ Ejercicios (15)
+                    </button>
+                    <button onclick="selectSection('reflexion')" id="stab-reflexion" class="sec-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        🧠 Reflexión
+                    </button>
+                    <button onclick="selectSection('evaluacion')" id="stab-evaluacion" class="sec-tab px-4 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap">
+                        ✅ Evaluación
+                    </button>
+                </div>
+                <div id="unit-badge-indicator" class="text-xs font-bold px-3 py-1.5 rounded-lg hidden sm:block" style="background-color: #1269A8; color: #F7D615;">
+                    Unidad I • Competencia 1
+                </div>
+            </div>
+        </nav>
+
+        <!-- LIENZO DE CONTENIDO DE LA PIZARRA -->
+        <main id="pizarra-canvas" class="flex-grow p-4 sm:p-6 lg:p-8 space-y-6">
+            <!-- El contenido se renderiza dinámicamente mediante JS -->
+        </main>
+
+        <!-- PIE DE PIZARRA -->
+        <footer class="px-6 py-3 text-xs flex flex-col sm:flex-row justify-between items-center gap-2 border-t-2" style="background-color: #ffffff; border-color: #54887D; color: #54887D;">
+            <span class="font-bold">Colegio Montano • Innovación Educativa en Aula</span>
+            <span>Guía Interactiva Autónoma • Lista para Canvas Education</span>
+        </footer>
+
+    </div>
+
+    <script>
+        // ============================================================================
+        // BASE DE DATOS PEDAGÓGICA COMPLETA POR UNIDAD (4 UNIDADES - TICS 4TO BACH.)
+        // ============================================================================
+        const curriculumData = [
+            // ========================================================================
+            // UNIDAD I: PROCESAMIENTO Y PRODUCTIVIDAD
+            // ========================================================================
+            {
+                id: 0,
+                codigo: "Unidad I • Competencia 1",
+                titulo: "UNIDAD I: Procesamiento y Productividad Ofimática",
+                subtitulo: "Funciones del Sistema Operativo, Procesador de Textos, Hojas de Cálculo, Gráficos y Organización Jerárquica de Archivos",
+                teoria: {
+                    introduccion: "En Cuarto Bachillerato en Ciencias y Letras, el dominio de las herramientas de productividad digital constituye la base para investigar, redactar informes científicos y analizar datos cuantitativos. Esta unidad integra el manejo técnico del computador personal, la arquitectura de carpetas y el uso avanzado de suites ofimáticas.",
+                    bloques: [
+                        {
+                            titulo: "1.1. Sistema Operativo, Hardware Responsable y Procesador de Textos",
+                            contenido: "El uso responsable del computador personal implica gestionar adecuadamente sus componentes físicos (periféricos de entrada/salida, almacenamiento y ergonomía) junto con el sistema operativo. En el procesador de palabras (Word/Docs), la configuración profesional exige definir el idioma de corrección, aplicar estilos jerárquicos, configurar márgenes y tamaño de página, insertar encabezados y pies de página dinámicos, y estructurar información mediante tablas, conversión de texto a tabla, organigramas y diagramas SmartArt.",
+                            puntosClave: [
+                                "Configuración de página: Márgenes (ej. 2.54 cm norma APA), orientación vertical/horizontal y saltos de sección.",
+                                "Tablas y diagramas: Conversión rápida de texto delimitado por tabulaciones o comas en tablas estructuradas.",
+                                "Software especializado: Diferenciación entre procesadores de palabras (texto), gestores de bases de datos (registros relacionales) y software estadístico (análisis numérico)."
+                            ]
+                        },
+                        {
+                            titulo: "1.2. Hojas de Cálculo: Fórmulas, Funciones Matemáticas y Gráficos",
+                            contenido: "La hoja de cálculo (Excel/Calc) permite automatizar operaciones mediante fórmulas (iniciadas con '=') y funciones predefinidas. Utiliza referencias relativas (A1), absolutas ($A$1) y mixtas ($A1). Además, transforma matrices numéricas en representaciones visuales: gráficos de columnas (comparación), líneas (tendencias temporales) y circulares/pastel (proporciones porcentuales).",
+                            puntosClave: [
+                                "Funciones esenciales: =SUMA(), =PROMEDIO(), =MAX(), =MIN(), =CONTAR.SI(), =SI().",
+                                "Gráficos personalizados: Inclusión obligatoria de título descriptivo, etiquetas de datos, leyenda y ejes rotulados."
+                            ]
+                        },
+                        {
+                            titulo: "1.3. Arquitectura Jerárquica de Carpetas y Tipos de Archivos",
+                            contenido: "La gestión eficiente de la información requiere una estructura en árbol (carpeta raíz -> subcarpetas por materia/unidad -> archivos con nomenclatura estándar). Cada archivo posee una extensión que determina su formato y programa asociado (.docx, .xlsx, .pdf, .csv, .jpg, .zip).",
+                            puntosClave: [
+                                "Ruta absoluta ejemplo: C:\\Users\\Estudiante\\Documents\\4to_Bach\\TICS\\Unidad_1\\Informe_Lab.pdf",
+                                "Ciclo de resolución de problemas: Recolección de datos -> Tabulación -> Procesamiento matemático -> Graficación -> Informe ejecutivo."
+                            ]
+                        }
+                    ]
+                },
+                ejemplos: {
+                    basico: [
+                        {
+                            titulo: "Ejemplo Básico 1: Configuración de Encabezado y Numeración de Página",
+                            enunciado: "Un estudiante debe entregar un ensayo de Literatura en procesador de texto con encabezado institucional y numeración en el pie de página.",
+                            resolucion: "1. Ir a la pestaña 'Insertar' -> 'Encabezado' y escribir 'Colegio Montano - 4to Bachillerato'.\n2. Ir a 'Insertar' -> 'Número de página' -> 'Final de página' -> 'Número sin formato 2' (centrado).\n3. Presionar 'Cerrar encabezado y pie de página' o doble clic en el cuerpo del documento."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 2: Conversión de Texto Delimitado a Tabla",
+                            enunciado: "Se tiene una lista de 4 estudiantes separada por comas: 'Nombre,Edad,Sección' y se desea convertir en una tabla formal de 3 columnas.",
+                            resolucion: "1. Seleccionar todas las líneas de texto.\n2. Ir a 'Insertar' -> 'Tabla' -> 'Convertir texto en tabla'.\n3. En 'Separar texto en', seleccionar 'Comas' y verificar que indique 'Número de columnas: 3'.\n4. Hacer clic en 'Aceptar' y aplicar un estilo de tabla con encabezados sombreados."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 3: Fórmula Básica de Suma y Promedio en Hoja de Cálculo",
+                            enunciado: "En las celdas B2, B3 y B4 se encuentran las notas de tres exámenes cortos: 85, 90 y 78. Calcular el total y el promedio en B5 y B6.",
+                            resolucion: "1. En la celda B5 escribir: =SUMA(B2:B4) -> Resultado: 253.\n2. En la celda B6 escribir: =PROMEDIO(B2:B4) -> Resultado: 84.33.\n3. Aplicar formato numérico a 2 decimales."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 4: Identificación de Extensiones de Archivo",
+                            enunciado: "Clasificar los siguientes archivos según su programa de origen: Presupuesto.xlsx, Carta_Formal.docx, Manual_Usuario.pdf, Logo_Colegio.png.",
+                            resolucion: "• Presupuesto.xlsx -> Hoja de cálculo (Microsoft Excel).\n• Carta_Formal.docx -> Procesador de palabras (Microsoft Word).\n• Manual_Usuario.pdf -> Documento portátil de solo lectura (Adobe Acrobat / Navegador).\n• Logo_Colegio.png -> Imagen rasterizada con soporte de transparencia."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 5: Diseño de Organigrama Jerárquico",
+                            enunciado: "Representar visualmente la directiva del aula (Presidente, Vicepresidente, Secretario y Tesorero) dentro de un documento de texto.",
+                            resolucion: "1. Ubicar el cursor en el documento e ir a 'Insertar' -> 'SmartArt'.\n2. Elegir la categoría 'Jerarquía' -> 'Organigrama'.\n3. Escribir 'Presidente' en el nodo superior y los tres cargos restantes en los nodos subordinados del segundo nivel."
+                        }
+                    ],
+                    intermedio: [
+                        {
+                            titulo: "Ejemplo Intermedio 1: Uso de Referencia Absoluta para Cálculo de IVA (12%)",
+                            enunciado: "En la celda E1 está almacenada la tasa del IVA (12%). En el rango B2:B6 están los precios sin IVA de 5 productos. Calcular el IVA en C2:C6 arrastrando una sola fórmula.",
+                            resolucion: "1. En la celda C2 escribir la fórmula: =B2*$E$1 (los signos '$' fijan la columna E y la fila 1).\n2. Presionar Enter y arrastrar el controlador de relleno desde C2 hasta C6.\n3. Verificar que en C6 la fórmula resultante sea =B6*$E$1 sin desplazarse hacia E6."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 2: Función Condicional =SI() para Estado Académico",
+                            enunciado: "La nota mínima de aprobación en el Colegio Montano es 60 puntos. Si la nota final está en D2, mostrar 'Aprobado' o 'Mejoramiento'.",
+                            resolucion: "1. En la celda E2 ingresar: =SI(D2>=60, \"Aprobado\", \"Mejoramiento\").\n2. Si D2 contiene 74, la función evalúa 74>=60 (VERDADERO) y devuelve 'Aprobado'.\n3. Si D2 contiene 58, evalúa FALSO y devuelve 'Mejoramiento'."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 3: Orientación Mixta de Páginas en un Mismo Documento",
+                            enunciado: "Un informe de Biología tiene 3 páginas verticales, pero en la página 4 necesita insertar una tabla estadística ancha en orientación horizontal, volviendo a vertical en la página 5.",
+                            resolucion: "1. Al final de la página 3 ir a 'Disposición' -> 'Saltos' -> 'Salto de sección: Página siguiente'.\n2. En la página 4 cambiar 'Orientación' a 'Horizontal'.\n3. Al final de la página 4 insertar otro 'Salto de sección: Página siguiente' y cambiar la página 5 a 'Vertical'."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 4: Gráfico Combinado de Columnas con Etiquetas Personalizadas",
+                            enunciado: "Representar las ventas trimestrales (Q1, Q2, Q3, Q4) de una cooperativa estudiantil mostrando los valores exactos sobre cada barra.",
+                            resolucion: "1. Seleccionar el rango de trimestres y montos (A1:B5).\n2. Ir a 'Insertar' -> 'Gráfico de columnas agrupadas'.\n3. Hacer clic en el botón '+' junto al gráfico, activar 'Etiquetas de datos' y editar el título a 'Ingresos Trimestrales Cooperativa 2027'."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 5: Estructura Jerárquica de Carpetas para Ciclo Escolar",
+                            enunciado: "Diseñar una estructura de directorios limpia para organizar los 4 bimestres del curso de TICS.",
+                            resolucion: "Crear la carpeta raíz 'TICS_4to_Bachillerato_2027' -> Dentro crear 4 subcarpetas: '01_Unidad_I', '02_Unidad_II', '03_Unidad_III', '04_Unidad_IV' -> Dentro de cada unidad crear 'Teoria', 'Laboratorios' y 'Proyectos'."
+                        }
+                    ],
+                    avanzado: [
+                        {
+                            titulo: "Ejemplo Avanzado 1: Análisis Estadístico con =CONTAR.SI() y =SUMAR.SI()",
+                            enunciado: "En una encuesta de 50 estudiantes sobre transporte escolar (Columna B: 'Bus', 'Carro', 'Caminando') y gasto semanal (Columna C), calcular cuántos usan 'Bus' y cuánto gastan en total.",
+                            resolucion: "1. Conteo de estudiantes en Bus: =CONTAR.SI(B2:B51, \"Bus\").\n2. Suma de gasto solo de quienes usan Bus: =SUMAR.SI(B2:B51, \"Bus\", C2:C51).\n3. Promedio de gasto de ese grupo: dividir el resultado 2 entre el resultado 1."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 2: Validación de Datos y Formato Condicional Dinámico",
+                            enunciado: "Restringir una columna de calificaciones para que solo acepte enteros entre 0 y 100, resaltando automáticamente en rojo las notas menores a 60.",
+                            resolucion: "1. Seleccionar el rango -> Pestaña 'Datos' -> 'Validación de datos' -> Permitir: 'Número entero', Mínimo: 0, Máximo: 100.\n2. Ir a 'Inicio' -> 'Formato condicional' -> 'Reglas para resaltar celdas' -> 'Es menor que' -> Escribir 60 y elegir relleno rojo claro."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 3: Fórmulas Anidadas con =SI() Múltiple para Escala Literal",
+                            enunciado: "Asignar literal según nota en A2: 'Excelente' (90-100), 'Muy Bueno' (80-89), 'Satisfactorio' (60-79), 'Insuficiente' (<60).",
+                            resolucion: "Ingresar la fórmula anidada:\n=SI(A2>=90,\"Excelente\",SI(A2>=80,\"Muy Bueno\",SI(A2>=60,\"Satisfactorio\",\"Insuficiente\")))"
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 4: Tabla Dinámica y Gráfico Circular de Porcentajes",
+                            enunciado: "Resumir una base de datos de 200 registros de reciclaje por tipo de material (Plástico, Papel, Vidrio) mostrando el porcentaje que representa cada uno.",
+                            resolucion: "1. Seleccionar la tabla -> 'Insertar' -> 'Tabla dinámica'.\n2. Arrastrar 'Material' a Filas y 'Peso (kg)' a Valores.\n3. Clic derecho en Valores -> 'Mostrar valores como' -> '% del total general' e insertar un Gráfico Circular 2D."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 5: Integración Completa: Datos -> Estadística -> Informe Ejecutivo",
+                            enunciado: "Resolver un problema de consumo eléctrico domiciliario de 6 meses mediante tabulación, cálculo de variación porcentual y reporte formal.",
+                            resolucion: "1. Tabular kWh mensuales en Excel (Enero-Junio).\n2. Calcular variación mensual: =(B3-B2)/B2 en formato porcentaje.\n3. Generar gráfico de líneas de tendencia.\n4. Exportar tabla y gráfico a Word con portada, análisis interpretativo y conclusiones."
+                        }
+                    ]
+                },
+                ejercicios: {
+                    basico: [
+                        { enunciado: "1. Crea un documento en procesador de texto con márgenes estrechos (1.27 cm), selecciona el idioma Español (Guatemala) y redacta un párrafo de 5 líneas sobre el cuidado del hardware." },
+                        { enunciado: "2. Convierte la siguiente lista delimitada por guiones en una tabla de 2 columnas y 4 filas: 'Componente - Función | CPU - Procesamiento | RAM - Memoria temporal | SSD - Almacenamiento'." },
+                        { enunciado: "3. En una hoja de cálculo, ingresa los gastos diarios de lunes a viernes en las celdas A2:A6 y utiliza la función =SUMA() en A7 y =PROMEDIO() en A8." },
+                        { enunciado: "4. Escribe las extensiones de archivo correspondientes a: a) Documento de texto editable, b) Libro de hoja de cálculo, c) Presentación electrónica, d) Archivo comprimido." },
+                        { enunciado: "5. Inserta un diagrama SmartArt de tipo 'Ciclo' para ilustrar las 4 fases del procesamiento de datos: Entrada, Proceso, Salida y Almacenamiento." }
+                    ],
+                    intermedio: [
+                        { enunciado: "1. Diseña una factura sencilla en Excel con 5 artículos, cantidad y precio unitario. Utiliza una referencia absoluta ($F$1) para calcular el 12% de IVA y el total a pagar." },
+                        { enunciado: "2. Aplica la función =SI() en una tabla de inventario para mostrar 'Reabastecer' cuando la existencia en bodega sea menor a 10 unidades, y 'Stock Óptimo' en caso contrario." },
+                        { enunciado: "3. Crea un documento de 3 páginas donde la página 1 sea vertical, la página 2 sea horizontal con un organigrama institucional, y la página 3 vuelva a ser vertical." },
+                        { enunciado: "4. Elabora un gráfico de columnas comparando el rendimiento académico de 4 materias y personaliza los colores institucionales (Azul #1269A8 y Amarillo #F7D615)." },
+                        { enunciado: "5. Organiza en tu computadora una estructura jerárquica de 3 niveles de profundidad para guardar tus proyectos de Ciencias, Letras y TICS, y captura la vista de árbol." }
+                    ],
+                    avanzado: [
+                        { enunciado: "1. Construye una base de datos de 15 estudiantes con notas de 4 unidades. Usa =PROMEDIO(), =MAX(), =MIN(), =CONTAR.SI() para aprobados (>=60) y formato condicional." },
+                        { enunciado: "2. Implementa una fórmula =SI() anidada de 3 niveles para calcular bonificaciones salariales: 15% si ventas > Q10,000; 8% si ventas > Q5,000; 0% si es menor o igual." },
+                        { enunciado: "3. Genera un gráfico circular que muestre la distribución porcentual del presupuesto familiar (Alimentación, Educación, Transporte, Ahorro) con etiquetas externas." },
+                        { enunciado: "4. Diseña un informe estadístico en procesador de palabras que integre encabezado diferente en la primera página, numeración romana en el índice y arábiga en el desarrollo." },
+                        { enunciado: "5. Resuelve un estudio de caso de ahorro de agua en el colegio: recolecta 10 datos ficticios, calcula medidas de tendencia central, grafica y redacta 3 recomendaciones." }
+                    ]
+                },
+                reflexion: [
+                    "1. ¿Por qué es fundamental estructurar los archivos mediante carpetas jerárquicas y nombres estandarizados antes de iniciar un proyecto de investigación colaborativo?",
+                    "2. ¿Qué diferencias prácticas existen entre almacenar datos en un procesador de palabras, una hoja de cálculo y un gestor de bases de datos?",
+                    "3. ¿De qué manera una mala elección del tipo de gráfico (por ejemplo, usar un gráfico circular para 25 categorías) puede distorsionar la interpretación de la información?"
+                ],
+                evaluacion: [
+                    {
+                        pregunta: "Problema 1 (Hojas de Cálculo): Si la celda B2 contiene el precio Q250.00 y la celda G1 contiene el descuento del 15% (0.15), escribe la fórmula exacta que debes colocar en C2 para calcular el monto del descuento de forma que pueda copiarse hacia abajo sin que cambie la referencia a G1.",
+                        solucion: "Fórmula correcta: =B2*$G$1\nExplicación: B2 es una referencia relativa (cambiará a B3, B4, etc. al arrastrar), mientras que $G$1 es una referencia absoluta que mantiene fija tanto la columna G como la fila 1."
+                    },
+                    {
+                        pregunta: "Problema 2 (Procesador de Textos): Necesitas que la portada de tu trabajo no muestre número de página, pero que la página 2 comience con el número 1. ¿Qué herramientas debes combinar?",
+                        solucion: "Paso 1: Insertar un 'Salto de sección (Página siguiente)' al final de la portada.\nPaso 2: Entrar al pie de página de la sección 2 y desactivar 'Vincular al anterior'.\nPaso 3: Ir a 'Número de página' -> 'Formato del número de página' -> 'Iniciar en: 1' y luego insertar el número."
+                    },
+                    {
+                        pregunta: "Problema 3 (Lógica Condicional): Escribe una función =SI() que evalúe la celda D5 (temperatura en °C). Si es mayor a 37.5 debe mostrar 'Alerta Fiebre', de lo contrario debe mostrar 'Temperatura Normal'.",
+                        solucion: "Fórmula correcta: =SI(D5>37.5, \"Alerta Fiebre\", \"Temperatura Normal\")\nExplicación: El operador '>' evalúa estrictamente valores superiores a 37.5 y devuelve la primera cadena de texto si se cumple."
+                    },
+                    {
+                        pregunta: "Problema 4 (Visualización de Datos): Se desea mostrar la evolución del crecimiento de una planta medido cada 3 días durante un mes. ¿Qué tipo de gráfico es el más adecuado y por qué?",
+                        solucion: "Tipo de gráfico: Gráfico de Líneas (o Dispersión XY).\nJustificación: Permite visualizar claramente la tendencia continua y la tasa de cambio a lo largo del tiempo, a diferencia del gráfico circular que solo muestra proporciones estáticas."
+                    }
+                ]
+            },
+
+            // ========================================================================
+            // UNIDAD II: CONSTRUCCIÓN COLECTIVA Y WEB
+            // ========================================================================
+            {
+                id: 1,
+                codigo: "Unidad II • Competencia 2",
+                titulo: "UNIDAD II: Construcción Colectiva del Conocimiento y Web",
+                subtitulo: "Mapas Conceptuales, Diseño de Páginas Web, Blogs, Foros Virtuales, Integración Ofimática y Recursos Multimedia",
+                teoria: {
+                    introduccion: "Las TIC transforman al estudiante de un consumidor pasivo de información en un creador y colaborador activo. Esta unidad aborda la producción de recursos visuales, la publicación estructurada en la web mediante blogs y páginas HTML, la comunicación asertiva en foros y correo electrónico, y la integración dinámica entre herramientas ofimáticas.",
+                    bloques: [
+                        {
+                            titulo: "2.1. Síntesis Visual, Diseño Web, Blogs y Colaboración Ética",
+                            contenido: "La organización gráfica del conocimiento mediante mapas conceptuales y presentaciones de alto impacto facilita la comprensión. Al llevar estos contenidos a la web, los blogs permiten publicaciones cronológicas con interacción mediante comentarios, mientras que el diseño web básico estructura información permanente mediante etiquetas HTML e hipervínculos.",
+                            puntosClave: [
+                                "Netiqueta y colaboración: Uso formal del correo electrónico (Asunto claro, saludo, cuerpo conciso, despedida) y argumentación respetuosa en foros de debate.",
+                                "Ética y legalidad: Respeto a los derechos de autor (Copyright), uso de licencias Creative Commons y citación obligatoria de fuentes."
+                            ]
+                        },
+                        {
+                            titulo: "2.2. Integración de Documentos Combinados (Word, Excel, PowerPoint)",
+                            contenido: "Las suites ofimáticas permiten vincular datos entre aplicaciones para evitar duplicidad de esfuerzos y errores manuales. Un ejemplo clave es la Combinación de Correspondencia (Mail Merge), que conecta una base de datos en Excel con una plantilla en Word para generar decenas de cartas o diplomas personalizados automáticamente.",
+                            puntosClave: [
+                                "Vinculación dinámica (OLE): Pegar un gráfico de Excel en PowerPoint como 'Vincular datos' para que se actualice en tiempo real.",
+                                "Ordenamiento y filtrado: Preparar la tabla fuente en Excel antes de combinar correspondencia."
+                            ]
+                        },
+                        {
+                            titulo: "2.3. Recursos Multimedia e Hipervínculos Interactivos",
+                            contenido: "El uso estratégico de imágenes optimizadas, animaciones sutiles e hipervínculos convierte documentos estáticos en experiencias interactivas no lineales (menús de navegación internos, enlaces a marcadores y recursos externos).",
+                            puntosClave: [
+                                "Regla de diseño multimedia: Máximo 6 líneas por diapositiva, alto contraste de color y animaciones con propósito pedagógico.",
+                                "Hipervínculos internos: Enlazar un índice visual hacia diapositivas específicas o marcadores dentro de un documento."
+                            ]
+                        }
+                    ]
+                },
+                ejemplos: {
+                    basico: [
+                        {
+                            titulo: "Ejemplo Básico 1: Redacción Formal de Correo Electrónico Académico",
+                            enunciado: "Enviar la tarea de TICS al docente adjuntando un archivo PDF.",
+                            resolucion: "• Para: jcastaneda@colegiomontano.edu.gt\n• Asunto: Entrega Guía Unidad II - Juan Pérez - 4to Bachillerato A\n• Cuerpo: Estimado Profesor Castañeda, adjunto mi guía resuelta en formato PDF. Saludos cordiales, Juan Pérez.\n• Adjunto: Guia_U2_JuanPerez.pdf"
+                        },
+                        {
+                            titulo: "Ejemplo Básico 2: Inserción de Hipervínculo Externo en Documento",
+                            enunciado: "Enlazar el texto 'Portal CNB Guatemala' hacia la dirección oficial del Ministerio de Educación.",
+                            resolucion: "1. Seleccionar el texto 'Portal CNB Guatemala'.\n2. Presionar Ctrl + K (o clic derecho -> 'Vínculo').\n3. Pegar la URL https://cnbguatemala.org en el campo 'Dirección' y aceptar."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 3: Creación de Estructura Básica de Página Web en HTML",
+                            enunciado: "Escribir el esqueleto mínimo de una página web con un título principal y un párrafo de bienvenida.",
+                            resolucion: "<!DOCTYPE html>\n<html>\n<head><title>Mi Sitio 4to Bach</title></head>\n<body>\n  <h1>Bienvenidos a mi Portafolio Digital</h1>\n  <p>Curso de TICS - Colegio Montano.</p>\n</body>\n</html>"
+                        },
+                        {
+                            titulo: "Ejemplo Básico 4: Configuración de Entrada en un Blog Educativo",
+                            enunciado: "Publicar un artículo corto en Blogger/WordPress sobre energías renovables.",
+                            resolucion: "1. Hacer clic en 'Nueva entrada'.\n2. Escribir un título atractivo, redactar 2 párrafos, insertar una imagen libre de derechos.\n3. Asignar etiquetas ('Ciencias', 'Ecología', '4toBach') y pulsar 'Publicar'."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 5: Aplicación de Animación de Entrada Sutil en Diapositiva",
+                            enunciado: "Hacer que los 3 puntos clave de una diapositiva aparezcan uno por uno al hacer clic durante la exposición.",
+                            resolucion: "1. Seleccionar el cuadro de texto con las 3 viñetas.\n2. Ir a la pestaña 'Animaciones' -> Elegir 'Aparecer' o 'Desvanecer'.\n3. Verificar en 'Opciones de efectos' que esté marcado 'Por párrafo' y en Inicio: 'Al hacer clic'."
+                        }
+                    ],
+                    intermedio: [
+                        {
+                            titulo: "Ejemplo Intermedio 1: Combinación de Correspondencia (Excel + Word)",
+                            enunciado: "Generar 30 diplomas personalizados usando una lista de estudiantes en Excel (Columnas: Nombre, Promedio) y una plantilla en Word.",
+                            resolucion: "1. En Word ir a 'Correspondencia' -> 'Seleccionar destinatarios' -> 'Usar una lista existente' y elegir el archivo Excel.\n2. Ubicar el cursor en el diploma e insertar los campos «Nombre» y «Promedio».\n3. Hacer clic en 'Finalizar y combinar' -> 'Editar documentos individuales'."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 2: Vinculación Dinámica de Gráfico Excel en PowerPoint",
+                            enunciado: "Incrustar un gráfico de encuesta en PowerPoint de modo que si cambian los datos en Excel, la presentación se actualice sola.",
+                            resolucion: "1. Copiar el gráfico en Excel (Ctrl + C).\n2. En PowerPoint ir a 'Inicio' -> flecha bajo 'Pegar' -> 'Pegado especial' -> seleccionar 'Pegar vínculo'.\n3. Al modificar una celda en Excel, en PowerPoint hacer clic derecho sobre el gráfico -> 'Actualizar vínculo'."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 3: Navegación Interna mediante Marcadores en Word",
+                            enunciado: "Crear un botón o enlace en la página 10 ('Volver al Índice') que lleve instantáneamente al inicio del documento.",
+                            resolucion: "1. Ir al título del Índice en la página 1 -> 'Insertar' -> 'Marcador' -> Nombrarlo 'Inicio_Indice' y agregar.\n2. Ir a la página 10, escribir 'Volver al Índice', seleccionarlo -> 'Vínculo' -> 'Lugar de este documento' -> elegir 'Inicio_Indice'."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 4: Participación Argumentada en Foro Virtual de Debate",
+                            enunciado: "Responder a la postura de un compañero sobre el uso de Inteligencia Artificial en tareas escolares aplicando netiqueta.",
+                            resolucion: "1. Saludar por su nombre al compañero.\n2. Reconocer un punto válido de su aporte.\n3. Presentar un contraargumento respaldado con una fuente confiable y cerrar con una pregunta abierta para continuar el diálogo."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 5: Mapa Conceptual Digital con Conectores y Palabras Enlace",
+                            enunciado: "Estructurar un mapa conceptual sobre 'Licencias Creative Commons' con jerarquía clara.",
+                            resolucion: "1. Concepto raíz arriba: 'Licencias Creative Commons'.\n2. Palabra enlace: 'se dividen en atributos como'.\n3. Nodos hijos: 'Reconocimiento (BY)', 'No Comercial (NC)', 'Sin Obras Derivadas (ND)' y 'Compartir Igual (SA)'."
+                        }
+                    ],
+                    avanzado: [
+                        {
+                            titulo: "Ejemplo Avanzado 1: Presentación Interactiva Tipo Kiosco con Menú Hipervinculado",
+                            enunciado: "Diseñar una presentación multimedia de 5 diapositivas donde el usuario solo pueda navegar usando botones de acción internos.",
+                            resolucion: "1. Ir a 'Presentación con diapositivas' -> 'Configuración de la presentación' -> Elegir 'Examinada en exposición (pantalla completa)' (bloquea el avance con clic aleatorio).\n2. En la diapositiva 1 crear 4 botones con hipervínculo a las diapositivas 2, 3, 4 y 5.\n3. Colocar un botón 'Inicio' con vínculo a la diapositiva 1 en todas las demás."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 2: Página Web Multisección con Enlaces Internos (Anclas HTML)",
+                            enunciado: "Construir una página HTML con un menú superior que salte suavemente a las secciones #teoria, #galeria y #contacto.",
+                            resolucion: "<nav>\n  <a href=\"#teoria\">Teoría</a> |\n  <a href=\"#galeria\">Galería</a>\n</nav>\n<section id=\"teoria\"><h2>Sección Teórica</h2></section>\n<section id=\"galeria\"><h2>Galería Multimedia</h2></section>"
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 3: Combinación de Correspondencia con Reglas Condicionales",
+                            enunciado: "Al combinar cartas de calificaciones desde Excel hacia Word, insertar automáticamente el mensaje '¡Felicitaciones por su cuadro de honor!' solo si el promedio es >= 90.",
+                            resolucion: "1. En Word ir a 'Correspondencia' -> 'Reglas' -> 'Si... Entonces... Sino...'.\n2. Configurar: Nombre de campo 'Promedio', Comparación 'Mayor o igual que', Comparar con '90'.\n3. En 'Insertar este texto' escribir el mensaje de felicitación y dejar el 'Sino' en blanco."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 4: Auditoría de Derechos de Autor en un Blog Colaborativo",
+                            enunciado: "Revisar 4 entradas de un blog estudiantil para asegurar cumplimiento ético y legal antes de su publicación pública.",
+                            resolucion: "1. Verificar que todas las imágenes provengan de bancos libres (Unsplash, Pixabay, Wikimedia) y tengan atribución.\n2. Comprobar que las citas textuales menores a 40 palabras estén entrecomilladas con autor y año.\n3. Incluir un pie de página con licencia CC BY-NC-SA 4.0."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 5: Ecosistema Digital Integrado (Encuesta -> Análisis -> Web/Blog)",
+                            enunciado: "Ejecutar un proyecto grupal sobre hábitos de lectura juvenil integrando 4 herramientas digitales.",
+                            resolucion: "1. Recolectar datos en formulario digital y exportar a Excel.\n2. Ordenar datos y crear gráficos en Excel.\n3. Redactar informe ejecutivo combinado en Word.\n4. Publicar resumen interactivo con gráficos incrustados en el Blog del curso."
+                        }
+                    ]
+                },
+                ejercicios: {
+                    basico: [
+                        { enunciado: "1. Elabora un mapa conceptual digital sobre las ventajas de los foros virtuales educativos usando al menos 8 conceptos y palabras de enlace." },
+                        { enunciado: "2. Redacta un correo electrónico formal dirigido a la coordinación académica solicitando permiso para realizar una exposición multimedia en el salón audiovisual." },
+                        { enunciado: "3. Crea un documento en Word con una lista de 5 sitios educativos confiables y configura cada nombre como un hipervínculo funcional." },
+                        { enunciado: "4. Escribe el código HTML básico de una página web que contenga un encabezado <h1> con tu nombre, un subtítulo <h2> con tu grado y una lista <ul> de 3 pasatiempos." },
+                        { enunciado: "5. Diseña 3 diapositivas sobre 'Seguridad en Internet' aplicando transiciones suaves y animaciones de entrada únicamente en los títulos." }
+                    ],
+                    intermedio: [
+                        { enunciado: "1. Realiza una combinación de correspondencia conectando una tabla de Excel (10 registros con Nombre, Curso y Nota) con una plantilla de boleta de calificaciones en Word." },
+                        { enunciado: "2. Crea una presentación en PowerPoint de 4 diapositivas donde la diapositiva 1 funcione como menú principal con hipervínculos hacia las otras 3, y cada una tenga un botón de retorno." },
+                        { enunciado: "3. Pega de forma vinculada una tabla de presupuestos de Excel dentro de un documento de Word, modifica un dato en Excel y demuestra la actualización automática." },
+                        { enunciado: "4. Diseña la estructura de una entrada de blog sobre 'Ética Digital y Derechos de Autor', incluyendo título, imagen con atribución de fuente, subtítulos y 3 etiquetas." },
+                        { enunciado: "5. En un documento de 5 páginas, crea 4 marcadores en los títulos de cada capítulo e inserta en la portada hipervínculos internos hacia cada marcador." }
+                    ],
+                    avanzado: [
+                        { enunciado: "1. Desarrolla una página web completa en un archivo HTML con menú de navegación por anclas (#inicio, #proyectos, #recursos), tabla de horarios y enlaces externos." },
+                        { enunciado: "2. Configura una presentación interactiva en modo Kiosco (sin avance con clic libre) sobre 'Historia de la Computación', usando botones de acción e imágenes animadas." },
+                        { enunciado: "3. Ejecuta una combinación de correspondencia avanzada en Word utilizando una regla 'Si...Entonces...Sino' para clasificar automáticamente a los destinatarios según su edad." },
+                        { enunciado: "4. Realiza una revisión crítica de un sitio web educativo aplicando una lista de cotejo de 5 criterios: autoría, actualidad, navegabilidad, multimedia y licenciamiento." },
+                        { enunciado: "5. Integra un proyecto colaborativo: ordena una tabla de 20 datos en Excel, vincula su gráfico a PowerPoint y exporta la presentación a formato PDF interactivo." }
+                    ]
+                },
+                reflexion: [
+                    "1. ¿Cómo cambia la responsabilidad ética de un estudiante cuando pasa de entregar una tarea impresa al docente a publicarla abierta al mundo en un blog o página web?",
+                    "2. ¿Qué riesgos implica copiar y pegar información sin atribución de fuentes en entornos académicos y profesionales, y cómo las licencias Creative Commons facilitan el compartir legalmente?",
+                    "3. ¿Por qué el diseño excesivo de animaciones y saturación de texto en una presentación multimedia perjudica la comunicación efectiva en lugar de mejorarla?"
+                ],
+                evaluacion: [
+                    {
+                        pregunta: "Problema 1 (Integración Ofimática): Tienes una base de datos en Excel con 120 padres de familia y necesitas enviarles una circular personalizada con el nombre de cada hijo. ¿Qué herramienta de Word debes utilizar y cuál es el requisito indispensable de la tabla de Excel?",
+                        solucion: "Herramienta: Combinación de Correspondencia (Pestaña Correspondencia).\nRequisito indispensable: La primera fila de la hoja de Excel debe contener encabezados claros y únicos sin celdas combinadas (ej. Nombre_Padre, Nombre_Estudiante, Grado)."
+                    },
+                    {
+                        pregunta: "Problema 2 (Diseño Web HTML): Observa el siguiente código: <a href=\"www.google.com\">Ir a Google</a>. ¿Por qué fallará el enlace al abrir el archivo HTML localmente y cómo se corrige?",
+                        solucion: "Fallo: Falta el protocolo 'https://', por lo que el navegador buscará un archivo local llamado 'www.google.com' en la carpeta del computador.\nCorrección: <a href=\"https://www.google.com\" target=\"_blank\">Ir a Google</a>."
+                    },
+                    {
+                        pregunta: "Problema 3 (Multimedia e Interactividad): ¿Cuál es la diferencia técnica entre insertar un gráfico de Excel en PowerPoint usando 'Pegar (mantener formato de origen)' frente a 'Pegado especial -> Pegar vínculo'?",
+                        solucion: "'Pegar' crea una copia estática independiente dentro de PowerPoint. 'Pegar vínculo' establece una conexión dinámica con el archivo Excel original; si los números cambian en Excel, el gráfico de PowerPoint se actualiza automáticamente."
+                    },
+                    {
+                        pregunta: "Problema 4 (Ética y Legalidad): Encuentras una fotografía perfecta en Internet para ilustrar tu blog estudiantil, pero no indica ningún tipo de licencia ni autor. ¿Es ético y legal publicarla directamente? Justifica.",
+                        solucion: "Respuesta: No es legal ni ético. Por defecto, toda obra original sin licencia explícita está protegida por derechos de autor (Todos los derechos reservados). Se debe buscar imágenes en repositorios con dominio público (CC0) o licencias Creative Commons y citar al autor."
+                    }
+                ]
+            },
+
+            // ========================================================================
+            // UNIDAD III: NAVEGACIÓN Y GESTIÓN DOCUMENTAL
+            // ========================================================================
+            {
+                id: 2,
+                codigo: "Unidad III • Competencia 3",
+                titulo: "UNIDAD III: Navegación, Búsqueda Científica y Gestión Documental",
+                subtitulo: "Motores de Búsqueda, Bibliotecas Virtuales, Brecha Digital, Seguridad Informática y Documentos Comerciales",
+                teoria: {
+                    introduccion: "En la era de la sobreabundancia informativa (infoxicación), saber navegar implica aplicar estrategias avanzadas de búsqueda, validar la rigorosidad científica de las fuentes (como en ciencias biológicas), proteger la integridad de los sistemas y estructurar documentos comerciales y administrativos formales.",
+                    bloques: [
+                        {
+                            titulo: "3.1. Navegadores, Búsqueda Científica y Brecha Digital",
+                            contenido: "Los navegadores web (Chrome, Firefox, Edge) son puertas de acceso a motores de búsqueda. Para investigaciones rigurosas (por ejemplo, en ciencias biológicas), se emplean operadores booleanos (AND, OR, NOT, comillas exactas, filtro site: o filetype:pdf). Asimismo, analizamos la Brecha Digital: la desigualdad en el acceso, uso y apropiación de las TIC entre distintos grupos socioeconómicos y regiones.",
+                            puntosClave: [
+                                "Operadores avanzados: \"célula eucariota\" filetype:pdf site:.edu",
+                                "Dimensiones de la brecha digital: Brecha de acceso (infraestructura/internet), brecha de uso (competencias digitales) y brecha de calidad de uso."
+                            ]
+                        },
+                        {
+                            titulo: "3.2. Bibliotecas Virtuales, Enciclopedias y Seguridad Digital",
+                            contenido: "Las bibliotecas virtuales (SciELO, Redalyc, Google Académico, Biblioteca Virtual Miguel de Cervantes) garantizan fuentes arbitradas por pares. Paralelamente, el uso responsable exige sistemas de protección: antivirus actualizados, cortafuegos (firewall), contraseñas robustas, verificación en dos pasos (2FA) y reconocimiento de ataques de phishing.",
+                            puntosClave: [
+                                "Criterios CRAAP para evaluar fuentes: Actualidad (Currency), Relevancia (Relevance), Autoridad (Authority), Exactitud (Accuracy) y Propósito (Purpose).",
+                                "Higiene de ciberseguridad: Verificar siempre el protocolo HTTPS y el dominio exacto antes de ingresar credenciales."
+                            ]
+                        },
+                        {
+                            titulo: "3.3. Documentos Comerciales, Formularios e Informes Administrativos",
+                            contenido: "En el ámbito laboral y comercial, las TIC permiten estandarizar comunicaciones mediante tablas, formularios estructurados e informes técnicos: cotizaciones, facturas, memorandos, actas, solicitudes y reportes financieros con cálculos automatizados.",
+                            puntosClave: [
+                                "Estructura de documento comercial: Membrete institucional, fecha, destinatario, cuerpo tabulado con cálculos exactos, condiciones y firma de autorización."
+                            ]
+                        }
+                    ]
+                },
+                ejemplos: {
+                    basico: [
+                        {
+                            titulo: "Ejemplo Básico 1: Búsqueda Exacta de Concepto Biológico en PDF",
+                            enunciado: "Buscar documentos en formato PDF que contengan la frase exacta 'fotosíntesis oxigénica'.",
+                            resolucion: "En la barra del buscador escribir exactamente:\n\"fotosíntesis oxigénica\" filetype:pdf\nLas comillas obligan a buscar la frase literal y filetype:pdf filtra únicamente documentos portátiles."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 2: Identificación de Indicadores de Seguridad en el Navegador",
+                            enunciado: "Verificar si un portal bancario o educativo es auténtico y cifra la comunicación.",
+                            resolucion: "1. Revisar que la URL comience con https:// (la 's' indica cifrado SSL/TLS).\n2. Hacer clic en el icono de candado/ajustes junto a la barra de direcciones para verificar que el certificado digital sea válido y pertenezca al dominio oficial."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 3: Estructura de un Memorando Interno",
+                            enunciado: "Redactar un memorando breve convocando a reunión de comité estudiantil.",
+                            resolucion: "MEMORANDO N.° 01-2027\nPARA: Integrantes Comité de Cultura\nDE: Coordinación Estudiantil\nFECHA: 15 de marzo de 2027\nASUNTO: Planificación Feria Científica\nCuerpo: Se les convoca el viernes a las 10:00 horas en el salón de audiovisuales."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 4: Uso de Biblioteca Virtual Académica (SciELO / Google Scholar)",
+                            enunciado: "Localizar un artículo científico publicado entre 2023 y 2027 sobre biodiversidad en Guatemala.",
+                            resolucion: "1. Ingresar a scholar.google.com.\n2. Escribir: biodiversidad Guatemala.\n3. En el panel izquierdo seleccionar el filtro 'Desde 2023' para obtener artículos recientes y arbitrados."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 5: Creación de Contraseña Robusta",
+                            enunciado: "Transformar una clave débil como 'juan2027' en una contraseña segura de al menos 12 caracteres.",
+                            resolucion: "Aplicar regla mnemotécnica con mayúsculas, minúsculas, números y símbolos: 'M0nt@n0_4B@ch!27' y activar la autenticación en dos pasos (2FA)."
+                        }
+                    ],
+                    intermedio: [
+                        {
+                            titulo: "Ejemplo Intermedio 1: Combinación de Operadores Booleanos en Investigación",
+                            enunciado: "Buscar artículos universitarios sobre genética humana excluyendo resultados relacionados con clonación animal.",
+                            resolucion: "Consulta en buscador:\n(\"genética humana\" OR \"genoma humano\") -clonación site:.edu\nEl operador OR amplía sinónimos, el signo '-' excluye el término no deseado y 'site:.edu' limita a instituciones educativas."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 2: Diseño de Cotización Comercial en Tabla Automatizada",
+                            enunciado: "Elaborar una cotización de equipo de cómputo con 4 ítems, subtotales por línea y total general.",
+                            resolucion: "1. Crear tabla con columnas: Código | Descripción | Cantidad | Precio Unitario | Subtotal.\n2. En cada fila calcular Cantidad × Precio Unitario.\n3. Al pie de la tabla agregar filas para: Subtotal Neto, IVA (12%) y Total Cotizado en Quetzales (Q)."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 3: Detección de Correo de Phishing (Suplantación de Identidad)",
+                            enunciado: "Analizar un correo sospechoso que dice: 'Su cuenta educativa será suspendida en 2 horas, haga clic aquí: http://montano-login-seguro.xyz'.",
+                            resolucion: "Señales de alerta detectadas:\n1. Sentido de urgencia artificial ('en 2 horas').\n2. Protocolo inseguro (http:// sin 's').\n3. Dominio falso (.xyz en lugar del dominio oficial .edu.gt).\nAcción: No hacer clic, reportar como phishing y eliminar."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 4: Formulario Digital de Registro de Préstamo de Equipo",
+                            enunciado: "Estructurar campos validados para controlar el préstamo de proyectores en el colegio.",
+                            resolucion: "Campos obligatorios: Fecha de solicitud (formato fecha), Nombre del docente (texto), Grado/Sección (lista desplegable), Código de equipo (ej. PROY-04), Hora de entrega y Hora de devolución."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 5: Análisis de Caso sobre Brecha Digital en Educación Rural",
+                            enunciado: "Identificar 3 factores de la brecha digital que afectan a estudiantes sin conectividad residencial y proponer una solución offline.",
+                            resolucion: "Factores: 1) Falta de cobertura de banda ancha, 2) Carencia de dispositivos personales, 3) Baja alfabetización digital.\nSolución: Uso de servidores locales offline (como Kolibri o Wikipedia offline en Raspberry Pi) en el laboratorio escolar."
+                        }
+                    ],
+                    avanzado: [
+                        {
+                            titulo: "Ejemplo Avanzado 1: Evaluación de Confiabilidad de Fuentes mediante Método CRAAP",
+                            enunciado: "Comparar un blog anónimo sin fecha sobre vacunas frente a un artículo de la Organización Panamericana de la Salud (OPS).",
+                            resolucion: "• Blog anónimo: Carece de autoridad (sin autor), sin fecha (actualidad dudosa), sin referencias bibliográficas (baja exactitud) -> Descartado.\n• Artículo OPS: Autoridad institucional reconocida, fecha de actualización explícita, citas científicas verificables -> Aprobado como fuente primaria."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 2: Informe Comercial y Financiero de Viabilidad de Proyecto",
+                            enunciado: "Redactar un informe técnico-comercial para implementar una estación de reciclaje escolar integrando texto formal, tabla de costos y proyección de retorno.",
+                            resolucion: "1. Resumen ejecutivo con objetivo y alcance.\n2. Tabla de inversión inicial (contenedores, señalética, balanza).\n3. Tabla de ingresos estimados mensuales por venta de material.\n4. Conclusión de punto de equilibrio (mes en que se recupera la inversión)."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 3: Protocolo Integral de Privacidad y Protección de Datos Personales",
+                            enunciado: "Configurar las medidas de seguridad de un navegador para trabajar en computadoras compartidas de laboratorio.",
+                            resolucion: "1. Utilizar siempre una 'Ventana de Incógnito / Privada' para sesiones personales.\n2. Desactivar el guardado automático de contraseñas y autocompletado de formularios.\n3. Cerrar explícitamente todas las sesiones (Canvas, correo, nube) y vaciar la carpeta Descargas antes de apagar el equipo."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 4: Sistematización Bibliográfica de 5 Fuentes Científicas",
+                            enunciado: "Recopilar 5 artículos de bibliotecas virtuales sobre 'Cambio climático en Centroamérica' y estructurar sus fichas técnicas.",
+                            resolucion: "Crear una matriz en hoja de cálculo con columnas: Autor(es) | Año | Título del Artículo | Biblioteca Virtual (SciELO/Redalyc) | URL Permanente (DOI) | Idea Principal."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 5: Propuesta Institucional para Reducir la Brecha Digital Comunitaria",
+                            enunciado: "Diseñar un plan de tutoría digital impartido por estudiantes de Cuarto Bachillerato.",
+                            resolucion: "1. Diagnóstico inicial mediante encuesta.\n2. Diseño de 4 talleres prácticos (ofimática básica, búsqueda segura, trámites en línea y correo).\n3. Cronograma de implementación y rúbrica de evaluación de impacto."
+                        }
+                    ]
+                },
+                ejercicios: {
+                    basico: [
+                        { enunciado: "1. Realiza 3 búsquedas en Google utilizando comillas exactas y el operador 'filetype:pdf' sobre temas de Biología (ej. mitosis, ADN, ecosistemas) y anota los títulos hallados." },
+                        { enunciado: "2. Ingresa a Google Académico (scholar.google.com), busca un artículo sobre 'educación digital' y copia su cita en formato APA utilizando el botón de comillas de la plataforma." },
+                        { enunciado: "3. Redacta un memorando comercial formal dirigido al departamento de compras solicitando 5 resmas de papel bond tamaño carta." },
+                        { enunciado: "4. Define con tus propias palabras qué es la 'Brecha Digital' y menciona dos ejemplos observables en tu comunidad o país." },
+                        { enunciado: "5. Enumera 4 medidas básicas de seguridad informática que debes aplicar al navegar en Internet y descargar archivos." }
+                    ],
+                    intermedio: [
+                        { enunciado: "1. Diseña una cotización comercial profesional en procesador de palabras o hoja de cálculo para el equipamiento de un club de robótica (mínimo 6 productos con IVA)." },
+                        { enunciado: "2. Aplica operadores booleanos (AND, OR, NOT y site:) para encontrar 3 investigaciones publicadas exclusivamente en dominios universitarios (.edu o .edu.gt)." },
+                        { enunciado: "3. Elabora un cuadro comparativo entre un buscador general (Google), una enciclopedia colaborativa (Wikipedia) y una biblioteca virtual arbitrada (SciELO/Redalyc)." },
+                        { enunciado: "4. Crea un formulario estructurado (en Word con controles de contenido o formulario digital) para registrar la inscripción de participantes en un torneo interaulas." },
+                        { enunciado: "5. Analiza 3 ejemplos de riesgos en línea (phishing, malware, robo de identidad) indicando cómo prevenir cada uno." }
+                    ],
+                    avanzado: [
+                        { enunciado: "1. Ejecuta una investigación documental sobre 'Energías limpias en Guatemala' consultando al menos 4 bibliotecas virtuales y presenta una matriz de análisis con criterios CRAAP." },
+                        { enunciado: "2. Redacta un informe comercial completo de 2 páginas proponiendo un emprendimiento estudiantil, incluyendo portada, justificación, tabla de costos y formulario de pedido." },
+                        { enunciado: "3. Desarrolla un ensayo argumentativo de 400 palabras analizando cómo la brecha digital impactó la continuidad educativa y qué estrategias tecnológicas permiten superarla." },
+                        { enunciado: "4. Diseña una infografía o guía rápida de 'Ciberseguridad para Estudiantes de Bachillerato' abarcando contraseñas, verificación en dos pasos, redes Wi-Fi públicas y privacidad." },
+                        { enunciado: "5. Simula una auditoría de navegación: configura un perfil de navegador seguro (bloqueo de rastreadores, limpieza de caché, extensiones confiables) y documenta cada paso." }
+                    ]
+                },
+                reflexion: [
+                    "1. ¿Por qué el acceso físico a una computadora con Internet no garantiza por sí solo la superación de la brecha digital en la educación?",
+                    "2. ¿Qué consecuencias académicas y sociales puede generar basar una investigación científica únicamente en los primeros resultados comerciales de un buscador sin verificar su autoría?",
+                    "3. ¿De qué manera la estandarización de documentos comerciales y formularios digitales mejora la transparencia y eficiencia de una organización?"
+                ],
+                evaluacion: [
+                    {
+                        pregunta: "Problema 1 (Búsqueda Avanzada): Necesitas encontrar informes en formato PDF sobre 'biodiversidad en Petén' publicados únicamente en sitios gubernamentales de Guatemala (.gob.gt), excluyendo noticias sobre turismo. Escribe la cadena de búsqueda exacta.",
+                        solucion: "Cadena de búsqueda: \"biodiversidad en Petén\" filetype:pdf site:.gob.gt -turismo\nExplicación: Combina frase exacta, filtro de extensión PDF, restricción de dominio gubernamental guatemalteco y exclusión del término turismo."
+                    },
+                    {
+                        pregunta: "Problema 2 (Seguridad Informática): Al trabajar en una computadora pública del laboratorio, olvidas cerrar tu sesión de correo y Google Drive. ¿Qué dos acciones inmediatas debes tomar desde tu teléfono o casa para proteger tu cuenta?",
+                        solucion: "1. Ingresar a la configuración de seguridad de la cuenta -> 'Tus dispositivos' y seleccionar 'Cerrar sesión' de forma remota en la computadora del laboratorio.\n2. Cambiar inmediatamente la contraseña y verificar que la verificación en dos pasos (2FA) esté activa."
+                    },
+                    {
+                        pregunta: "Problema 3 (Documentos Comerciales): En una cotización comercial, el subtotal de productos es Q1,500.00. Si se aplica un descuento comercial del 10% antes de impuestos y luego se suma el 12% de IVA sobre el monto descontado, ¿cuál es el total final a pagar?",
+                        solucion: "Paso 1 (Descuento 10%): Q1,500.00 × 0.10 = Q150.00 -> Subtotal con descuento = Q1,350.00.\nPaso 2 (IVA 12% sobre Q1,350.00): Q1,350.00 × 0.12 = Q162.00.\nPaso 3 (Total final): Q1,350.00 + Q162.00 = Q1,512.00."
+                    },
+                    {
+                        pregunta: "Problema 4 (Análisis de Brecha Digital): Distingue brevemente entre 'brecha de acceso' y 'brecha de uso' en el contexto escolar.",
+                        solucion: "La brecha de acceso se refiere a la carencia material de dispositivos (computadoras/tablets) o conectividad a Internet. La brecha de uso ocurre cuando, aun teniendo acceso a la tecnología, la persona carece de las habilidades digitales para aprovecharla con fines educativos o productivos."
+                    }
+                ]
+            },
+
+            // ========================================================================
+            // UNIDAD IV: IMPACTO, EQUIDAD Y PREVENCIÓN
+            // ========================================================================
+            {
+                id: 3,
+                codigo: "Unidad IV • Competencia 4",
+                titulo: "UNIDAD IV: Impacto Social, Sostenibilidad, Equidad y Salud Digital",
+                subtitulo: "Evolución Tecnológica, Consumo Energético, Equidad e Inclusión en las TIC y Prevención de Riesgos en la Salud",
+                teoria: {
+                    introduccion: "El dominio técnico debe ir acompañado de conciencia crítica, ética y humanista. Esta unidad final evalúa cómo la evolución tecnológica transforma el desarrollo humano, el costo energético de las infraestructuras digitales, la necesidad de garantizar equidad e inclusión de género en la ciencia y tecnología, y el autocuidado frente a los riesgos físicos y psicológicos del uso excesivo de pantallas.",
+                    bloques: [
+                        {
+                            titulo: "4.1. Evolución Tecnológica, Desarrollo Humano y Demanda Energética",
+                            contenido: "Desde las primeras computadoras de tubos de vacío hasta la inteligencia artificial y la computación en la nube, las TIC han acelerado la medicina, la educación y la comunicación global. Sin embargo, los centros de datos, el entrenamiento de algoritmos y la fabricación de dispositivos demandan enormes cantidades de energía eléctrica y minerales, generando también basura electrónica (e-waste).",
+                            puntosClave: [
+                                "Sostenibilidad tecnológica (Green IT): Optimización energética, prolongación de la vida útil de equipos y reciclaje certificado de residuos electrónicos.",
+                                "Impacto educativo: Democratización del conocimiento mediante aulas virtuales, simuladores científicos y educación a distancia."
+                            ]
+                        },
+                        {
+                            titulo: "4.2. Inclusión, Diversidad y Equidad de Género en las TIC",
+                            contenido: "La tecnología debe ser accesible para todas las personas sin distinción de género, etnia, idioma o discapacidad. La accesibilidad web (lectores de pantalla, subtítulos, alto contraste) y el impulso a la participación de mujeres en áreas STEM (Ciencia, Tecnología, Ingeniería y Matemáticas) son pilares para una sociedad digital justa.",
+                            puntosClave: [
+                                "Diseño Universal: Crear contenidos digitales con texto alternativo (alt-text) en imágenes y tipografías legibles para personas con discapacidad visual.",
+                                "Equidad de género en STEM: Visibilizar referentes femeninos (Ada Lovelace, Grace Hopper, Katherine Johnson) y eliminar estereotipos en carreras tecnológicas."
+                            ]
+                        },
+                        {
+                            titulo: "4.3. Salud Integral, Ergonomía y Bienestar Digital",
+                            contenido: "El uso prolongado o inadecuado de las TIC conlleva riesgos físicos y psicosociales: fatiga visual digital (síndrome visual informático), trastornos musculoesqueléticos por mala postura, sedentarismo, alteración del sueño por luz azul y ciberacoso o dependencia digital.",
+                            puntosClave: [
+                                "Regla visual 20-20-20: Cada 20 minutos de pantalla, mirar un objeto a 20 pies (6 metros) de distancia durante al menos 20 segundos.",
+                                "Ergonomía postural: Pantalla a la altura de los ojos (50-70 cm de distancia), espalda recta apoyada en el respaldo y pies firmes en el suelo."
+                            ]
+                        }
+                    ]
+                },
+                ejemplos: {
+                    basico: [
+                        {
+                            titulo: "Ejemplo Básico 1: Aplicación de la Regla Visual 20-20-20",
+                            enunciado: "Un estudiante pasa 2 horas redactando su proyecto final frente al monitor y siente ardor ocular.",
+                            resolucion: "1. Configurar un temporizador cada 20 minutos.\n2. Al sonar, apartar la vista del monitor y enfocar un punto lejano (a 6 metros, por ejemplo fuera de la ventana) durante 20 segundos.\n3. Parpadear conscientemente 10 veces para lubricar la superficie ocular."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 2: Reducción de Consumo Energético en el Computador Personal",
+                            enunciado: "Configurar las opciones de energía de una laptop para ahorrar batería y reducir consumo eléctrico.",
+                            resolucion: "1. Ajustar el brillo de pantalla al 60-70% según la iluminación ambiental.\n2. Configurar el apagado automático de pantalla tras 5 minutos de inactividad y suspensión tras 15 minutos.\n3. Desconectar periféricos innecesarios y cerrar aplicaciones pesadas en segundo plano."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 3: Inclusión Digital mediante Texto Alternativo (Alt-Text)",
+                            enunciado: "Hacer accesible una fotografía de un experimento químico para un compañero con discapacidad visual que usa lector de pantalla.",
+                            resolucion: "1. Hacer clic derecho sobre la imagen en el documento o web -> 'Editar texto alternativo'.\n2. Escribir una descripción clara y objetiva: 'Matraz Erlenmeyer con solución azul cambiando a transparente durante titulación ácido-base'."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 4: Ajuste Ergonómico del Puesto de Estudio",
+                            enunciado: "Corregir una postura encorvada al trabajar con computadora portátil sobre una mesa.",
+                            resolucion: "1. Elevar la laptop usando una base o libros hasta que el borde superior de la pantalla quede a la altura de los ojos.\n2. Conectar un teclado y ratón externos para mantener los codos en ángulo de 90°.\n3. Apoyar la zona lumbar en el respaldo de la silla."
+                        },
+                        {
+                            titulo: "Ejemplo Básico 5: Comparación de Fuentes de Energía para Centros de Datos",
+                            enunciado: "Identificar una ventaja y una desventaja de alimentar infraestructura tecnológica con energía solar frente a combustibles fósiles.",
+                            resolucion: "• Energía Solar: Ventaja = Cero emisiones directas de CO2 y recurso renovable. Desventaja = Intermitencia nocturna (requiere bancos de baterías).\n• Combustibles Fósiles: Ventaja = Suministro continuo constante. Desventaja = Alta emisión de gases de efecto invernadero."
+                        }
+                    ],
+                    intermedio: [
+                        {
+                            titulo: "Ejemplo Intermedio 1: Cálculo de Consumo Eléctrico Mensual de un Laboratorio",
+                            enunciado: "Un laboratorio tiene 25 computadoras de 200 Watts cada una, encendidas 6 horas diarias durante 20 días al mes. Calcular el consumo total en kWh.",
+                            resolucion: "1. Potencia total: 25 equipos × 200 W = 5,000 W = 5 kW.\n2. Horas mensuales: 6 horas/día × 20 días = 120 horas.\n3. Consumo mensual: 5 kW × 120 h = 600 kWh al mes."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 2: Propuesta de Equidad de Género en Clubes Tecnológicos Escolares",
+                            enunciado: "En un club de programación escolar solo el 15% de integrantes son mujeres. Diseñar 3 acciones afirmativas de inclusión.",
+                            resolucion: "1. Realizar charlas con ingenieras y científicas guatemaltecas como modelos a seguir.\n2. Garantizar liderazgo rotativo mixto en todos los equipos de proyectos.\n3. Organizar talleres introductorios abiertos sin requisitos previos de experiencia."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 3: Higiene del Sueño y Gestión de Luz Azul",
+                            enunciado: "Un estudiante presenta insomnio tras usar su teléfono y computadora hasta la medianoche.",
+                            resolucion: "1. Activar el filtro de 'Luz Nocturna / Night Shift' a partir de las 19:00 horas.\n2. Establecer una 'desconexión digital' 45 minutos antes de dormir, sustituyendo pantallas por lectura física.\n3. Dejar el teléfono fuera de la mesa de noche."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 4: Evaluación de Accesibilidad en un Recurso Educativo Digital",
+                            enunciado: "Auditar una presentación escolar para asegurar inclusión de estudiantes con daltonismo o baja visión.",
+                            resolucion: "1. Verificar alto contraste entre texto y fondo (ej. azul oscuro #1269A8 sobre blanco suave #F2F5E9).\n2. No depender únicamente del color para transmitir información en gráficos (agregar tramas o etiquetas de texto).\n3. Usar tipografía sans-serif de mínimo 18 pt."
+                        },
+                        {
+                            titulo: "Ejemplo Intermedio 5: Plan de Manejo Responsable de Basura Electrónica (E-Waste)",
+                            enunciado: "Qué hacer con baterías agotadas, cables dañados y monitores obsoletos en el hogar y colegio.",
+                            resolucion: "1. Nunca desechar componentes electrónicos en la basura común (contienen plomo, mercurio y litio).\n2. Clasificar equipos funcionales para donación y equipos dañados para centros de acopio RAEE certificados.\n3. Borrar de forma segura los discos duros antes de entregarlos."
+                        }
+                    ],
+                    avanzado: [
+                        {
+                            titulo: "Ejemplo Avanzado 1: Análisis Costo-Beneficio de la Inteligencia Artificial y Sostenibilidad",
+                            enunciado: "Evaluar críticamente el impacto positivo de las TIC en la educación frente a su huella hídrica y energética.",
+                            resolucion: "• Beneficios educativos: Tutoría personalizada, traducción instantánea, accesibilidad para personas con discapacidad y acceso global a bibliotecas.\n• Costos ambientales: Alto consumo eléctrico en servidores y agua para enfriamiento.\n• Síntesis crítica: Promover el uso consciente (consultas precisas, evitar generación innecesaria de multimedia pesada) y exigir energías limpias en centros de datos."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 2: Diseño de Campaña Institucional de Bienestar y Salud Digital",
+                            enunciado: "Estructurar un programa integral de prevención de riesgos físicos y emocionales para estudiantes de nivel diversificado.",
+                            resolucion: "1. Eje Físico: Pausas activas de 5 minutos cada hora de laboratorio (estiramientos cervicales, muñecas y regla 20-20-20).\n2. Eje Psicosocial: Talleres sobre prevención del ciberacoso, huella digital y gestión saludable del tiempo en redes sociales.\n3. Indicadores de evaluación: Encuesta pre y post campaña."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 3: Matriz Comparativa de Evolución Tecnológica (Generaciones 1 a 5)",
+                            enunciado: "Sintetizar la evolución de las computadoras relacionando componente electrónico, tamaño, consumo energético e impacto social.",
+                            resolucion: "• 1ª Gen (1940-56): Tubos de vacío, tamaño de habitación, altísimo calor/consumo, uso militar/científico.\n• 2ª-3ª Gen (1956-71): Transistores y circuitos integrados, reducción de tamaño y consumo, llegada a empresas y universidades.\n• 4ª-5ª Gen (1971-Actualidad): Microprocesadores, movilidad, IA y nube, democratización masiva del conocimiento."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 4: Proyecto de Inclusión Lingüística y Cultural mediante TIC",
+                            enunciado: "Proponer una solución tecnológica para preservar y difundir idiomas mayas de Guatemala en entornos educativos.",
+                            resolucion: "1. Crear glosarios multimedia interactivos con pronunciación de hablantes nativos.\n2. Desarrollar infografías bilingües (Español - Kaqchikel/K'iche') accesibles desde dispositivos móviles de bajos recursos.\n3. Publicar bajo licencia abierta para escuelas comunitarias."
+                        },
+                        {
+                            titulo: "Ejemplo Avanzado 5: Auditoría Integral de Impacto Tecnológico en la Comunidad Educativa",
+                            enunciado: "Integrar los 3 ejes de la Unidad IV (Energía, Equidad y Salud) en un diagnóstico institucional.",
+                            resolucion: "1. Medir tiempos de encendido de equipos y ahorro energético logrado.\n2. Evaluar paridad de participación en actividades tecnológicas.\n3. Implementar listas de verificación ergonómica en los escritorios del laboratorio."
+                        }
+                    ]
+                },
+                ejercicios: {
+                    basico: [
+                        { enunciado: "1. Elabora una lista de 5 hábitos ergonómicos correctos que debes mantener al trabajar frente a una computadora." },
+                        { enunciado: "2. Explica en qué consiste la regla 20-20-20 y por qué previene la fatiga visual digital." },
+                        { enunciado: "3. Menciona 3 acciones concretas que puedes realizar hoy mismo para reducir el consumo energético de tus dispositivos electrónicos." },
+                        { enunciado: "4. Investiga la biografía breve de dos mujeres pioneras en la historia de la informática o las telecomunicaciones." },
+                        { enunciado: "5. Enumera 4 beneficios positivos que las TIC han aportado a tu proceso de aprendizaje en Cuarto Bachillerato." }
+                    ],
+                    intermedio: [
+                        { enunciado: "1. Calcula el consumo energético mensual (en kWh) de un hogar que utiliza 3 laptops de 65 W durante 5 horas diarias y un router de 15 W encendido las 24 horas (30 días)." },
+                        { enunciado: "2. Diseña un cuadro comparativo de ventajas y desventajas entre 3 fuentes de energía (Hidroeléctrica, Solar y Térmica) para abastecer la creciente demanda tecnológica." },
+                        { enunciado: "3. Toma una presentación anterior y adáptala para que sea 100% accesible: añade texto alternativo a todas las imágenes y verifica el contraste de colores." },
+                        { enunciado: "4. Redacta un decálogo de 'Equidad, Diversidad y Respeto en los Entornos Digitales' aplicable a los grupos virtuales de clase." },
+                        { enunciado: "5. Identifica 4 consecuencias físicas o emocionales del uso excesivo de redes sociales y pantallas antes de dormir, proponiendo una solución práctica para cada una." }
+                    ],
+                    avanzado: [
+                        { enunciado: "1. Redacta un ensayo crítico de 500 palabras sobre la evolución tecnológica y su impacto en el desarrollo humano, argumentando tanto sus oportunidades como sus retos éticos y ambientales." },
+                        { enunciado: "2. Diseña una campaña preventiva (afiche digital + plan de pausas activas) dirigida a estudiantes para evitar lesiones musculoesqueléticas y síndrome visual informático." },
+                        { enunciado: "3. Formula una propuesta de proyecto comunitario de reciclaje de basura electrónica (e-waste) y reutilización de hardware para escuelas con recursos limitados." },
+                        { enunciado: "4. Analiza un caso real o hipotético de exclusión tecnológica por género o discapacidad y plantea 4 medidas institucionales para garantizar igualdad de oportunidades." },
+                        { enunciado: "5. Construye una matriz de evaluación integral donde valores el impacto positivo y los riesgos de 5 tecnologías actuales (IA generativa, redes sociales, computación en la nube, IoT y realidad virtual)." }
+                    ]
+                },
+                reflexion: [
+                    "1. ¿Cómo podemos equilibrar el aprovechamiento máximo de las herramientas tecnológicas avanzadas (como la Inteligencia Artificial y la nube) con la responsabilidad ambiental y el ahorro energético?",
+                    "2. ¿Por qué la diversidad y la equidad de género en los equipos que diseñan software e inteligencia artificial es indispensable para evitar sesgos discriminatorios en la sociedad?",
+                    "3. ¿De qué manera el autocuidado digital (ergonomía, descanso visual y límites de tiempo en pantalla) influye directamente en tu rendimiento académico y bienestar emocional?"
+                ],
+                evaluacion: [
+                    {
+                        pregunta: "Problema 1 (Cálculo Energético): Un laboratorio de cómputo tiene 20 computadoras de escritorio que consumen 250 Watts cada una. Si se dejan encendidas innecesariamente 2 horas extra cada día durante los 20 días hábiles del mes, ¿cuántos kWh se desperdician al mes? Si cada kWh cuesta Q1.50, ¿cuánto dinero se pierde?",
+                        solucion: "Paso 1 (Potencia total): 20 equipos × 250 W = 5,000 W = 5 kW.\nPaso 2 (Horas desperdiciadas al mes): 2 horas/día × 20 días = 40 horas.\nPaso 3 (Energía desperdiciada): 5 kW × 40 h = 200 kWh.\nPaso 4 (Costo económico): 200 kWh × Q1.50 = Q300.00 mensuales."
+                    },
+                    {
+                        pregunta: "Problema 2 (Salud Digital y Ergonomía): Un estudiante presenta dolor en el cuello y muñecas tras varias horas de estudio en su laptop. Identifica las dos causas ergonómicas más probables y su solución.",
+                        solucion: "Causa 1 (Dolor de cuello): Pantalla ubicada demasiado baja, obligando a inclinar la cabeza hacia adelante. Solución: Elevar el monitor al nivel de los ojos.\nCausa 2 (Dolor de muñecas): Apoyar las muñecas en el borde afilado de la mesa con ángulo forzado. Solución: Mantener antebrazos paralelos al piso, codos a 90° y muñecas rectas."
+                    },
+                    {
+                        pregunta: "Problema 3 (Inclusión y Accesibilidad): ¿Qué función cumple el atributo 'Texto Alternativo (Alt-Text)' en las imágenes de una página web o documento digital?",
+                        solucion: "Respuesta: Proporciona una descripción textual del contenido visual para que los programas lectores de pantalla puedan leerla en voz alta a personas con discapacidad visual o ceguera, garantizando el acceso equitativo a la información."
+                    },
+                    {
+                        pregunta: "Problema 4 (Pensamiento Crítico sobre TIC): Menciona dos razones fundamentadas por las cuales las TIC son un motor del desarrollo humano en el sistema educativo.",
+                        solucion: "1. Democratización del conocimiento: Permiten acceder a bibliotecas virtuales, laboratorios simulados y cursos especializados desde cualquier ubicación geográfica.\n2. Desarrollo de competencias colaborativas y analíticas: Facilitan el trabajo en equipo a distancia, el procesamiento rápido de datos científicos y la creación de soluciones innovadoras."
+                    }
+                ]
+            }
+        ];
+
+        // ============================================================================
+        // ESTADO DE NAVEGACIÓN DE LA PIZARRA DIGITAL
+        // ============================================================================
+        let currentUnitIndex = 0;
+        let currentSection = 'teoria';
+
+        // Seleccionar Unidad (Pestaña Nivel 1)
+        function selectUnit(index) {
+            currentUnitIndex = index;
+
+            // Actualizar estilos de pestañas de unidad
+            for (let i = 0; i < 4; i++) {
+                const btn = document.getElementById(`utab-${i}`);
+                if (i === index) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            }
+
+            // Actualizar indicador superior derecho
+            document.getElementById('unit-badge-indicator').textContent = curriculumData[index].codigo;
+
+            // Renderizar contenido
+            renderPizarra();
+        }
+
+        // Seleccionar Sección Pedagógica (Pestaña Nivel 2)
+        function selectSection(sectionKey) {
+            currentSection = sectionKey;
+
+            const sections = ['teoria', 'ejemplos', 'ejercicios', 'reflexion', 'evaluacion'];
+            sections.forEach(sec => {
+                const btn = document.getElementById(`stab-${sec}`);
+                if (sec === sectionKey) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            renderPizarra();
+        }
+
+        // Alternar visibilidad de soluciones paso a paso
+        function toggleSolution(solId, btnElement) {
+            const box = document.getElementById(solId);
+            if (box.classList.contains('visible')) {
+                box.classList.remove('visible');
+                btnElement.textContent = '👁️ Mostrar solución';
+                btnElement.classList.remove('open');
+            } else {
+                box.classList.add('visible');
+                btnElement.textContent = '🙈 Ocultar solución';
+                btnElement.classList.add('open');
+            }
+        }
+
+        // Función Pantalla Completa (Fullscreen API)
+        function toggleFullscreen() {
+            const frame = document.getElementById('pizarra-frame');
+            const btnFs = document.getElementById('btn-fs');
+
+            if (!document.fullscreenElement) {
+                if (frame.requestFullscreen) {
+                    frame.requestFullscreen().catch(err => {
+                        console.warn('Fullscreen no disponible en este contexto:', err);
+                    });
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const btnFs = document.getElementById('btn-fs');
+            if (document.fullscreenElement) {
+                btnFs.innerHTML = '<span>[ ✕ Salir de pantalla completa ]</span>';
+            } else {
+                btnFs.innerHTML = '<span>[ ⛶ Pantalla completa ]</span>';
+            }
+        });
+
+        // ============================================================================
+        // RENDERIZADO DINÁMICO DEL CONTENIDO EN EL LIENZO DE PIZARRA
+        // ============================================================================
+        function renderPizarra() {
+            const unit = curriculumData[currentUnitIndex];
+            const canvas = document.getElementById('pizarra-canvas');
+            let html = '';
+
+            // Encabezado de Unidad dentro del Lienzo
+            html += `
+                <div class="cm-card p-5 sm:p-6 border-l-8" style="border-left-color: #1269A8;">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                        <span class="text-xs font-bold uppercase px-3 py-1 rounded-full" style="background-color: #A6B046; color: #fff;">
+                            ${unit.codigo}
+                        </span>
+                        <span class="text-xs font-semibold" style="color: #54887D;">
+                            Cuarto Bachillerato en Ciencias y Letras • TICS
+                        </span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold mt-2" style="color: #1269A8;">
+                        ${unit.titulo}
+                    </h2>
+                    <p class="text-sm mt-1" style="color: #54887D;">
+                        ${unit.subtitulo}
+                    </p>
+                </div>
+            `;
+
+            // 1. SECCIÓN: TEORÍA
+            if (currentSection === 'teoria') {
+                html += `
+                    <div class="cm-card p-5 sm:p-6">
+                        <h3 class="text-lg font-bold mb-2 flex items-center gap-2" style="color: #1269A8;">
+                            <span>📘</span> Fundamentación Conceptual
+                        </h3>
+                        <p class="text-sm sm:text-base leading-relaxed text-slate-700">
+                            ${unit.teoria.introduccion}
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-5">
+                `;
+
+                unit.teoria.bloques.forEach((bloque, idx) => {
+                    html += `
+                        <div class="cm-card p-5 sm:p-6">
+                            <div class="flex items-center gap-3 mb-3 pb-2 border-b" style="border-color: #88B5C7;">
+                                <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-white text-sm shrink-0" style="background-color: #1269A8;">
+                                    ${idx + 1}
+                                </span>
+                                <h4 class="text-base sm:text-lg font-bold" style="color: #1269A8;">
+                                    ${bloque.titulo}
+                                </h4>
+                            </div>
+                            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-4">
+                                ${bloque.contenido}
+                            </p>
+                            <div class="p-4 rounded-xl" style="background-color: rgba(136, 181, 199, 0.25); border-left: 4px solid #54887D;">
+                                <div class="text-xs font-bold uppercase mb-2" style="color: #1269A8;">Puntos Clave para el Aula:</div>
+                                <ul class="space-y-1.5 text-sm text-slate-800">
+                                    ${bloque.puntosClave.map(pt => `<li class="flex items-start gap-2"><span style="color: #1269A8;" class="font-bold">▸</span><span>${pt}</span></li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            // 2. SECCIÓN: EJEMPLOS RESUELTOS (5 BÁSICO, 5 INTERMEDIO, 5 AVANZADO)
+            if (currentSection === 'ejemplos') {
+                const niveles = [
+                    { key: 'basico', label: 'Nivel Básico (5 Ejemplos)', badgeClass: 'badge-basico' },
+                    { key: 'intermedio', label: 'Nivel Intermedio (5 Ejemplos)', badgeClass: 'badge-intermedio' },
+                    { key: 'avanzado', label: 'Nivel Avanzado • Integración de Propiedades (5 Ejemplos)', badgeClass: 'badge-avanzado' }
+                ];
+
+                niveles.forEach(niv => {
+                    html += `
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3 pt-2">
+                                <span class="${niv.badgeClass} text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full shadow-sm">
+                                    ${niv.label}
+                                </span>
+                                <div class="h-0.5 flex-grow" style="background-color: #88B5C7;"></div>
+                            </div>
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    `;
+
+                    unit.ejemplos[niv.key].forEach((ej, i) => {
+                        html += `
+                            <div class="cm-card p-5 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-2">
+                                        <span class="${niv.badgeClass} text-xs font-bold px-2.5 py-0.5 rounded-md">
+                                            Ejemplo ${i + 1}
+                                        </span>
+                                    </div>
+                                    <h4 class="font-bold text-base mb-2" style="color: #1269A8;">
+                                        ${ej.titulo}
+                                    </h4>
+                                    <p class="text-sm text-slate-700 mb-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                                        <strong>Planteamiento:</strong> ${ej.enunciado}
+                                    </p>
+                                </div>
+                                <div class="p-3.5 rounded-xl text-xs sm:text-sm text-slate-800 whitespace-pre-line" style="background-color: rgba(136, 181, 199, 0.3); border-left: 4px solid #1269A8;">
+                                    <strong style="color: #1269A8;">Resolución paso a paso:</strong><br>${ej.resolucion}
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    html += `</div></div>`;
+                });
+            }
+
+            // 3. SECCIÓN: EJERCICIOS PRÁCTICOS (5 BÁSICO, 5 INTERMEDIO, 5 AVANZADO)
+            if (currentSection === 'ejercicios') {
+                const nivelesEj = [
+                    { key: 'basico', label: 'Ejercicios de Nivel Básico (5 Actividades)', badgeClass: 'badge-basico' },
+                    { key: 'intermedio', label: 'Ejercicios de Nivel Intermedio (5 Actividades)', badgeClass: 'badge-intermedio' },
+                    { key: 'avanzado', label: 'Ejercicios de Nivel Avanzado (5 Actividades)', badgeClass: 'badge-avanzado' }
+                ];
+
+                nivelesEj.forEach(niv => {
+                    html += `
+                        <div class="cm-card p-5 sm:p-6 space-y-4">
+                            <div class="flex items-center justify-between flex-wrap gap-2 border-b pb-3" style="border-color: #88B5C7;">
+                                <h3 class="text-base sm:text-lg font-bold" style="color: #1269A8;">
+                                    ${niv.label}
+                                </h3>
+                                <span class="${niv.badgeClass} text-xs font-bold px-3 py-1 rounded-full">
+                                    Práctica de Laboratorio
+                                </span>
+                            </div>
+                            <div class="space-y-3">
+                    `;
+
+                    unit.ejercicios[niv.key].forEach(item => {
+                        html += `
+                            <div class="cm-card-exercise p-4 text-sm sm:text-base text-slate-800 leading-relaxed">
+                                ${item.enunciado}
+                            </div>
+                        `;
+                    });
+
+                    html += `</div></div>`;
+                });
+            }
+
+            // 4. SECCIÓN: PREGUNTAS DE REFLEXIÓN CRÍTICA
+            if (currentSection === 'reflexion') {
+                html += `
+                    <div class="cm-card p-5 sm:p-6">
+                        <h3 class="text-lg sm:text-xl font-bold mb-2 flex items-center gap-2" style="color: #1269A8;">
+                            <span>🧠</span> Análisis Conceptual y Pensamiento Crítico
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-5">
+                            Discute en plenaria o responde en tu cuaderno digital las siguientes interrogantes abiertas argumentando tus ideas con criterio ético y técnico:
+                        </p>
+                        <div class="space-y-4">
+                `;
+
+                unit.reflexion.forEach((preg, idx) => {
+                    html += `
+                        <div class="p-5 rounded-xl border-2" style="background-color: #ffffff; border-color: #54887D;">
+                            <div class="flex items-start gap-3">
+                                <span class="px-3 py-1 rounded-lg font-bold text-xs text-white shrink-0 mt-0.5" style="background-color: #54887D;">
+                                    Cuestionamiento ${idx + 1}
+                                </span>
+                                <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+                                    ${preg}
+                                </p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+            }
+
+            // 5. SECCIÓN: EVALUACIÓN FORMATIVA CON SOLUCIONES OCULTAS
+            if (currentSection === 'evaluacion') {
+                html += `
+                    <div class="cm-card p-5 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b" style="border-color: #88B5C7;">
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-bold flex items-center gap-2" style="color: #1269A8;">
+                                    <span>✅</span> Evaluación Formativa de Comprobación
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                                    Resuelve cada problema de aplicación práctica y luego presiona el botón para verificar tu procedimiento paso a paso.
+                                </p>
+                            </div>
+                            <span class="text-xs font-bold px-3 py-1.5 rounded-full self-start" style="background-color: #F7D615; color: #1269A8;">
+                                Autoevaluación Guiada
+                            </span>
+                        </div>
+
+                        <div class="space-y-5">
+                `;
+
+                unit.evaluacion.forEach((ev, idx) => {
+                    const solId = `sol-u${currentUnitIndex}-q${idx}`;
+                    html += `
+                        <div class="cm-card-exercise p-5 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-md text-white" style="background-color: #1269A8;">
+                                    Reactivo #${idx + 1}
+                                </span>
+                            </div>
+                            <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+                                ${ev.pregunta}
+                            </p>
+                            <div>
+                                <button onclick="toggleSolution('${solId}', this)" class="btn-toggle-sol px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shadow-sm">
+                                    👁️ Mostrar solución
+                                </button>
+                            </div>
+                            <div id="${solId}" class="cm-solution-box p-4 text-xs sm:text-sm text-slate-900 whitespace-pre-line leading-relaxed">
+                                <strong style="color: #1269A8;">Solución Paso a Paso:</strong><br>${ev.solucion}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `</div></div>`;
+            }
+
+            canvas.innerHTML = html;
+        }
+
+        // Inicializar la pizarra en la Unidad I -> Teoría al cargar
+        window.onload = function () {
+            selectUnit(0);
+            selectSection('teoria');
+        };
+    </script>
+</body>
+</html>

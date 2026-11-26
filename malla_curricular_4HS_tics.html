@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malla Curricular TICs - 4.° Bachillerato en Ciencias y Letras (Ciclo 2027)</title>
+<style>
+  :root {
+    --azul-principal: #1269A8;
+    --amarillo-brillante: #F7D615;
+    --verde-grisaceo: #54887D;
+    --azul-claro: #88B5C7;
+    --verde-oliva: #A6B046;
+    --blanco-suave: #F2F5E9;
+    --texto-oscuro: #1E293B;
+    --blanco: #FFFFFF;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--blanco-suave);
+    color: var(--texto-oscuro);
+    padding: 16px;
+    line-height: 1.5;
+  }
+
+  #pizarra-container {
+    max-width: 1120px;
+    margin: 0 auto;
+    background-color: var(--blanco-suave);
+    border: 4px solid var(--amarillo-brillante);
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(18, 105, 168, 0.16);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #pizarra-container:fullscreen {
+    max-width: 100%;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    overflow-y: auto;
+  }
+
+  /* Encabezado */
+  .header-pizarra {
+    background: linear-gradient(135deg, var(--azul-principal) 0%, #0d4f80 100%);
+    color: var(--blanco);
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 4px solid var(--amarillo-brillante);
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-institucional {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background-color: var(--blanco);
+    border-radius: 10px;
+    padding: 4px;
+    border: 2px solid var(--amarillo-brillante);
+  }
+
+  .titulo-bloque h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+  }
+
+  .meta-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.84rem;
+  }
+
+  .badge-meta {
+    background-color: rgba(255, 255, 255, 0.16);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+
+  .badge-ciclo {
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  .btn-fullscreen {
+    background-color: var(--amarillo-brillante);
+    color: var(--texto-oscuro);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .btn-fullscreen:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+  }
+
+  /* Navegación por pestañas */
+  .tabs-bar {
+    background-color: #e4ead5;
+    padding: 12px 24px 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 3px solid var(--azul-principal);
+  }
+
+  .tab-btn {
+    background-color: var(--blanco);
+    color: var(--azul-principal);
+    border: 2px solid var(--verde-grisaceo);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .tab-btn:hover {
+    background-color: #dce9ef;
+  }
+
+  .tab-btn.active {
+    background-color: var(--azul-principal);
+    color: var(--blanco);
+    border-color: var(--azul-principal);
+  }
+
+  /* Contenido principal */
+  .content-area {
+    padding: 24px;
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Tarjeta de Competencia */
+  .competencia-card {
+    background: linear-gradient(135deg, var(--blanco) 0%, #f7f9f2 100%);
+    border: 2px solid var(--verde-grisaceo);
+    border-left: 8px solid var(--azul-principal);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 12px rgba(84, 136, 125, 0.1);
+  }
+
+  .competencia-tag {
+    display: inline-block;
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .competencia-texto {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--azul-principal);
+  }
+
+  /* Barra de controles globales por pestaña */
+  .toolbar-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .btn-accion-secundaria {
+    background-color: var(--verde-grisaceo);
+    color: var(--blanco);
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .btn-accion-secundaria:hover {
+    opacity: 0.9;
+  }
+
+  /* Tarjetas de Indicador de Logro y Contenidos */
+  .indicador-card {
+    background-color: var(--blanco);
+    border: 2px solid var(--verde-grisaceo);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .indicador-header {
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: var(--blanco);
+  }
+
+  .indicador-info {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  .indicador-codigo {
+    display: inline-block;
+    background-color: var(--verde-oliva);
+    color: var(--blanco);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 2px 9px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+
+  .indicador-titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--verde-grisaceo);
+  }
+
+  .btn-toggle-saberes {
+    background-color: var(--azul-principal);
+    color: var(--blanco);
+    border: none;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .btn-toggle-saberes:hover {
+    background-color: #0e5386;
+  }
+
+  .saberes-panel {
+    display: none;
+    background-color: rgba(136, 181, 199, 0.28);
+    border-top: 2px solid var(--azul-claro);
+    padding: 16px 22px;
+  }
+
+  .saberes-panel.open {
+    display: block;
+  }
+
+  .saberes-subtitulo {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--azul-principal);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 0.4px;
+  }
+
+  .saberes-lista {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .saberes-lista li {
+    background-color: var(--blanco);
+    border-left: 4px solid var(--azul-principal);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Pie institucional */
+  .footer-pizarra {
+    background-color: #e4ead5;
+    border-top: 2px solid var(--verde-grisaceo);
+    padding: 12px 24px;
+    font-size: 0.82rem;
+    color: var(--verde-grisaceo);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div id="pizarra-container">
+  <!-- Encabezado Institucional -->
+  <header class="header-pizarra">
+    <div class="header-left">
+      <img class="logo-institucional" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s" alt="Logo Colegio Montano">
+      <div class="titulo-bloque">
+        <h1>Malla Curricular Interactiva — Cuarto Bachillerato en Ciencias y Letras</h1>
+        <div class="meta-badges">
+          <span class="badge-meta">Colegio Montano</span>
+          <span class="badge-meta">Curso: TICs</span>
+          <span class="badge-meta">Docente: Prof. Jorge Castañeda</span>
+          <span class="badge-ciclo">Ciclo Escolar 2027</span>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="btn-fullscreen" id="btnFullscreen" onclick="toggleFullScreen()">
+      ⛶ Pantalla completa
+    </button>
+  </header>
+
+  <!-- Pestañas Horizontales -->
+  <nav class="tabs-bar" role="tablist">
+    <button type="button" class="tab-btn active" onclick="openTab(event, 'comp1')">Competencia 1</button>
+    <button type="button" class="tab-btn" onclick="openTab(event, 'comp2')">Competencia 2</button>
+    <button type="button" class="tab-btn" onclick="openTab(event, 'comp3')">Competencia 3</button>
+    <button type="button" class="tab-btn" onclick="openTab(event, 'comp4')">Competencia 4</button>
+  </nav>
+
+  <!-- Contenido de Competencias -->
+  <main class="content-area">
+
+    <!-- COMPETENCIA 1 -->
+    <section id="comp1" class="tab-panel active">
+      <div class="competencia-card">
+        <span class="competencia-tag">Competencia 1 • 4.° Bachillerato en Ciencias y Letras • TICs</span>
+        <div class="competencia-texto">
+          1. Aplica conocimientos básicos de las TIC al procesar información de diferentes fuentes, según sus necesidades dialógicas.
+        </div>
+      </div>
+
+      <div class="toolbar-acciones">
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp1', true)">Desplegar todos los contenidos</button>
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp1', false)">Ocultar todos los contenidos</button>
+      </div>
+
+      <!-- Indicador 1.1 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 1.1</span>
+            <h2 class="indicador-titulo">Maneja las funciones básicas de un computador y su sistema operativo en la ejecución de diversas tareas.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>1.1.1. Ejecución de funciones básicas: seleccionar un idioma, revisión de ortografía automáticamente, revisar mientras se escribe, configuración de página, números de página, encabezados y pie de página.</li>
+            <li>1.1.2. Ejecución de operaciones en tablas: creación de tablas, movilización, selección y borrado de la información, conversión de texto en tablas, organigramas y diagramas.</li>
+            <li>1.1.3. Manejo de procesador de palabras, procesadores de bases de datos, software de manejo estadístico.</li>
+            <li>1.1.4. Uso responsable y adecuado de las partes de un computador personal.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 1.2 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 1.2</span>
+            <h2 class="indicador-titulo">Utiliza diferentes herramientas de productividad para generar diferentes tipos de información.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>1.2.1. Procesamiento de diferentes tipos de datos: texto, números, fórmulas, funciones, fechas y horas, en diferentes programas.</li>
+            <li>1.2.2. Aplicación de funciones matemáticas en la realización de operaciones numéricas en una hoja de cálculo, utilizando herramientas de productividad.</li>
+            <li>1.2.3. Diseño de diferentes tipos de gráficos: estándar y personalizados.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 1.3 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 1.3</span>
+            <h2 class="indicador-titulo">Utiliza la tecnología e informática en la resolución de problemas de la vida cotidiana, que contribuyen al desarrollo humano.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>1.3.1. Utilización eficiente de carpetas jerárquicas, tipos de archivos, operaciones de creación, otros, para el desarrollo de diversas actividades (comunicación, entretenimiento, aprendizaje, búsqueda y validación de información, investigación, entre otros).</li>
+            <li>1.3.2. Aplicación de saberes ofimáticos en la resolución de problemas tecnológicos sencillos.</li>
+            <li>1.3.3. Utilización de los recursos tecnológicos disponibles para el desarrollo de una tarea recolectando datos, utilizando tablas y gráficos con aplicabilidad en la vida diaria.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- COMPETENCIA 2 -->
+    <section id="comp2" class="tab-panel">
+      <div class="competencia-card">
+        <span class="competencia-tag">Competencia 2 • 4.° Bachillerato en Ciencias y Letras • TICs</span>
+        <div class="competencia-texto">
+          2. Utiliza las TIC en forma individual y colectiva en la adquisición de nuevo conocimiento y en el manejo de información con diversos propósitos.
+        </div>
+      </div>
+
+      <div class="toolbar-acciones">
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp2', true)">Desplegar todos los contenidos</button>
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp2', false)">Ocultar todos los contenidos</button>
+      </div>
+
+      <!-- Indicador 2.1 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 2.1</span>
+            <h2 class="indicador-titulo">Emplea con responsabilidad los métodos y técnicas relacionadas con la información recolectada.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>2.1.1. Manejo eficiente del procesador de textos y herramientas ofimáticas en la elaboración de apuntes, notas, tareas, gráficos, diapositivas, mapas o diagramas conceptuales, entre otros, para la presentación efectiva de la información.</li>
+            <li>2.1.2. Diseño de páginas web y ubicación de materiales en Internet.</li>
+            <li>2.1.3. Creación de blogs para la realización de foros virtuales educativos con compañeros y docentes.</li>
+            <li>2.1.4. Participación en actividades cooperativas mediante foros de debate sobre las formas de vida en la naturaleza por Internet o uso del correo electrónico en la realización de trabajos en grupo y en consulta con el docente.</li>
+            <li>2.1.5. Reconocimiento de aspectos legales y éticos en cuanto a la utilización de las Tecnologías de la Información y de la Comunicación.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 2.2 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 2.2</span>
+            <h2 class="indicador-titulo">Identifica ventajas y limitaciones de la información en el manejo de diferentes aplicaciones tecnológicas e informáticas.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>2.2.1. Elaboración de documentos de texto en combinación con Excel, Word y PowerPoint.</li>
+            <li>2.2.2. Utilización de las herramientas tecnológicas aplicadas a la revisión de la información y publicaciones en la red.</li>
+            <li>2.2.3. Ordenamiento de datos con base en la información que contiene.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 2.3 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 2.3</span>
+            <h2 class="indicador-titulo">Aplica, a diferentes procesos, propiedades tecnológicas de los programas en el adecuado manejo de la información, según sus propósitos.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>2.3.1. Utilización de recursos tecnológicos, como: imágenes, animaciones, hipervínculos, entre otros, que permitan la transmisión efectiva del mensaje.</li>
+            <li>2.3.2. Inserción de imágenes y animaciones para diferentes aplicaciones del procesador de textos.</li>
+            <li>2.3.3. Aplicación de vínculos e hipervínculos en la creación de diferentes presentaciones.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- COMPETENCIA 3 -->
+    <section id="comp3" class="tab-panel">
+      <div class="competencia-card">
+        <span class="competencia-tag">Competencia 3 • 4.° Bachillerato en Ciencias y Letras • TICs</span>
+        <div class="competencia-texto">
+          3. Aplica las Tecnologías de la Información y la Comunicación, como un medio tecnológico en diferentes situaciones de su vida cotidiana.
+        </div>
+      </div>
+
+      <div class="toolbar-acciones">
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp3', true)">Desplegar todos los contenidos</button>
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp3', false)">Ocultar todos los contenidos</button>
+      </div>
+
+      <!-- Indicador 3.1 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 3.1</span>
+            <h2 class="indicador-titulo">Emplea diferentes navegadores de Internet para recabar información.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>3.1.1. Búsqueda, con ayuda del ordenador, de información sobre ciencias biológicas, análisis de experiencias virtuales, tareas de refuerzo, autoevaluación, entre otros.</li>
+            <li>3.1.2. Identificación de los aspectos legales y éticos en cuanto a la utilización de las TIC.</li>
+            <li>3.1.3. Análisis de las implicaciones de la brecha digital en la educación.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 3.2 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 3.2</span>
+            <h2 class="indicador-titulo">Resuelve problemas en los que hace uso de la exploración, la estructuración y creación de la información.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>3.2.1. Búsqueda y recolección de datos en archivos, enciclopedias, bibliotecas virtuales y apuntes.</li>
+            <li>3.2.2. Utilización responsable del sistema de archivos, sistemas de protección, sistemas de comunicación en la información que maneja.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 3.3 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 3.3</span>
+            <h2 class="indicador-titulo">Emplea diversos métodos de búsqueda en la obtención de información que le permitan optimizar las tareas que realiza.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>3.3.1. Creación de documentos comerciales en tablas, formularios e informes.</li>
+            <li>3.3.2. Procesamiento de información recopilada en archivos, enciclopedias electrónicas y en diferentes buscadores.</li>
+            <li>3.3.3. Valoración de la importancia del manejo de las Tecnologías de la Información y la Comunicación en la realización de las actividades o tareas diarias.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- COMPETENCIA 4 -->
+    <section id="comp4" class="tab-panel">
+      <div class="competencia-card">
+        <span class="competencia-tag">Competencia 4 • 4.° Bachillerato en Ciencias y Letras • TICs</span>
+        <div class="competencia-texto">
+          4. Valora el impacto y conveniencia del uso de las TIC en su contexto inmediato, en función de los factores de riesgo que conlleva su implementación.
+        </div>
+      </div>
+
+      <div class="toolbar-acciones">
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp4', true)">Desplegar todos los contenidos</button>
+        <button type="button" class="btn-accion-secundaria" onclick="toggleAllPanel('comp4', false)">Ocultar todos los contenidos</button>
+      </div>
+
+      <!-- Indicador 4.1 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 4.1</span>
+            <h2 class="indicador-titulo">Analiza el impacto de las TIC en los distintos ámbitos en que se desenvuelve.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>4.1.1. Interpretación del impacto de la evolución tecnológica en el desarrollo humano, en los diferentes ámbitos en que se desenvuelve.</li>
+            <li>4.1.2. Comparación de las ventajas y desventajas sobre el uso de distintas fuentes de energía y las demandas crecientes por el desarrollo tecnológico.</li>
+            <li>4.1.3. Argumentación sobre el impacto positivo que han tenido las TIC en el sistema educativo y en el desarrollo humano.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 4.2 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 4.2</span>
+            <h2 class="indicador-titulo">Aplica los recursos tecnológicos en diversos entornos o espacios de aprendizaje.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>4.2.1. Investigación sobre la inclusión, la diversidad y la equidad de género en el uso de las TIC, en la construcción de la identidad.</li>
+            <li>4.2.2. Elaboración de propuestas respecto al uso de las TIC en la construcción de equidad.</li>
+            <li>4.2.3. Análisis de la importancia de la tecnología para acceder a los distintos recursos.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Indicador 4.3 -->
+      <article class="indicador-card">
+        <div class="indicador-header">
+          <div class="indicador-info">
+            <span class="indicador-codigo">Indicador de logro 4.3</span>
+            <h2 class="indicador-titulo">Identifica riesgos y beneficios en el uso de las Tecnologías de la Información y la Comunicación en su contexto inmediato.</h2>
+          </div>
+          <button type="button" class="btn-toggle-saberes" onclick="toggleSaber(this)">Mostrar contenidos</button>
+        </div>
+        <div class="saberes-panel">
+          <div class="saberes-subtitulo">Contenidos asociados</div>
+          <ul class="saberes-lista">
+            <li>4.3.1. Análisis de los impactos de un mal uso de las TIC en la salud de las personas.</li>
+            <li>4.3.2. Descripción del nivel de eficacia de las diferentes herramientas de las TIC, incluyendo una gama de aplicaciones de software, en función de las necesidades y la resolución de problemas de la vida cotidiana.</li>
+            <li>4.3.3. Argumentación de la importancia del uso adecuado de las Tecnologías de la Información y la Comunicación y los beneficios que aportan en diferentes ámbitos.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Pie Institucional -->
+  <footer class="footer-pizarra">
+    <span>Colegio Montano • Desarrollamos competencias para triunfar</span>
+    <span>Subárea de TIC I - Cuarto Grado • Bachillerato en Ciencias y Letras</span>
+  </footer>
+</div>
+
+<script>
+  function openTab(evt, tabId) {
+    const panels = document.querySelectorAll('.tab-panel');
+    panels.forEach(p => p.classList.remove('active'));
+
+    const buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(b => b.classList.remove('active'));
+
+    document.getElementById(tabId).classList.add('active');
+    evt.currentTarget.classList.add('active');
+  }
+
+  function toggleSaber(btn) {
+    const card = btn.closest('.indicador-card');
+    const panel = card.querySelector('.saberes-panel');
+    const isOpen = panel.classList.toggle('open');
+    btn.textContent = isOpen ? 'Ocultar contenidos' : 'Mostrar contenidos';
+  }
+
+  function toggleAllPanel(sectionId, expand) {
+    const section = document.getElementById(sectionId);
+    const cards = section.querySelectorAll('.indicador-card');
+    cards.forEach(card => {
+      const panel = card.querySelector('.saberes-panel');
+      const btn = card.querySelector('.btn-toggle-saberes');
+      if (expand) {
+        panel.classList.add('open');
+        btn.textContent = 'Ocultar contenidos';
+      } else {
+        panel.classList.remove('open');
+        btn.textContent = 'Mostrar contenidos';
+      }
+    });
+  }
+
+  function toggleFullScreen() {
+    const container = document.getElementById('pizarra-container');
+    const btn = document.getElementById('btnFullscreen');
+    if (!document.fullscreenElement) {
+      container.requestFullscreen().then(() => {
+        btn.textContent = '✕ Salir de pantalla completa';
+      }).catch(() => {});
+    } else {
+      document.exitFullscreen().then(() => {
+        btn.textContent = '⛶ Pantalla completa';
+      }).catch(() => {});
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    const btn = document.getElementById('btnFullscreen');
+    if (!document.fullscreenElement) {
+      btn.textContent = '⛶ Pantalla completa';
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Anual - Colegio Montano</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fa;
+            color: #1e293b;
+        }
+        /* Paleta Oficial Colegio Montano */
+        .bg-cm-blue { background-color: #1F3C88; }
+        .text-cm-blue { color: #1F3C88; }
+        .border-cm-blue { border-color: #1F3C88; }
+        
+        .bg-cm-sec { background-color: #3F72AF; }
+        .text-cm-sec { color: #3F72AF; }
+        .border-cm-sec { border-color: #3F72AF; }
+        
+        .bg-cm-yellow { background-color: #F2C94C; }
+        .text-cm-yellow { color: #F2C94C; }
+        .border-cm-yellow { border-color: #F2C94C; }
+
+        /* Estilos de Pestañas */
+        .tab-btn {
+            transition: all 0.25s ease;
+        }
+        .tab-btn.active {
+            background-color: #F2C94C;
+            color: #1F3C88;
+            font-weight: 700;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+        .tab-btn.inactive {
+            background-color: #3F72AF;
+            color: #FFFFFF;
+            font-weight: 500;
+        }
+        .tab-btn.inactive:hover {
+            background-color: #2f5a91;
+        }
+
+        /* Animación de entrada de contenido */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Ajustes para modo pantalla completa */
+        #dashboard-container:fullscreen {
+            background-color: #f4f7fa;
+            overflow-y: auto;
+            padding-bottom: 2rem;
+        }
+
+        /* Scrollbar personalizado para pestañas en móviles */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Contenedor Principal de la Pizarra Digital -->
+    <div id="dashboard-container" class="flex-grow flex flex-col w-full">
+        
+        <!-- Barra Superior Institucional -->
+        <header class="bg-cm-blue text-white shadow-lg sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                    
+                    <!-- Logo y Datos Identificadores -->
+                    <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                        <img src="https://admisiones.colegiomontano.edu.gt/assets/img/logo-cm-blanco.webp" 
+                             alt="Logo Colegio Montano" 
+                             style="max-height: 50px;" 
+                             class="w-auto object-contain"
+                             onerror="this.src='https://placehold.co/180x50/1F3C88/FFFFFF?text=COLEGIO+MONTANO'">
+                        
+                        <div class="hidden sm:block h-10 w-px bg-cm-sec opacity-50"></div>
+                        
+                        <div>
+                            <h1 class="text-lg sm:text-xl font-bold tracking-wide uppercase">
+                                Planificación Anual Institucional
+                            </h1>
+                            <div class="flex flex-wrap justify-center sm:justify-start gap-x-4 gap-y-1 text-xs sm:text-sm text-gray-200 mt-1">
+                                <span><i>Curso:</i> TICS (Subárea de TIC I)</span>
+                                <span>•</span>
+                                <span><i>Grado:</i> Cuarto Bachillerato en Ciencias y Letras</span>
+                                <span>•</span>
+                                <span><i>Docente:</i> Jorge Castañeda</span>
+                                <span>•</span>
+                                <span class="text-cm-yellow font-semibold"><i>Ciclo Escolar:</i> 2027</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Pantalla Completa -->
+                    <button id="fullscreen-btn" 
+                            onclick="toggleFullScreen()"
+                            class="bg-cm-yellow text-cm-blue hover:bg-yellow-400 font-bold py-2 px-4 rounded-xl shadow-md transition transform hover:scale-105 flex items-center gap-2 text-sm shrink-0">
+                        <span id="fs-icon">🖥️</span>
+                        <span id="fs-text">Pantalla Completa</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navegación Horizontal por Pestañas -->
+            <nav class="bg-cm-blue border-t border-cm-sec/40">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex overflow-x-auto no-scrollbar gap-1.5 pt-2">
+                        <button onclick="openTab('tab1', this)" class="tab-btn active px-4 py-2.5 rounded-t-xl text-xs sm:text-sm whitespace-nowrap">
+                            I) Descriptor
+                        </button>
+                        <button onclick="openTab('tab2', this)" class="tab-btn inactive px-4 py-2.5 rounded-t-xl text-xs sm:text-sm whitespace-nowrap">
+                            II) Objetivos
+                        </button>
+                        <button onclick="openTab('tab3', this)" class="tab-btn inactive px-4 py-2.5 rounded-t-xl text-xs sm:text-sm whitespace-nowrap">
+                            III) Competencias
+                        </button>
+                        <button onclick="openTab('tab4', this)" class="tab-btn inactive px-4 py-2.5 rounded-t-xl text-xs sm:text-sm whitespace-nowrap">
+                            IV) Indicadores
+                        </button>
+                        <button onclick="openTab('tab5', this)" class="tab-btn inactive px-4 py-2.5 rounded-t-xl text-xs sm:text-sm whitespace-nowrap">
+                            V) Métodos
+                        </button>
+                        <button onclick="openTab('tab6', this)" class="tab-btn inactive px-4 py-2.5 rounded-t-xl text-xs sm:text-sm whitespace-nowrap">
+                            VI) Bibliografía
+                        </button>
+                        <button onclick="openTab('tab7', this)" class="tab-btn inactive px-4 py-2.5 rounded-t-xl text-xs sm:text-sm whitespace-nowrap">
+                            VII) Contenidos
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <!-- Área Principal de Contenido (Pizarra) -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            
+            <!-- PESTAÑA I: DESCRIPTOR DEL CURSO -->
+            <section id="tab1" class="tab-content active">
+                <div class="bg-white rounded-2xl shadow-md border-t-4 border-cm-blue p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                        <span class="bg-cm-blue text-white font-bold px-3 py-1 rounded-lg text-sm">I</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-cm-blue">Descriptor del Curso</h2>
+                    </div>
+                    
+                    <p class="text-gray-700 leading-relaxed mb-6 text-base sm:text-lg">
+                        La subárea de <i>Tecnologías de la Información y la Comunicación I (TICS)</i> para Cuarto Bachillerato en Ciencias y Letras desarrolla las bases instrumentales, comunicativas y críticas necesarias para procesar información, producir recursos digitales y resolver problemas académicos mediante herramientas tecnológicas. En congruencia con el modelo formativo del Colegio Montano, el curso articula cuatro ejes fundamentales:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-cm-sec">
+                            <h3 class="font-bold text-cm-blue mb-2"><i>1. Fundamentos Ofimáticos y Procesamiento de Datos</i></h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Aplicar funciones avanzadas de procesadores de texto, hojas de cálculo, bases de datos y gestión jerárquica de archivos para estructurar información numérica, textual y gráfica aplicable a la vida cotidiana.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-cm-sec">
+                            <h3 class="font-bold text-cm-blue mb-2"><i>2. Producción Multimedia y Colaboración en la Web</i></h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Integrar suites ofimáticas, diseñar páginas web, administrar blogs y participar en foros virtuales de debate para comunicar ideas con claridad, estética y trabajo cooperativo.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-cm-sec">
+                            <h3 class="font-bold text-cm-blue mb-2"><i>3. Investigación Digital y Gestión de Fuentes</i></h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Emplear navegadores, enciclopedias electrónicas y bibliotecas virtuales para recopilar y validar información científica, analizando además los retos de la brecha digital en la educación.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-xl border-l-4 border-cm-yellow">
+                            <h3 class="font-bold text-cm-blue mb-2"><i>4. Impacto Social, Equidad y Salud Digital</i></h3>
+                            <p class="text-sm text-gray-600 leading-relaxed">
+                                Valorar críticamente la evolución tecnológica, la sostenibilidad energética, la inclusión y equidad de género en los entornos digitales, así como la prevención de riesgos en la salud física y emocional.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA II: OBJETIVOS GENERALES -->
+            <section id="tab2" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-md border-t-4 border-cm-blue p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                        <span class="bg-cm-blue text-white font-bold px-3 py-1 rounded-lg text-sm">II</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-cm-blue">Objetivos Generales y Valores Institucionales</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Objetivos del Área -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <h3 class="text-lg font-bold text-cm-sec"><i>Propósitos Formativos del Nivel Diversificado</i></h3>
+                            <p class="text-gray-700 leading-relaxed">
+                                Al concluir el ciclo escolar, el estudiante de <i>Cuarto Bachillerato en Ciencias y Letras</i> interpretará su entorno digital con criterio analítico y dominio técnico para:
+                            </p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl">
+                                    <span class="text-cm-blue font-bold">✓</span>
+                                    <span class="text-gray-700 text-sm sm:text-base">Aplicar herramientas ofimáticas, matemáticas y gráficas para organizar datos y resolver problemas tecnológicos de su entorno inmediato.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl">
+                                    <span class="text-cm-blue font-bold">✓</span>
+                                    <span class="text-gray-700 text-sm sm:text-base">Construir y compartir conocimiento de manera colaborativa mediante blogs, sitios web, presentaciones hipervinculadas y espacios virtuales de debate.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl">
+                                    <span class="text-cm-blue font-bold">✓</span>
+                                    <span class="text-gray-700 text-sm sm:text-base">Optimizar procesos de búsqueda y estructuración de información en bibliotecas virtuales y enciclopedias electrónicas bajo principios éticos y legales.</span>
+                                </li>
+                                <li class="flex items-start gap-3 bg-slate-50 p-3.5 rounded-xl">
+                                    <span class="text-cm-blue font-bold">✓</span>
+                                    <span class="text-gray-700 text-sm sm:text-base">Evaluar responsablemente los beneficios y riesgos de las TIC en la educación, la salud integral, la equidad social y el consumo energético.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Valores y Creencias Institucionales -->
+                        <div class="lg:col-span-5 bg-cm-blue text-white p-6 rounded-2xl shadow-inner">
+                            <h3 class="text-lg font-bold text-cm-yellow mb-3"><i>Valores y Creencias Colegio Montano</i></h3>
+                            <p class="text-xs text-gray-200 mb-4">Principios éticos que orientan la convivencia y el trabajo diario:</p>
+                            <ol class="space-y-2 text-sm">
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">1.</span> Libertad de decisión con la responsabilidad de las consecuencias</li>
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">2.</span> Honestidad y sinceridad</li>
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">3.</span> Humildad</li>
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">4.</span> Respeto profundo con las personas y el ambiente ecológico</li>
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">5.</span> Tolerancia a diferentes formas de pensar</li>
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">6.</span> Trabajar siempre en equipo</li>
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">7.</span> Amistad laboral entre el personal</li>
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">8.</span> Lealtad e identificación con el Colegio</li>
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">9.</span> Generosidad</li>
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">10.</span> Solidaridad</li>
+                                <li class="flex gap-2"><span class="text-cm-yellow font-bold">11.</span> Calidad en todo lo que hacemos</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA III: COMPETENCIAS -->
+            <section id="tab3" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-md border-t-4 border-cm-blue p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                        <span class="bg-cm-blue text-white font-bold px-3 py-1 rounded-lg text-sm">III</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-cm-blue">Competencias Académicas e Institucionales</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Competencias Académicas del Área (Extraídas de la Malla Curricular) -->
+                        <div>
+                            <div class="bg-cm-sec text-white px-4 py-2.5 rounded-xl mb-4">
+                                <h3 class="font-bold text-base"><i>Competencias del Área (Malla Curricular CNB)</i></h3>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="p-4 rounded-xl border border-cm-sec/30 bg-slate-50 flex items-start gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-cm-blue text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">1</span>
+                                    <span class="text-sm text-gray-800 leading-relaxed">Aplica conocimientos básicos de las TIC al procesar información de diferentes fuentes, según sus necesidades dialógicas.</span>
+                                </div>
+                                <div class="p-4 rounded-xl border border-cm-sec/30 bg-slate-50 flex items-start gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-cm-blue text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">2</span>
+                                    <span class="text-sm text-gray-800 leading-relaxed">Utiliza las TIC en forma individual y colectiva en la adquisición de nuevo conocimiento y en el manejo de información con diversos propósitos.</span>
+                                </div>
+                                <div class="p-4 rounded-xl border border-cm-sec/30 bg-slate-50 flex items-start gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-cm-blue text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">3</span>
+                                    <span class="text-sm text-gray-800 leading-relaxed">Aplica las Tecnologías de la Información y la Comunicación, como un medio tecnológico en diferentes situaciones de su vida cotidiana.</span>
+                                </div>
+                                <div class="p-4 rounded-xl border border-cm-sec/30 bg-slate-50 flex items-start gap-3">
+                                    <span class="w-8 h-8 rounded-full bg-cm-blue text-white flex items-center justify-center font-bold text-sm shrink-0 mt-0.5">4</span>
+                                    <span class="text-sm text-gray-800 leading-relaxed">Valora el impacto y conveniencia del uso de las TIC en su contexto inmediato, en función de los factores de riesgo que conlleva su implementación.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Competencias CM Institucionales -->
+                        <div>
+                            <div class="bg-cm-yellow text-cm-blue px-4 py-2.5 rounded-xl mb-4">
+                                <h3 class="font-bold text-base"><i>Competencias CM (Modelo Institucional)</i></h3>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-cm-blue/20 text-sm font-medium text-cm-blue">
+                                    • Pensamiento crítico y resolución de problemas
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-cm-blue/20 text-sm font-medium text-cm-blue">
+                                    • Colaboración y trabajo en equipo
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-cm-blue/20 text-sm font-medium text-cm-blue">
+                                    • Competencias digitales
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-cm-blue/20 text-sm font-medium text-cm-blue">
+                                    • Comunicación efectiva
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-cm-blue/20 text-sm font-medium text-cm-blue">
+                                    • Creatividad e innovación
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-cm-blue/20 text-sm font-medium text-cm-blue">
+                                    • Aprendizaje autónomo y adaptabilidad
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-cm-blue/20 text-sm font-medium text-cm-blue">
+                                    • Conciencia global y cultural
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-cm-blue/20 text-sm font-medium text-cm-blue">
+                                    • Ética y ciudadanía digital
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-cm-blue/20 text-sm font-medium text-cm-blue">
+                                    • Gestión emocional y resiliencia
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-blue-50/70 border border-cm-blue/20 text-sm font-medium text-cm-blue">
+                                    • Conciencia ecológica y sostenibilidad
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-yellow-50 border border-cm-yellow text-sm font-bold text-cm-blue sm:col-span-2">
+                                    • Desempeño de roles de liderazgo
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA IV: INDICADORES DE LOGRO -->
+            <section id="tab4" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-md border-t-4 border-cm-blue p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                        <span class="bg-cm-blue text-white font-bold px-3 py-1 rounded-lg text-sm">IV</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-cm-blue">Indicadores de Logro por Unidad y Competencia</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Competencia 1 -->
+                        <div class="bg-slate-50 rounded-xl p-5 border border-gray-200 flex flex-col">
+                            <h3 class="font-bold text-cm-blue border-b-2 border-cm-yellow pb-2 mb-3">
+                                <i>Unidad I • Competencia 1: Procesamiento de Información</i>
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-700 flex-grow">
+                                <li><i>1.1.</i> Maneja las funciones básicas de un computador y su sistema operativo en la ejecución de diversas tareas.</li>
+                                <li><i>1.2.</i> Utiliza diferentes herramientas de productividad para generar diferentes tipos de información.</li>
+                                <li><i>1.3.</i> Utiliza la tecnología e informática en la resolución de problemas de la vida cotidiana, que contribuyen al desarrollo humano.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Competencia 2 -->
+                        <div class="bg-slate-50 rounded-xl p-5 border border-gray-200 flex flex-col">
+                            <h3 class="font-bold text-cm-blue border-b-2 border-cm-yellow pb-2 mb-3">
+                                <i>Unidad II • Competencia 2: Conocimiento Colectivo y Web</i>
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-700 flex-grow">
+                                <li><i>2.1.</i> Emplea con responsabilidad los métodos y técnicas relacionadas con la información recolectada.</li>
+                                <li><i>2.2.</i> Identifica ventajas y limitaciones de la información en el manejo de diferentes aplicaciones tecnológicas e informáticas.</li>
+                                <li><i>2.3.</i> Aplica, a diferentes procesos, propiedades tecnológicas de los programas en el adecuado manejo de la información, según sus propósitos.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Competencia 3 -->
+                        <div class="bg-slate-50 rounded-xl p-5 border border-gray-200 flex flex-col">
+                            <h3 class="font-bold text-cm-blue border-b-2 border-cm-yellow pb-2 mb-3">
+                                <i>Unidad III • Competencia 3: Exploración y Vida Cotidiana</i>
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-700 flex-grow">
+                                <li><i>3.1.</i> Emplea diferentes navegadores de Internet para recabar información.</li>
+                                <li><i>3.2.</i> Resuelve problemas en los que hace uso de la exploración, la estructuración y creación de la información.</li>
+                                <li><i>3.3.</i> Emplea diversos métodos de búsqueda en la obtención de información que le permitan optimizar las tareas que realiza.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Competencia 4 -->
+                        <div class="bg-slate-50 rounded-xl p-5 border border-gray-200 flex flex-col">
+                            <h3 class="font-bold text-cm-blue border-b-2 border-cm-yellow pb-2 mb-3">
+                                <i>Unidad IV • Competencia 4: Impacto, Equidad y Riesgos</i>
+                            </h3>
+                            <ul class="space-y-3 text-sm text-gray-700 flex-grow">
+                                <li><i>4.1.</i> Analiza el impacto de las TIC en los distintos ámbitos en que se desenvuelve.</li>
+                                <li><i>4.2.</i> Aplica los recursos tecnológicos en diversos entornos o espacios de aprendizaje que le permiten construir equidad e identidad.</li>
+                                <li><i>4.3.</i> Identifica riesgos y beneficios en el uso de las Tecnologías de la Información y la Comunicación en su contexto inmediato.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA V: MÉTODOS DIDÁCTICOS (CONTENIDO FIJO INSTITUCIONAL) -->
+            <section id="tab5" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-md border-t-4 border-cm-blue p-6 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 border-b border-gray-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-cm-blue text-white font-bold px-3 py-1 rounded-lg text-sm">V</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-cm-blue">Métodos Didácticos Institucionales</h2>
+                        </div>
+                        <span class="bg-cm-yellow text-cm-blue text-xs font-bold px-3 py-1.5 rounded-full self-start sm:self-auto">
+                            Modelo Activo-Colaborativo • Período Doble (70 min)
+                        </span>
+                    </div>
+
+                    <!-- Estructura del Período Doble (70 Minutos) -->
+                    <h3 class="text-lg font-bold text-cm-sec mb-4"><i>Estructura Didáctica del Período Doble (70 Minutos)</i></h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-blue-50 rounded-2xl p-5 border-t-4 border-cm-blue shadow-sm">
+                            <div class="text-xs font-bold text-cm-sec uppercase mb-1">Momento 1</div>
+                            <h4 class="font-bold text-cm-blue text-base mb-2"><i>Introducción Motivante</i></h4>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Activación de presaberes mediante juegos, dinamización cognitiva y lluvia de ideas para conectar con el nuevo conocimiento.
+                            </p>
+                        </div>
+
+                        <div class="bg-blue-50 rounded-2xl p-5 border-t-4 border-cm-sec shadow-sm">
+                            <div class="text-xs font-bold text-cm-sec uppercase mb-1">Momento 2</div>
+                            <h4 class="font-bold text-cm-blue text-base mb-2"><i>Trabajo Individual</i></h4>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Desarrollo autónomo de potencialidades, habilidades y destrezas individuales aplicadas a la resolución de ejercicios prácticos.
+                            </p>
+                        </div>
+
+                        <div class="bg-blue-50 rounded-2xl p-5 border-t-4 border-cm-yellow shadow-sm">
+                            <div class="text-xs font-bold text-cm-sec uppercase mb-1">Momento 3</div>
+                            <h4 class="font-bold text-cm-blue text-base mb-2"><i>Trabajo en Equipo</i></h4>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Interacción cooperativa con roles definidos bajo la consigna institucional: <i>"todos para uno y uno para todos"</i>.
+                            </p>
+                        </div>
+
+                        <div class="bg-blue-50 rounded-2xl p-5 border-t-4 border-cm-blue shadow-sm">
+                            <div class="text-xs font-bold text-cm-sec uppercase mb-1">Momento 4</div>
+                            <h4 class="font-bold text-cm-blue text-base mb-2"><i>Plenaria</i></h4>
+                            <p class="text-sm text-gray-700 leading-relaxed">
+                                Exposición pública de hallazgos, diálogo socrático guiado por el docente y validación de la lectura previa en casa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Metodologías Clave -->
+                    <div class="bg-cm-blue text-white rounded-2xl p-6">
+                        <h3 class="text-lg font-bold text-cm-yellow mb-4"><i>Metodologías Clave de Implementación</i></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white/10 p-4 rounded-xl">
+                                <h4 class="font-bold text-white mb-1"><i>Aprendizaje Basado en Proyectos (ABP)</i></h4>
+                                <p class="text-sm text-gray-200">
+                                    Los estudiantes diseñan páginas web, blogs educativos, documentos comerciales e informes estadísticos vinculados a problemáticas reales de su entorno educativo y comunitario.
+                                </p>
+                            </div>
+                            <div class="bg-white/10 p-4 rounded-xl">
+                                <h4 class="font-bold text-white mb-1"><i>Constructivismo y Debate Crítico</i></h4>
+                                <p class="text-sm text-gray-200">
+                                    Construcción significativa mediante talleres de integración ofimática, investigación en bibliotecas virtuales, foros de discusión y análisis ético del impacto tecnológico.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA VI: BIBLIOGRAFÍA -->
+            <section id="tab6" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-md border-t-4 border-cm-blue p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                        <span class="bg-cm-blue text-white font-bold px-3 py-1 rounded-lg text-sm">VI</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-cm-blue">Bibliografía y Recursos de Referencia</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-cm-blue flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-gray-800">Currículo Nacional Base (CNB) - Bachillerato en Ciencias y Letras</h3>
+                                <p class="text-sm text-gray-600"><i>Ministerio de Educación (MINEDUC), Guatemala. Área de Comunicación y Lenguaje - Subárea de TIC I (Cuarto Grado).</i></p>
+                                <a href="https://cnbguatemala.org/wiki/Bachillerato_en_Ciencias_y_Letras/Area_de_Comunicaci%C3%B3n_y_Lenguaje/Sub%C3%A1rea_de_TIC_I_-_Cuarto_Grado/Malla_Curricular" target="_blank" class="text-xs text-cm-sec underline hover:text-cm-blue mt-1 inline-block">
+                                    Portal Oficial CNB Guatemala
+                                </a>
+                            </div>
+                            <span class="text-xs font-semibold bg-cm-blue/10 text-cm-blue px-3 py-1 rounded-full self-start sm:self-center">Normativa Oficial</span>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-cm-sec flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-gray-800">Manuales de Productividad Ofimática y Diseño Web</h3>
+                                <p class="text-sm text-gray-600"><i>Guías prácticas para procesador de textos, hojas de cálculo, presentaciones hipervinculadas, creación de blogs y sitios web.</i></p>
+                            </div>
+                            <span class="text-xs font-semibold bg-cm-sec/10 text-cm-sec px-3 py-1 rounded-full self-start sm:self-center">Referencia Técnica</span>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-cm-yellow flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-gray-800">Enciclopedias Electrónicas y Bibliotecas Virtuales</h3>
+                                <p class="text-sm text-gray-600"><i>Repositorios digitales académicos y motores de búsqueda especializados para investigación en ciencias biológicas y sociales.</i></p>
+                            </div>
+                            <span class="text-xs font-semibold bg-yellow-100 text-cm-blue px-3 py-1 rounded-full self-start sm:self-center">Fuentes Digitales</span>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border-l-4 border-cm-sec flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-bold text-gray-800">Lecturas sobre Sociedad de la Información, Equidad y Salud Digital</h3>
+                                <p class="text-sm text-gray-600"><i>Material de análisis sobre brecha digital, consumo energético tecnológico, equidad de género e higiene postural y visual.</i></p>
+                            </div>
+                            <span class="text-xs font-semibold bg-cm-sec/10 text-cm-sec px-3 py-1 rounded-full self-start sm:self-center">Ciudadanía Digital</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PESTAÑA VII: CONTENIDOS POR UNIDADES (4 TABLAS = 4 UNIDADES) -->
+            <section id="tab7" class="tab-content">
+                <div class="bg-white rounded-2xl shadow-md border-t-4 border-cm-blue p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6 border-b border-gray-100 pb-4">
+                        <span class="bg-cm-blue text-white font-bold px-3 py-1 rounded-lg text-sm">VII</span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-cm-blue">Contenidos Desglosados por Unidades</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- UNIDAD I (Tabla 1) -->
+                        <div class="border border-cm-sec/30 rounded-2xl overflow-hidden flex flex-col">
+                            <div class="bg-cm-blue text-white px-5 py-3 flex justify-between items-center">
+                                <h3 class="font-bold text-base">UNIDAD I: Procesamiento y Productividad</h3>
+                                <span class="bg-cm-yellow text-cm-blue text-xs font-bold px-2.5 py-0.5 rounded-full">Tabla 1 • Comp. 1</span>
+                            </div>
+                            <div class="p-5 bg-slate-50 space-y-3 text-xs text-gray-700 flex-grow leading-relaxed">
+                                <div>
+                                    <h4 class="font-bold text-cm-blue text-sm mb-1"><i>1.1. Funciones Básicas y Sistema Operativo</i></h4>
+                                    <ul class="space-y-1">
+                                        <li>• <i>1.1.1.</i> Selección de idioma, revisión ortográfica automática, configuración de página, numeración, encabezados y pie de página.</li>
+                                        <li>• <i>1.1.2.</i> Creación y manipulación de tablas, conversión de texto en tablas, organigramas y diagramas.</li>
+                                        <li>• <i>1.1.3.</i> Manejo de procesador de palabras, procesadores de bases de datos y software de manejo estadístico.</li>
+                                        <li>• <i>1.1.4.</i> Uso responsable y adecuado de las partes de un computador personal.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cm-blue text-sm mb-1"><i>1.2. y 1.3. Herramientas de Productividad y Resolución</i></h4>
+                                    <ul class="space-y-1">
+                                        <li>• <i>1.2.1. - 1.2.3.</i> Procesamiento de texto, números, fórmulas, funciones matemáticas en hoja de cálculo y diseño de gráficos estándar y personalizados.</li>
+                                        <li>• <i>1.3.1. - 1.3.3.</i> Carpetas jerárquicas, tipos de archivos, saberes ofimáticos en problemas sencillos y recolección de datos en tablas y gráficos.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD II (Tabla 2) -->
+                        <div class="border border-cm-sec/30 rounded-2xl overflow-hidden flex flex-col">
+                            <div class="bg-cm-blue text-white px-5 py-3 flex justify-between items-center">
+                                <h3 class="font-bold text-base">UNIDAD II: Construcción Colectiva y Web</h3>
+                                <span class="bg-cm-yellow text-cm-blue text-xs font-bold px-2.5 py-0.5 rounded-full">Tabla 2 • Comp. 2</span>
+                            </div>
+                            <div class="p-5 bg-slate-50 space-y-3 text-xs text-gray-700 flex-grow leading-relaxed">
+                                <div>
+                                    <h4 class="font-bold text-cm-blue text-sm mb-1"><i>2.1. Métodos, Web y Colaboración</i></h4>
+                                    <ul class="space-y-1">
+                                        <li>• <i>2.1.1.</i> Elaboración de apuntes, notas, tareas, gráficos, diapositivas y mapas conceptuales.</li>
+                                        <li>• <i>2.1.2. - 2.1.3.</i> Diseño de páginas web, ubicación de materiales en Internet y creación de blogs para foros virtuales educativos.</li>
+                                        <li>• <i>2.1.4. - 2.1.5.</i> Actividades cooperativas mediante foros de debate, correo electrónico y aspectos legales y éticos de las TIC.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cm-blue text-sm mb-1"><i>2.2. y 2.3. Integración y Recursos Multimedia</i></h4>
+                                    <ul class="space-y-1">
+                                        <li>• <i>2.2.1. - 2.2.3.</i> Documentos combinados (Excel, Word y PowerPoint), revisión de publicaciones en la red y ordenamiento de datos.</li>
+                                        <li>• <i>2.3.1. - 2.3.3.</i> Uso de imágenes, animaciones, vínculos e hipervínculos en documentos y presentaciones.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD III (Tabla 3) -->
+                        <div class="border border-cm-sec/30 rounded-2xl overflow-hidden flex flex-col">
+                            <div class="bg-cm-blue text-white px-5 py-3 flex justify-between items-center">
+                                <h3 class="font-bold text-base">UNIDAD III: Navegación y Gestión Documental</h3>
+                                <span class="bg-cm-yellow text-cm-blue text-xs font-bold px-2.5 py-0.5 rounded-full">Tabla 3 • Comp. 3</span>
+                            </div>
+                            <div class="p-5 bg-slate-50 space-y-3 text-xs text-gray-700 flex-grow leading-relaxed">
+                                <div>
+                                    <h4 class="font-bold text-cm-blue text-sm mb-1"><i>3.1. Navegadores y Ética Digital</i></h4>
+                                    <ul class="space-y-1">
+                                        <li>• <i>3.1.1.</i> Búsqueda de información sobre ciencias biológicas, análisis de experiencias virtuales y autoevaluación.</li>
+                                        <li>• <i>3.1.2.</i> Identificación de los aspectos legales y éticos en la utilización de las TIC.</li>
+                                        <li>• <i>3.1.3.</i> Análisis de las implicaciones de la brecha digital en la educación.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cm-blue text-sm mb-1"><i>3.2. y 3.3. Estructuración y Documentos Comerciales</i></h4>
+                                    <ul class="space-y-1">
+                                        <li>• <i>3.2.1. - 3.2.2.</i> Recolección de datos en archivos, enciclopedias y bibliotecas virtuales; uso responsable de sistemas de protección y comunicación.</li>
+                                        <li>• <i>3.3.1. - 3.3.3.</i> Creación de documentos comerciales en tablas, formularios e informes; procesamiento de información y valoración de las TIC.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- UNIDAD IV (Tabla 4) -->
+                        <div class="border border-cm-sec/30 rounded-2xl overflow-hidden flex flex-col">
+                            <div class="bg-cm-blue text-white px-5 py-3 flex justify-between items-center">
+                                <h3 class="font-bold text-base">UNIDAD IV: Impacto, Equidad y Prevención</h3>
+                                <span class="bg-cm-yellow text-cm-blue text-xs font-bold px-2.5 py-0.5 rounded-full">Tabla 4 • Comp. 4</span>
+                            </div>
+                            <div class="p-5 bg-slate-50 space-y-3 text-xs text-gray-700 flex-grow leading-relaxed">
+                                <div>
+                                    <h4 class="font-bold text-cm-blue text-sm mb-1"><i>4.1. Evolución Tecnológica y Energía</i></h4>
+                                    <ul class="space-y-1">
+                                        <li>• <i>4.1.1.</i> Interpretación del impacto de la evolución tecnológica en el desarrollo humano.</li>
+                                        <li>• <i>4.1.2.</i> Comparación de ventajas y desventajas sobre el uso de distintas fuentes de energía y demandas tecnológicas.</li>
+                                        <li>• <i>4.1.3.</i> Argumentación sobre el impacto positivo de las TIC en el sistema educativo y desarrollo humano.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-cm-blue text-sm mb-1"><i>4.2. y 4.3. Inclusión, Salud y Eficacia</i></h4>
+                                    <ul class="space-y-1">
+                                        <li>• <i>4.2.1. - 4.2.3.</i> Inclusión, diversidad y equidad de género en las TIC; propuestas de equidad y acceso a recursos.</li>
+                                        <li>• <i>4.3.1. - 4.3.3.</i> Impactos de un mal uso de las TIC en la salud de las personas, eficacia de herramientas de software y beneficios adecuados.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Pie de Página Institucional -->
+        <footer class="bg-white border-t border-gray-200 py-4 mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-gray-500 gap-2">
+                <span><i>Colegio Montano • Planificación Curricular Institucional</i></span>
+                <span><i>TICS • Cuarto Bachillerato en Ciencias y Letras • Ciclo Escolar 2027</i></span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Función para cambiar entre pestañas horizontales
+        function openTab(tabId, btnElement) {
+            // Ocultar todos los contenidos
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Restablecer estado inactivo en todos los botones
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('inactive');
+            });
+
+            // Mostrar pestaña seleccionada y activar su botón
+            document.getElementById(tabId).classList.add('active');
+            btnElement.classList.remove('inactive');
+            btnElement.classList.add('active');
+        }
+
+        // Función para alternar el modo de Pantalla Completa
+        function toggleFullScreen() {
+            const elem = document.getElementById('dashboard-container');
+
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen().catch(err => {
+                        console.warn('Error al intentar activar pantalla completa:', err);
+                    });
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+
+        // Escuchar cambios en el estado de pantalla completa para actualizar el botón
+        document.addEventListener('fullscreenchange', () => {
+            const fsText = document.getElementById('fs-text');
+            const fsIcon = document.getElementById('fs-icon');
+            if (document.fullscreenElement) {
+                fsText.textContent = 'Salir de Pantalla Completa';
+                fsIcon.textContent = '🗗';
+            } else {
+                fsText.textContent = 'Pantalla Completa';
+                fsIcon.textContent = '🖥️';
+            }
+        });
+    </script>
+</body>
+</html>

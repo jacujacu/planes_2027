@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizarra Digital Interactiva TIC 4to CCLL - Colegio Montano</title>
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Tipografía institucional legible */
+        body {
+            font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+            background-color: #F2F5E9;
+            color: #1e293b;
+        }
+        /* Animaciones suaves para transiciones de pestañas y acordeones */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Personalización de scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F2F5E9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #88B5C7;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1269A8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#F7D615] selection:text-[#1269A8]">
+
+    <!-- ENCABEZADO INSTITUCIONAL COLEGIO MONTANO -->
+    <header class="bg-[#1269A8] text-white shadow-lg border-b-4 border-[#F7D615] sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <!-- Logo y Título Institucional -->
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-1.5 rounded-xl shadow-md flex-shrink-0">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s" 
+                         alt="Logo Colegio Montano" 
+                         onerror="this.src='https://placehold.co/60x60/1269A8/F7D615?text=CM'"
+                         class="w-12 h-12 object-contain rounded-lg">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="bg-[#F7D615] text-[#1269A8] text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Colegio Montano</span>
+                        <span class="text-xs text-[#88B5C7] font-semibold hidden sm:inline">| Pizarra Digital Interactiva</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight mt-0.5">
+                        TIC — Cuarto Bachillerato en Ciencias y Letras
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Datos Rápidos del Docente y Unidad + Botón Pantalla Completa -->
+            <div class="flex items-center gap-3 ml-auto">
+                <div class="hidden md:flex flex-col text-right text-xs bg-[#0e5285] px-3 py-1.5 rounded-xl border border-[#88B5C7]/30">
+                    <span class="font-semibold text-[#F7D615]">Unidad I: Procesamiento y Productividad (Tabla 1 &bull; Comp. 1)</span>
+                    <span class="text-white/90">Docente: Prof. Jorge Castañeda</span>
+                </div>
+                <button onclick="toggleFullScreen()" id="fullscreen-btn"
+                        class="bg-[#F7D615] hover:bg-yellow-300 text-[#1269A8] font-bold px-4 py-2.5 rounded-xl shadow-md transition transform active:scale-95 flex items-center gap-2 text-sm cursor-pointer"
+                        title="Ampliar pizarra para proyección en aula">
+                    <i class="fa-solid fa-expand" id="fullscreen-icon"></i>
+                    <span id="fullscreen-text">Pantalla Completa</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MENÚ DE NAVEGACIÓN POR MES Y SEMANA (9 PLANES: 3 ENERO, 3 FEBRERO, 3 MARZO) -->
+        <nav class="bg-[#0d4f80] border-t border-[#88B5C7]/30">
+            <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <!-- Selector de Meses -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#88B5C7] mr-1 flex items-center gap-1">
+                        <i class="fa-regular fa-calendar-days"></i> Mes:
+                    </span>
+                    <button onclick="selectMonth('enero')" id="btn-month-enero"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#F7D615] text-[#1269A8] shadow">
+                        Enero (3 Semanas — 1.1.1, 1.1.2, 1.1.4)
+                    </button>
+                    <button onclick="selectMonth('febrero')" id="btn-month-febrero"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#1269A8] text-white hover:bg-[#54887D]">
+                        Febrero (3 Semanas — 1.1.3)
+                    </button>
+                    <button onclick="selectMonth('marzo')" id="btn-month-marzo"
+                            class="month-btn px-4 py-1.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#1269A8] text-white hover:bg-[#54887D]">
+                        Marzo (3 Semanas — 1.2.1-1.2.3 y 1.3.1-1.3.3)
+                    </button>
+                </div>
+
+                <!-- Selector de Semanas / Planes del Mes Seleccionado -->
+                <div class="flex items-center gap-2 flex-wrap" id="weeks-container">
+                    <!-- Se llena dinámicamente con JS -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL DE LA PIZARRA DIGITAL -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- TARJETA DE ENCABEZADO DEL PLAN ACTIVO -->
+        <section class="bg-white rounded-2xl shadow-md border-2 border-[#88B5C7] p-5 fade-in" id="plan-header-card">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#F2F5E9] pb-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="badge-plan-num" class="bg-[#1269A8] text-white text-xs font-extrabold px-3 py-1 rounded-full">Plan #1 de 9</span>
+                        <span id="badge-month-week" class="bg-[#54887D] text-white text-xs font-bold px-3 py-1 rounded-full">Enero — Semana 1</span>
+                        <span id="badge-date" class="bg-[#F2F5E9] text-[#1269A8] border border-[#88B5C7] text-xs font-semibold px-3 py-1 rounded-full">
+                            <i class="fa-regular fa-clock mr-1"></i> Fecha: Enero — Semana 1
+                        </span>
+                    </div>
+                    <h2 id="plan-topic" class="text-2xl sm:text-3xl font-extrabold text-[#1269A8]">
+                        1.1.1. Selección de idioma, revisión ortográfica automática, configuración de página, numeración, encabezados y pie de página
+                    </h2>
+                    <p class="text-sm text-slate-600 mt-1">
+                        <strong>Curso:</strong> TIC &bull; <strong>Grado:</strong> Cuarto Ciencias y Letras &bull; <strong>Unidad:</strong> 1 (Procesamiento y Productividad) &bull; <strong>Docente:</strong> Jorge Castañeda
+                    </p>
+                </div>
+
+                <!-- Hábito Montano Destacado -->
+                <div class="bg-[#F2F5E9] border-2 border-[#A6B046] rounded-2xl p-3.5 max-w-sm">
+                    <div class="flex items-center gap-2 text-[#54887D] font-extrabold text-xs uppercase tracking-wider mb-1">
+                        <i class="fa-solid fa-seedling text-[#A6B046] text-base"></i> Hábito Montano de la Sesión
+                    </div>
+                    <p id="plan-habit-title" class="font-bold text-[#1269A8] text-sm"></p>
+                    <p id="plan-habit-desc" class="text-xs text-slate-700 mt-0.5"></p>
+                </div>
+            </div>
+
+            <!-- Grid de Elementos Pedagógicos CNB e Institucionales -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4">
+                <!-- Competencia CNB -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-bullseye text-[#54887D]"></i> Competencia (CNB — Comp. 1)
+                    </h3>
+                    <p id="plan-competence" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Logro de Aprendizaje -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-award text-[#A6B046]"></i> Logro Observable
+                    </h3>
+                    <p id="plan-achievement" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+
+                <!-- Competencias Clave -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-brain text-[#54887D]"></i> Competencias Clave
+                    </h3>
+                    <div id="plan-key-skills" class="flex flex-wrap gap-1 mt-1"></div>
+                </div>
+
+                <!-- Recursos de la Sesión -->
+                <div class="bg-[#F2F5E9]/70 p-3.5 rounded-xl border border-[#88B5C7]/60">
+                    <h3 class="text-xs font-extrabold uppercase text-[#1269A8] flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-laptop-code text-[#1269A8]"></i> Recursos Necesarios
+                    </h3>
+                    <p id="plan-resources" class="text-xs text-slate-700 leading-relaxed"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NAVEGACIÓN DE LA SECUENCIA DIDÁCTICA (4 PESTAÑAS INTERACTIVAS) -->
+        <section class="bg-white rounded-2xl shadow-lg border-2 border-[#1269A8] overflow-hidden">
+            <!-- Barra de Pestañas -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 bg-[#1269A8] p-2 gap-2" role="tablist">
+                <button onclick="selectTab(1)" id="tab-btn-1"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#F7D615] text-[#1269A8] shadow-md">
+                    <span class="bg-[#1269A8] text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">I</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Introducción Motivante</div>
+                        <div class="text-[11px] opacity-85 font-semibold">~5 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(2)" id="tab-btn-2"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">II</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Trabajo Individual</div>
+                        <div class="text-[11px] opacity-85 font-semibold">20 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(3)" id="tab-btn-3"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">III</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Trabajo Cooperativo</div>
+                        <div class="text-[11px] opacity-85 font-semibold">30 minutos</div>
+                    </div>
+                </button>
+
+                <button onclick="selectTab(4)" id="tab-btn-4"
+                        class="tab-btn py-3 px-4 rounded-xl font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-2 transition cursor-pointer bg-[#0e5285] text-white hover:bg-[#54887D]">
+                    <span class="bg-white/20 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold">IV</span>
+                    <div class="text-center sm:text-left">
+                        <div class="leading-tight">Plenaria y Cierre</div>
+                        <div class="text-[11px] opacity-85 font-semibold">15 minutos</div>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Temporizador Visual Rápido para Proyección en Aula -->
+            <div class="bg-[#F2F5E9] border-b border-[#88B5C7] px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs font-bold text-[#54887D]">
+                    <i class="fa-solid fa-stopwatch text-[#1269A8] text-base"></i>
+                    <span>Control de Tiempo en Pizarra:</span>
+                    <span id="timer-display" class="bg-white border border-[#88B5C7] text-[#1269A8] font-mono text-sm px-3 py-0.5 rounded-lg font-extrabold">05:00</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="setTimerMinutes(5)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">5m</button>
+                    <button onclick="setTimerMinutes(20)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">20m</button>
+                    <button onclick="setTimerMinutes(30)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">30m</button>
+                    <button onclick="setTimerMinutes(15)" class="text-xs bg-white hover:bg-[#88B5C7]/30 text-[#1269A8] font-bold px-2.5 py-1 rounded-lg border border-[#88B5C7] cursor-pointer">15m</button>
+                    <button onclick="toggleTimer()" id="timer-toggle-btn" class="text-xs bg-[#54887D] hover:bg-[#1269A8] text-white font-bold px-3 py-1 rounded-lg cursor-pointer ml-1">
+                        <i class="fa-solid fa-play"></i> Iniciar
+                    </button>
+                    <button onclick="resetTimer()" class="text-xs bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold px-2.5 py-1 rounded-lg cursor-pointer">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CONTENIDO DINÁMICO DE CADA PESTAÑA -->
+            <div class="p-6 min-h-[340px]" id="tab-content-area">
+                <!-- Se renderiza dinámicamente según el plan y la pestaña seleccionada -->
+            </div>
+        </section>
+
+        <!-- EVALUACIÓN EN TRES MOMENTOS + INSTRUMENTO INTERACTIVO DE PLENARIA -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Tres Momentos de Evaluación -->
+            <div class="lg:col-span-5 bg-white rounded-2xl shadow-md border-2 border-[#54887D] p-5 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-extrabold text-[#1269A8] flex items-center gap-2 border-b-2 border-[#F2F5E9] pb-3 mb-4">
+                        <i class="fa-solid fa-clipboard-check text-[#54887D]"></i> Evaluación (Tres Momentos)
+                    </h3>
+                    <div class="space-y-3" id="three-moments-eval">
+                        <!-- Llenado dinámico -->
+                    </div>
+                </div>
+                <div class="mt-4 bg-[#F2F5E9] p-3 rounded-xl border border-[#A6B046] text-xs text-slate-700">
+                    <strong class="text-[#54887D]"><i class="fa-solid fa-circle-info"></i> Nota Pedagógica Montano:</strong> En Bachillerato en Ciencias y Letras, la evaluación formativa enfatiza el rigor académico, la precisión de datos y la autonomía tecnológica.
+                </div>
+            </div>
+
+            <!-- Lista de Cotejo / Rúbrica Interactiva para Plenaria -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border-2 border-[#1269A8] p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#F2F5E9] pb-3 mb-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold text-[#1269A8] flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-[#F7D615] bg-[#1269A8] p-1.5 rounded-lg text-sm"></i>
+                            Instrumento de Evaluación — Plenaria Grupal
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Selecciona el nivel alcanzado por el equipo expositor para calcular el puntaje en vivo.</p>
+                    </div>
+                    <div class="bg-[#1269A8] text-white px-4 py-2 rounded-xl text-center">
+                        <div class="text-[10px] uppercase tracking-wider text-[#F7D615] font-bold">Puntaje Total</div>
+                        <div class="text-xl font-extrabold" id="rubric-score">0 / 100 pts</div>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-[#F2F5E9] text-[#1269A8] border-b-2 border-[#88B5C7]">
+                                <th class="p-2.5 rounded-tl-xl font-extrabold">Criterio de Evaluación (25 pts c/u)</th>
+                                <th class="p-2.5 text-center font-bold">Excelente (25)</th>
+                                <th class="p-2.5 text-center font-bold">Satisfactorio (18)</th>
+                                <th class="p-2.5 text-center rounded-tr-xl font-bold">En Proceso (10)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200" id="rubric-body">
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    1. Dominio del tema y claridad en la explicación
+                                    <span class="block text-[11px] font-normal text-slate-500">Sustenta con rigor técnico los procesos ofimáticos, estadísticos o de datos.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit1" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    2. Lógica o procedimiento seguido por el equipo
+                                    <span class="block text-[11px] font-normal text-slate-500">Evidencia estructuración limpia, fórmulas dinámicas o esquemas normalizados.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit2" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    3. Trabajo colaborativo y equidad en la participación
+                                    <span class="block text-[11px] font-normal text-slate-500">Todos los integrantes cumplen su rol y argumentan con solvencia.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit3" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-semibold text-slate-800">
+                                    4. Capacidad de respuesta a preguntas de la plenaria
+                                    <span class="block text-[11px] font-normal text-slate-500">Resuelve interrogantes y demuestra adaptabilidad ante cambios de criterios.</span>
+                                </td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="25" onchange="calculateRubric()" class="w-4 h-4 accent-[#1269A8] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="18" onchange="calculateRubric()" class="w-4 h-4 accent-[#54887D] cursor-pointer"></td>
+                                <td class="p-2 text-center"><input type="radio" name="crit4" value="10" onchange="calculateRubric()" class="w-4 h-4 accent-[#A6B046] cursor-pointer"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+                    <span id="rubric-feedback" class="text-xs font-bold text-[#54887D]">Marca los 4 criterios para obtener la retroalimentación.</span>
+                    <button onclick="resetRubric()" class="bg-[#F2F5E9] hover:bg-[#88B5C7]/40 text-[#1269A8] font-bold text-xs px-3 py-1.5 rounded-xl border border-[#88B5C7] transition cursor-pointer">
+                        <i class="fa-solid fa-eraser mr-1"></i> Reiniciar Rúbrica
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+    <footer class="bg-[#1269A8] text-white/80 text-xs py-4 mt-8 border-t-4 border-[#A6B046]">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p><strong>Colegio Montano</strong> &bull; Modelo Formativo Institucional y CNB Guatemala (TIC — Cuarto Ciencias y Letras)</p>
+            <p>Planificación Unidad I: Procesamiento y Productividad &bull; Prof. Jorge Castañeda</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT CON LA BASE DE DATOS DE LOS 9 PLANES DE TIC 4TO CCLL Y LÓGICA INTERACTIVA -->
+    <script>
+        // Base de datos estructurada de los 9 planes de TIC - Cuarto Bachillerato en Ciencias y Letras:
+        // Enero (3 semanas): 1.1.1, 1.1.2 y 1.1.4
+        // Febrero (3 semanas): 1.1.3 (Procesador de palabras avanzado, Bases de datos, Software estadístico)
+        // Marzo (3 semanas): 1.2.1 - 1.2.3 y 1.3.1 - 1.3.3
+        const plansData = {
+            enero: [
+                {
+                    id: 1,
+                    weekLabel: "Semana 1 (Tema 1.1.1)",
+                    dateLabel: "Enero — Semana 1",
+                    topic: "1.1.1. Selección de idioma, revisión ortográfica automática, configuración de página, numeración, encabezados y pie de página",
+                    habitTitle: "3. Poner primero lo primero",
+                    habitDesc: "Establecer estándares editoriales (idioma, márgenes, encabezados y paginación dinámica) antes de redactar investigaciones académicas.",
+                    competence: "Aplica herramientas de configuración editorial, corrección lingüística y paginación automatizada en procesadores de texto para elaborar documentos académicos formales (CNB Comp. 1).",
+                    achievement: "Configura el idioma de corrección (Español - Guatemala), depura errores ortográficos/gramaticales, personaliza márgenes/orientación y aplica encabezados y pies de página con numeración diferenciada.",
+                    keySkills: ["Comunicación", "Pensamiento crítico", "Toma de decisiones", "Resolución de problemas"],
+                    resources: "Laboratorio con suite ofimática (Word/Writer), artículo científico sin formato ni corrección ortográfica, guía de normas editoriales, pizarra digital.",
+                    tab1: {
+                        title: "Auditoría Editorial: El Informe con 12 Trampas",
+                        type: "Reto de Detección Crítica",
+                        content: "Se proyecta un fragmento de ensayo académico que tiene: idioma de revisión configurado en Inglés (subrayando todo en rojo), márgenes desproporcionados, números de página escritos a mano en el texto y encabezados repetidos en la portada. En 4 minutos los equipos identifican los errores.",
+                        questions: [
+                            "¿Por qué el corrector ortográfico a veces no marca palabras mal escritas como 'tubo' (en lugar de 'tuvo') o 'echo' (en lugar de 'hecho')?",
+                            "¿Qué ventaja tiene vincular o desvincular secciones ('Vincular al anterior') al configurar encabezados y pies de página?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Protocolo de Edición Académica y Paginación por Secciones",
+                        instruction: "Analiza los siguientes escenarios de maquetación formal y escribe el procedimiento exacto en tu cuaderno:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En un trabajo de investigación de Bachillerato necesitas que la Portada (pág. 1) NO tenga número, el Índice (pág. 2) tenga numeración romana (ii) y el Desarrollo (pág. 3 en adelante) inicie en número arábigo (1). ¿Qué herramienta estructural debes insertar entre la página 2 y la página 3?",
+                                a: "Orientación: Insertar un 'Salto de sección (Página siguiente)' en Disposición -> Saltos; luego desactivar 'Vincular al anterior' en el pie de página de la sección 2 y configurar 'Formato del número de página -> Iniciar en 1'."
+                            },
+                            {
+                                q: "Reto 2: Tu procesador de textos marca en rojo palabras correctas del español porque el idioma del documento está en 'Inglés (EE.UU.)'. ¿Cómo cambias el idioma de corrección de todo el documento sin borrar el texto?",
+                                a: "Orientación: Seleccionar todo el texto (Ctrl + E) -> Pestaña Revisar -> Idioma -> Establecer idioma de corrección -> elegir 'Español (Guatemala)' y desmarcar 'No revisar la ortografía ni la gramática'."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Estandarización de Ensayo Científico de Bachillerato",
+                        roles: [
+                            "Corrector Lingüístico: Configura idioma Español (Guatemala) y ejecuta revisión ortográfica y gramatical crítica.",
+                            "Ingeniero de Página: Configura márgenes académicos (2.54 cm), tamaño Carta y saltos de sección.",
+                            "Especialista en Paginación: Configura 'Primera página diferente' e inserta encabezado institucional y pie de página numerado.",
+                            "Auditor de Calidad: Verifica que no existan líneas viudas/huérfanas ni saltos manuales con Enter."
+                        ],
+                        product: "Documento académico de 4 páginas (Portada, Índice, Desarrollo y Referencias) con idioma calibrado, márgenes estándar, encabezado institucional y numeración dinámica desde la página 2."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué la revisión ortográfica automática es un apoyo y nunca reemplaza la lectura crítica del autor?",
+                            "¿Cómo se evita que un encabezado institucional invada la portada de una tesis o informe?"
+                        ],
+                        interactiveTool: {
+                            name: "Trivia de Edición Formal en Pizarra",
+                            desc: "Reto rápido sobre atajos y comandos de Revisión, Saltos de Sección y Formato de Número de Página."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Auditoría visual del 'Informe con 12 Trampas' en pizarra.",
+                        formative: "Formativa: Supervisión del uso de saltos de sección y desvinculación de pies de página.",
+                        summative: "Sumativa: Ensayo científico estandarizado y sustentación de configuración en plenaria."
+                    }
+                },
+                {
+                    id: 2,
+                    weekLabel: "Semana 2 (Tema 1.1.2)",
+                    dateLabel: "Enero — Semana 2",
+                    topic: "1.1.2. Creación y manipulación de tablas, conversión de texto en tablas, organigramas y diagramas",
+                    habitTitle: "6. Sinergizar",
+                    habitDesc: "Transformar bloques densos de información textual en estructuras visuales claras (tablas, organigramas y diagramas) que faciliten la síntesis.",
+                    competence: "Estructura información compleja mediante tablas dinámicas de texto, conversión bidireccional texto-tabla y diagramas jerárquicos o de proceso.",
+                    achievement: "Convierte listas delimitadas por tabulaciones/comas en tablas estructuradas y viceversa, manipula propiedades de celda y diseña organigramas funcionales.",
+                    keySkills: ["Pensamiento crítico", "Creatividad", "Comunicación", "Trabajo en equipo"],
+                    resources: "Computadoras con procesador de textos, archivo de datos planos separados por comas/tabulaciones (.txt/.csv), esquema organizacional, pizarra digital.",
+                    tab1: {
+                        title: "Magia Ofimática: De 30 Líneas Desordenadas a Tabla en 2 Clics",
+                        type: "Demostración de Productividad",
+                        content: "El docente proyecta una lista de 30 registros separados por puntos y comas (Nombre;Carrera;Promedio;Sede). En 5 segundos usa 'Convertir texto en tabla' y transforma el caos en una matriz ordenada. Luego muestra el proceso inverso.",
+                        questions: [
+                            "¿Qué caracteres 'separadores' reconoce Word/Writer para saber dónde termina una columna y empieza otra?",
+                            "¿Cuándo conviene representar información en una Tabla frente a un Organigrama o Diagrama de Flujo?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Conversión Texto-Tabla y Arquitectura de Diagramas",
+                        instruction: "Resuelve en tu cuaderno los siguientes retos técnicos de estructuración de información:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Tienes el siguiente texto plano: 'Departamento,Cabecera,Población' seguido de 5 filas. Si deseas convertirlo en tabla, ¿qué opción exacta debes marcar en el cuadro 'Convertir texto en tabla' -> 'Separar texto en:'?",
+                                a: "Orientación: Seleccionar 'Comas' (en la opción 'Otro:' escribir ',' si no aparece predeterminada), verificando que indique 3 columnas."
+                            },
+                            {
+                                q: "Reto 2: Una tabla de datos ocupa 3 páginas de largo y el encabezado de la fila 1 solo aparece en la primera hoja. ¿Qué comando repite automáticamente la fila de títulos al inicio de cada página nueva?",
+                                a: "Orientación: Seleccionar la primera fila -> Pestaña contextual 'Disposición de tabla' -> grupo Datos -> activar 'Repetir filas de título'."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Informe Ejecutivo con Matrices y Arquitectura Organizacional",
+                        roles: [
+                            "Ingeniero de Conversión: Importa texto plano delimitado y lo convierte en tabla limpia, aplicando estilos y 'Repetir filas de título'.",
+                            "Especialista en Tablas Complejas: Combina y divide celdas, ajusta márgenes internos y alineación.",
+                            "Arquitecto de Diagramas: Construye un Organigrama institucional (3 niveles + asistentes) y un Diagrama de Proceso con SmartArt/Formas.",
+                            "Vocero: Explica cuándo usar conversión texto-tabla y cómo estructurar jerarquías."
+                        ],
+                        product: "Informe ejecutivo de 2 páginas que incluye una tabla generada desde texto plano (con encabezado repetido en salto de página), un organigrama jerárquico y un diagrama de flujo de procesos."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué problema ocurre al convertir texto en tabla si una de las líneas tiene una coma o tabulación de más?",
+                            "¿Cómo se logra que un diagrama SmartArt sea accesible y legible sin saturarlo de texto?"
+                        ],
+                        interactiveTool: {
+                            name: "Reto de Conversión Rápida en Pizarra",
+                            desc: "Proyección de cadenas de texto con distintos delimitadores (tabulaciones, guiones, comas) para que los equipos calculen filas y columnas resultantes."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Demostración en vivo de 'Convertir texto en tabla' sobre datos planos.",
+                        formative: "Formativa: Verificación de delimitadores, repetición de filas de título y niveles jerárquicos en diagramas.",
+                        summative: "Sumativa: Informe ejecutivo con tablas convertidas y diagramas expuesto en plenaria."
+                    }
+                },
+                {
+                    id: 3,
+                    weekLabel: "Semana 3 (Tema 1.1.4)",
+                    dateLabel: "Enero — Semana 3",
+                    topic: "1.1.4. Uso responsable y adecuado de las partes de un computador personal",
+                    habitTitle: "1. Ser proactivo",
+                    habitDesc: "Adoptar hábitos preventivos de ergonomía, mantenimiento físico/lógico y sostenibilidad ambiental (e-waste) en el uso del computador personal.",
+                    competence: "Practica protocolos de uso responsable, ergonómico, preventivo y ambientalmente sostenible de los componentes de un computador personal (CNB Comp. 1).",
+                    achievement: "Identifica buenas y malas prácticas sobre hardware, suministro eléctrico, postura ergonómica y gestión de residuos electrónicos (e-waste), elaborando un protocolo técnico.",
+                    keySkills: ["Inteligencia emocional", "Pensamiento crítico", "Resolución de problemas", "Toma de decisiones"],
+                    resources: "Estaciones de cómputo del laboratorio, regletas con supresor de picos/UPS, guía de ergonomía digital, pizarra digital.",
+                    tab1: {
+                        title: "Diagnóstico en la Escena del Crimen Tecnológico",
+                        type: "Estudio de Casos Reales",
+                        content: "Se proyectan 4 situaciones reales: 1) Laptop usada sobre una almohada bloqueando rejillas de ventilación; 2) PC desconectada directamente del cable sin apagar el Sistema Operativo; 3) Estudiante encorvado con el monitor muy bajo; 4) Batería inflada tirada en la basura común.",
+                        questions: [
+                            "¿Qué daños físicos y lógicos ocurren cuando se interrumpe abruptamente la energía eléctrica de un computador sin apagarlo?",
+                            "¿Por qué los componentes electrónicos contienen metales pesados (plomo, mercurio, litio) que exigen reciclaje especializado?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Ergonomía, Protección Eléctrica y Mantenimiento Preventivo",
+                        instruction: "Elabora en tu cuaderno una matriz de 4 pilares del uso responsable (Hardware/Ventilación, Energía/UPS, Ergonomía/Salud, Gestión e-Waste) y resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: ¿Cuál es la diferencia técnica entre una regleta común, un regulador de voltaje y un UPS (Sistema de Alimentación Ininterrumpida)?",
+                                a: "Orientación: La regleta solo multiplica tomas (y si tiene supresor, absorbe picos); el regulador estabiliza variaciones de voltaje; el UPS incluye una batería interna que mantiene encendida la PC unos minutos ante un apagón para guardar y apagar correctamente."
+                            },
+                            {
+                                q: "Reto 2: Menciona 3 medidas ergonómicas exactas respecto a la altura del monitor, ángulo de codos y descanso visual (regla 20-20-20).",
+                                a: "Orientación: 1) Borde superior del monitor a la altura de los ojos (a 50-70 cm de distancia). 2) Antebrazos paralelos al piso formando 90° en codos. 3) Regla 20-20-20: cada 20 minutos, mirar a 20 pies (6 metros) durante 20 segundos."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Auditoría de Laboratorio y Protocolo de Sostenibilidad Montano",
+                        roles: [
+                            "Auditor de Hardware y Térmica: Revisa ventilación, limpieza de periféricos y gestión de cables en su estación.",
+                            "Especialista Eléctrico: Verifica estado de conexiones, reguladores y protocolo de apagado.",
+                            "Consultor de Ergonomía: Evalúa altura de sillas, monitores y postura del equipo.",
+                            "Gestor Ambiental (e-Waste): Diseña la ruta de disposición responsable de consumibles y equipos obsoletos."
+                        ],
+                        product: "Protocolo Técnico Ilustrado 'Uso Responsable y Sostenible del Computador Personal en el Colegio Montano' con lista de verificación aplicada al laboratorio."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cómo afecta el polvo acumulado en los disipadores internos al rendimiento y vida útil del procesador?",
+                            "¿Qué compromisos concretos asumirá la promoción de Cuarto Ciencias y Letras en el cuidado del laboratorio este año?"
+                        ],
+                        interactiveTool: {
+                            name: "Cierre de Enero: Trivia de Productividad y Hardware Responsable",
+                            desc: "Repaso interactivo de los subtemas 1.1.1, 1.1.2 y 1.1.4 antes de iniciar el bloque de software especializado en Febrero."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Estudio de 4 casos críticos de mal uso de hardware y ergonomía.",
+                        formative: "Formativa: Inspección práctica de postura y revisión de estaciones en el laboratorio.",
+                        summative: "Sumativa: Protocolo Técnico de Uso Responsable y defensa en plenaria."
+                    }
+                }
+            ],
+            febrero: [
+                {
+                    id: 4,
+                    weekLabel: "Semana 1 (Tema 1.1.3 - Parte A)",
+                    dateLabel: "Febrero — Semana 1",
+                    topic: "1.1.3. Manejo de procesador de palabras: Estilos, tabla de contenido automática y citas bibliográficas",
+                    habitTitle: "2. Comenzar con un fin en mente",
+                    habitDesc: "Estructurar documentos académicos extensos mediante Estilos jerárquicos (Título 1, Título 2) para generar índices automáticos sin esfuerzo manual.",
+                    competence: "Utiliza funciones avanzadas del procesador de palabras (estilos jerárquicos, tablas de contenido automáticas y gestor de citas/bibliografía) en trabajos de investigación (CNB Comp. 1).",
+                    achievement: "Aplica estilos de título coherentes, inserta una Tabla de Contenido actualizable con un clic y gestiona fuentes bibliográficas en formato APA.",
+                    keySkills: ["Pensamiento crítico", "Comunicación", "Resolución de problemas", "Toma de decisiones"],
+                    resources: "Computadoras con procesador de textos, borrador de monografía científica sin estilos, guía rápida de citas APA, pizarra digital.",
+                    tab1: {
+                        title: "El Drama de Actualizar el Índice a Mano",
+                        type: "Situación Problema Universitaria",
+                        content: "Se muestra un estudiante que escribió su índice con puntitos '.......' a mano y al agregar un párrafo en la página 2 se le corrieron las 25 páginas siguientes. El docente demuestra cómo la pestaña 'Referencias -> Tabla de contenido' actualiza todo en 1 segundo.",
+                        questions: [
+                            "¿Qué requisito indispensable debe cumplir un título dentro del documento para que aparezca en la Tabla de Contenido automática?",
+                            "¿Por qué es fundamental citar las fuentes consultadas mediante el administrador de fuentes del procesador de textos?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Jerarquía de Estilos y Gestión Bibliográfica APA",
+                        instruction: "Responde en tu cuaderno las siguientes cuestiones técnicas sobre documentos académicos largos:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Si deseas modificar el color y tamaño de los 12 subtítulos de tu monografía al mismo tiempo sin seleccionarlos uno por uno, ¿qué herramienta del grupo 'Estilos' debes usar?",
+                                a: "Orientación: Hacer clic derecho sobre el estilo correspondiente (ej. 'Título 2') en la galería de Estilos -> 'Modificar...' -> cambiar formato; todos los subtítulos vinculados se actualizarán automáticamente."
+                            },
+                            {
+                                q: "Reto 2: ¿En qué pestaña se encuentran los comandos 'Insertar cita', 'Administrar fuentes' y 'Bibliografía' (estilo APA)?",
+                                a: "Orientación: En la pestaña 'Referencias' -> grupo 'Citas y bibliografía'."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Maquetación de Anteproyecto de Investigación Científica",
+                        roles: [
+                            "Arquitecto de Estilos: Modifica y aplica Título 1, Título 2 y Normal a todo el texto.",
+                            "Ingeniero de Referencias: Genera e inserta la Tabla de Contenido automática en la página 2.",
+                            "Documentalista APA: Registra 3 fuentes (libro, artículo web, revista) e inserta citas y Bibliografía automática.",
+                            "Tester de Actualización: Agrega un tema nuevo y demuestra 'Actualizar toda la tabla'."
+                        ],
+                        product: "Anteproyecto de investigación (5 páginas) con jerarquía de Estilos, Tabla de Contenido automática funcional y Bibliografía generada en formato APA."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cuál es la diferencia entre 'Actualizar solo los números de página' y 'Actualizar toda la tabla'?",
+                            "¿Cómo ayuda el 'Panel de navegación' (Ctrl + B) cuando trabajamos con documentos estructurados con Estilos?"
+                        ],
+                        interactiveTool: {
+                            name: "Demostración en Vivo: Panel de Navegación",
+                            desc: "Proyección en pizarra donde se reorganizan capítulos enteros arrastrando títulos desde el Panel de Navegación."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Caso del índice manual desconfigurado.",
+                        formative: "Formativa: Revisión del Panel de Navegación para comprobar uso real de Estilos.",
+                        summative: "Sumativa: Anteproyecto científico con Tabla de Contenido y Bibliografía APA."
+                    }
+                },
+                {
+                    id: 5,
+                    weekLabel: "Semana 2 (Tema 1.1.3 - Parte B)",
+                    dateLabel: "Febrero — Semana 2",
+                    topic: "1.1.3. Procesadores de bases de datos: Tablas relacionales, campos, registros, claves primarias y consultas",
+                    habitTitle: "4. Buscar primero entender, luego ser entendido",
+                    habitDesc: "Comprender cómo se organizan los datos en entidades relacionales (tablas, registros, campos y claves) antes de almacenar información masiva.",
+                    competence: "Distingue la arquitectura de un Sistema Gestor de Bases de Datos (Access / Base / Modelo Relacional), diseñando tablas normalizadas y consultas de selección.",
+                    achievement: "Diferencia campo, registro y clave primaria (Primary Key), crea tablas con tipos de datos adecuados y ejecuta consultas filtradas.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Trabajo en equipo"],
+                    resources: "Computadoras con gestor de bases de datos (Microsoft Access / LibreOffice Base) o simulador relacional, caso 'Biblioteca Colegio Montano', pizarra digital.",
+                    tab1: {
+                        title: "¿Por qué una Base de Datos No es lo Mismo que una Hoja de Cálculo?",
+                        type: "Comparación Arquitectónica",
+                        content: "Se proyecta una hoja de Excel donde cada vez que un estudiante presta un libro se vuelve a escribir su nombre, grado, teléfono y dirección 20 veces. Se analiza el riesgo de duplicidad e inconsistencia y cómo una Base de Datos Relacional separa 'Estudiantes', 'Libros' y 'Préstamos'.",
+                        questions: [
+                            "¿Qué característica obligatoria debe cumplir una 'Clave Primaria' (Primary Key) como el Código de Estudiante o CUI/DPI?",
+                            "¿Cuál es la diferencia entre un 'Campo' (columna/atributo) y un 'Registro' (fila/tupla)?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Modelado de Entidades, Tipos de Datos y Claves",
+                        instruction: "Dibuja en tu cuaderno el diagrama de 2 tablas relacionadas (Tabla Estudiantes y Tabla Préstamos) y resuelve:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En una tabla de 'Pacientes de Clínica', tienes los campos: Nombre, Apellido, Fecha_Nacimiento, DPI_CUI y Tipo_Sangre. ¿Cuál debe elegirse como Clave Primaria (Primary Key) y por qué NO el Nombre?",
+                                a: "Orientación: DPI_CUI, porque es único e irrepetible para cada persona, mientras que dos pacientes pueden tener exactamente el mismo nombre y apellido."
+                            },
+                            {
+                                q: "Reto 2: Si guardas un número de teléfono (ej. '5512-3456') o un código postal ('01010') en una base de datos, ¿debes definir el campo como 'Número' o como 'Texto corto'? Justifica.",
+                                a: "Orientación: Como 'Texto corto', porque no se harán operaciones matemáticas (sumas/promedios) con ellos y si fuera número se perdería el cero inicial ('01010' -> '1010') o daría error el guion."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Diseño de Base de Datos Relacional: Biblioteca Montano",
+                        roles: [
+                            "Arquitecto de Tablas: Define campos, tipos de datos y Clave Primaria en 'Libros' y 'Estudiantes'.",
+                            "Ingeniero de Relaciones: Conecta ambas tablas mediante clave foránea en 'Préstamos' con integridad referencial.",
+                            "Capturador de Registros: Ingresa 8 registros de prueba sin duplicados.",
+                            "Especialista en Consultas: Crea una consulta filtrada (ej. libros prestados pendientes de devolución)."
+                        ],
+                        product: "Base de datos relacional funcional con 3 tablas vinculadas, claves primarias definidas, registros ingresados y 2 consultas de selección ejecutadas."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué significa 'Integridad Referencial' cuando relacionamos dos tablas en una base de datos?",
+                            "¿Qué ventajas ofrecen los Formularios e Informes frente a ver los datos crudos en vista hoja de datos?"
+                        ],
+                        interactiveTool: {
+                            name: "Detector de Claves Primarias",
+                            desc: "Se proyectan 5 entidades (Vehículos, Estudiantes, Productos, Facturas, Cursos) y los equipos definen su Clave Primaria y 4 campos."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Análisis de redundancia de datos en una tabla plana vs. relacional.",
+                        formative: "Formativa: Revisión de tipos de datos (Texto corto vs. Número) y asignación de Clave Primaria.",
+                        summative: "Sumativa: Base de datos relacional funcional con consultas y defensa en plenaria."
+                    }
+                },
+                {
+                    id: 6,
+                    weekLabel: "Semana 3 (Tema 1.1.3 - Parte C)",
+                    dateLabel: "Febrero — Semana 3",
+                    topic: "1.1.3. Software de manejo estadístico: Medidas de tendencia central, dispersión y análisis descriptivo",
+                    habitTitle: "7. Afilar la sierra",
+                    habitDesc: "Aplicar herramientas de análisis estadístico digital para interpretar fenómenos científicos y sociales con rigor matemático.",
+                    competence: "Procesa conjuntos de datos cuantitativos mediante software de manejo estadístico (Herramientas de Análisis de Datos / R / SPSS / Calc) para obtener estadística descriptiva (CNB Comp. 1).",
+                    achievement: "Calcula e interpreta media aritmética, mediana, moda, desviación estándar, rango y frecuencias a partir de una muestra de datos reales.",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Comunicación"],
+                    resources: "Computadoras con Excel (complemento Herramientas para análisis) / software estadístico, dataset de encuesta estudiantil (n=40), pizarra digital.",
+                    tab1: {
+                        title: "La Trampa del Promedio (Media vs. Mediana)",
+                        type: "Paradoja Estadística",
+                        content: "Se proyectan los salarios de 5 personas: Q3,000, Q3,200, Q3,100, Q3,300 y Q50,000. El promedio (Media) da Q12,520, un número que no representa a casi nadie. Se analiza cómo la Mediana (Q3,200) y la Desviación Estándar revelan la realidad detrás de los datos.",
+                        questions: [
+                            "¿Cuándo es más confiable utilizar la Mediana en lugar de la Media aritmética?",
+                            "¿Qué nos indica una 'Desviación Estándar' alta frente a una baja en las notas de un salón?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Interpretación de Estadística Descriptiva",
+                        instruction: "Analiza la salida generada por el módulo 'Estadística descriptiva' y responde en tu cuaderno:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En una prueba diagnóstica de 40 estudiantes, la Media es 74 puntos, la Mediana es 75, la Moda es 80, el Mínimo es 42 y el Máximo es 98. ¿Cuál es el Rango de los datos y qué calificación se repitió con mayor frecuencia?",
+                                a: "Orientación: El Rango es Máximo - Mínimo = 98 - 42 = 56 puntos. La calificación más frecuente es 80 puntos (la Moda)."
+                            },
+                            {
+                                q: "Reto 2: Si el Grupo A tiene Media = 75 y Desviación Estándar = 2.1, y el Grupo B tiene Media = 75 y Desviación Estándar = 18.4, ¿qué grupo tiene calificaciones más homogéneas (parejas)?",
+                                a: "Orientación: El Grupo A, porque su desviación estándar es muy baja (2.1), lo que indica que casi todos los estudiantes obtuvieron notas muy cercanas a 75."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Laboratorio de Análisis Estadístico Descriptivo",
+                        roles: [
+                            "Ingeniero de Datos: Depura la muestra de 40 registros cuantitativos.",
+                            "Analista de Tendencia Central: Calcula Media, Mediana y Moda mediante funciones y módulo Estadística Descriptiva.",
+                            "Especialista en Dispersión: Obtiene Desviación Estándar, Varianza, Rango, Mínimo y Máximo.",
+                            "Investigador Relator: Redacta la interpretación científica de los resultados."
+                        ],
+                        product: "Reporte estadístico descriptivo completo generado con software de análisis y 3 conclusiones argumentadas sobre tendencia central y dispersión."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cómo se activa el complemento 'Herramientas para análisis' en Excel para generar el cuadro de Estadística Descriptiva completo?",
+                            "¿Cómo se complementan el Procesador de Palabras, las Bases de Datos y el Software Estadístico vistos durante Febrero (Tema 1.1.3)?"
+                        ],
+                        interactiveTool: {
+                            name: "Cierre de Febrero: Trivia de los Tres Pilares (1.1.3)",
+                            desc: "Dinámica integradora sobre Estilos/APA, Bases de Datos Relacionales y Estadística Descriptiva."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Paradoja estadística de 'La Trampa del Promedio' en pizarra.",
+                        formative: "Formativa: Verificación de ejecución del módulo Estadística Descriptiva y lectura de parámetros.",
+                        summative: "Sumativa: Reporte estadístico descriptivo e interpretación científica en plenaria."
+                    }
+                }
+            ],
+            marzo: [
+                {
+                    id: 7,
+                    weekLabel: "Semana 1 (Temas 1.2.1 - 1.2.3 A)",
+                    dateLabel: "Marzo — Semana 1",
+                    topic: "1.2.1 - 1.2.3. Procesamiento de texto y números: Fórmulas y funciones matemáticas en hoja de cálculo",
+                    habitTitle: "3. Poner primero lo primero",
+                    habitDesc: "Aplicar precisión matemática y funciones especializadas (REDONDEAR, ENTERO, POTENCIA, RAIZ, SUMAR.SI, PRODUCTO) en modelos cuantitativos.",
+                    competence: "Resuelve cálculos numéricos y algebraicos en hojas de cálculo combinando procesamiento de texto, fórmulas dinámicas y funciones matemáticas (CNB Comp. 1).",
+                    achievement: "Construye modelos cuantitativos aplicando funciones matemáticas (SUMA, PRODUCTO, POTENCIA, RAIZ, REDONDEAR, ABS, SUMAR.SI) y funciones de texto (CONCATENAR/UNIRCADENAS).",
+                    keySkills: ["Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Trabajo en equipo"],
+                    resources: "Computadoras con hoja de cálculo (Excel/Calc), guía de problemas matemáticos y financieros de Bachillerato, pizarra digital.",
+                    tab1: {
+                        title: "El Error de los Centavos Perdidos",
+                        type: "Caso de Precisión Numérica",
+                        content: "Se muestra una factura donde dos celdas muestran 'Q10.33' (por formato visual de 2 decimales), pero al sumarlas da 'Q20.67' porque internamente valían '10.334' y '10.334'. Se introduce la función =REDONDEAR(número; 2) para evitar discrepancias contables.",
+                        questions: [
+                            "¿Cuál es la diferencia entre ocultar decimales con el botón visual frente a usar la función =REDONDEAR(A1; 2)?",
+                            "¿Cómo podemos unir en una sola celda el 'Nombre' (A2) y el 'Apellido' (B2) separados por un espacio usando fórmulas?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Funciones Matemáticas y Procesamiento de Texto en Celdas",
+                        instruction: "Escribe en tu cuaderno la fórmula exacta de hoja de cálculo para cada problema:",
+                        challenges: [
+                            {
+                                q: "Reto 1: En geometría analítica necesitas calcular la hipotenusa de un triángulo rectángulo cuyos catetos están en A2 y B2 (fórmula: raíz cuadrada de a² + b²). Escribe la expresión usando RAIZ y POTENCIA.",
+                                a: "Orientación: =RAIZ(POTENCIA(A2; 2) + POTENCIA(B2; 2)) (o =RAIZ(A2^2 + B2^2))."
+                            },
+                            {
+                                q: "Reto 2: Tienes una lista de gastos en C2:C20 y sus categorías en B2:B20. Escribe la función matemática condicional que suma únicamente los gastos cuya categoría sea 'Laboratorio'.",
+                                a: "Orientación: =SUMAR.SI(B2:B20; \"Laboratorio\"; C2:C20)."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Modelo Matemático y Financiero de Bachillerato",
+                        roles: [
+                            "Ingeniero Algebraico: Implementa POTENCIA, RAIZ, ABS y REDONDEAR en cálculos geométricos/físicos.",
+                            "Especialista Financiero: Aplica SUMA, PRODUCTO y SUMAR.SI en presupuesto de proyecto.",
+                            "Procesador de Texto en Celdas: Genera códigos de registro combinando texto y números (=CONCAT(MAYUSC(IZQUIERDA(A2;3));\"-\";B2)).",
+                            "Auditor de Precisión: Verifica exactitud de redondeo al centavo."
+                        ],
+                        product: "Libro de cálculo con hoja de 'Modelos Matemáticos/Físicos' y hoja de 'Presupuesto Condicional' con funciones matemáticas y de texto integradas."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Qué diferencia hay entre la función =ENTERO(8.9) y =REDONDEAR(8.9; 0)?",
+                            "¿En qué materias de Ciencias y Letras (Física, Matemática, Contabilidad) pueden aplicar estas funciones?"
+                        ],
+                        interactiveTool: {
+                            name: "Duelo de Sintaxis Matemática",
+                            desc: "Proyección de 4 fórmulas matemáticas escritas en lenguaje algebraico que los equipos traducen a sintaxis de Excel."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Caso 'El Error de los Centavos Perdidos' (formato visual vs. REDONDEAR).",
+                        formative: "Formativa: Supervisión de anidación de funciones matemáticas y concatenación de texto.",
+                        summative: "Sumativa: Libro de modelos matemáticos y financieros defendido en plenaria."
+                    }
+                },
+                {
+                    id: 8,
+                    weekLabel: "Semana 2 (Temas 1.2.1 - 1.2.3 B)",
+                    dateLabel: "Marzo — Semana 2",
+                    topic: "1.2.1 - 1.2.3. Diseño de gráficos estándar y personalizados en hoja de cálculo",
+                    habitTitle: "6. Sinergizar",
+                    habitDesc: "Combinar precisión cuantitativa con diseño gráfico personalizado (gráficos combinados, ejes secundarios y líneas de tendencia) para comunicar hallazgos.",
+                    competence: "Diseña gráficos estadísticos estándar y personalizados (gráficos combinados de dos ejes, dispersión XY con línea de tendencia y formatos personalizados) (CNB Comp. 1).",
+                    achievement: "Crea gráficos estándar (columnas, barras, circular, líneas) y gráficos personalizados (combinado columna-línea con eje secundario y dispersión XY) con diseño limpio.",
+                    keySkills: ["Creatividad", "Comunicación", "Pensamiento crítico", "Toma de decisiones"],
+                    resources: "Computadoras con hoja de cálculo, dataset de ventas vs. margen porcentual y experimento físico (tiempo vs. distancia), pizarra digital.",
+                    tab1: {
+                        title: "El Problema de las Escalas Gigantes y Diminutas",
+                        type: "Reto de Visualización Avanzada",
+                        content: "Se proyecta una tabla con 'Unidades Vendidas' (valores entre 500 y 2,000) y 'Porcentaje de Crecimiento' (valores entre 0.05 y 0.25). Al graficar ambas series juntas, la línea de porcentaje queda aplastada en el suelo (cero). Se presenta la solución: 'Gráfico Combinado con Eje Secundario'.",
+                        questions: [
+                            "¿Para qué sirve activar un 'Eje Secundario' en un gráfico personalizado?",
+                            "¿Qué tipo de gráfico se utiliza en ciencias experimentales para relacionar dos variables numéricas (X, Y) y trazar una línea de tendencia?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Gráficos Estándar vs. Gráficos Personalizados",
+                        instruction: "Responde en tu cuaderno las siguientes situaciones de diseño gráfico en hoja de cálculo:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Quieres mostrar en un mismo gráfico las 'Ventas en Quetzales' como barras verticales y el '% de Meta Alcanzada' como una línea roja con marcadores encima. ¿Qué tipo de gráfico debes seleccionar en 'Insertar -> Gráficos'?",
+                                a: "Orientación: Gráfico 'Combinado' (Columnas agrupadas - Línea en eje secundario), marcando la casilla 'Eje secundario' para la serie de porcentaje."
+                            },
+                            {
+                                q: "Reto 2: En un gráfico de Dispersión (XY) de un experimento de Física, deseas mostrar la ecuación matemática y el ajuste lineal de los puntos. ¿Qué elemento agregas desde el botón '+' del gráfico?",
+                                a: "Orientación: Agregar elemento -> 'Línea de tendencia' (Lineal) -> Más opciones -> marcar 'Presentar ecuación en el gráfico'."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Laboratorio de Visualización Estándar y Personalizada",
+                        roles: [
+                            "Especialista en Gráficos Estándar: Crea gráfico de Columnas y Circular con etiquetas porcentuales limpias.",
+                            "Ingeniero de Gráfico Combinado: Diseña gráfico columna + línea con Eje Secundario activado.",
+                            "Científico de Dispersión: Construye gráfico XY con Línea de Tendencia.",
+                            "Director Estético: Personaliza paletas, títulos de ejes, fuentes y guarda una plantilla personalizada."
+                        ],
+                        product: "Suite visual de 3 gráficos (1 estándar comparativo, 1 combinado con eje secundario y 1 dispersión XY con línea de tendencia) estéticamente personalizados."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Por qué un gráfico combinado con eje secundario facilita la lectura ejecutiva cuando comparamos cantidades y porcentajes?",
+                            "¿Qué elementos visuales debemos eliminar para evitar el 'ruido gráfico' (chartjunk) en nuestras presentaciones?"
+                        ],
+                        interactiveTool: {
+                            name: "Expo-Visualización en Pizarra",
+                            desc: "Cada equipo proyecta su gráfico combinado con eje secundario y explica qué revela la intersección de ambas series."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Análisis del problema de escalas aplastadas en gráficos de una sola escala.",
+                        formative: "Formativa: Supervisión de configuración de Eje Secundario y Línea de Tendencia.",
+                        summative: "Sumativa: Suite de gráficos estándar y personalizados expuesta en plenaria."
+                    }
+                },
+                {
+                    id: 9,
+                    weekLabel: "Semana 3 (Temas 1.3.1 - 1.3.3 Cierre)",
+                    dateLabel: "Marzo — Semana 3",
+                    topic: "1.3.1 - 1.3.3. Carpetas jerárquicas, tipos de archivos, saberes ofimáticos en problemas sencillos y recolección de datos en tablas y gráficos",
+                    habitTitle: "5. Pensar ganar-ganar",
+                    habitDesc: "Integrar todos los saberes ofimáticos y de organización digital de la Unidad I para resolver un problema real de recolección y análisis de datos en equipo.",
+                    competence: "Organiza información digital mediante estructuras de carpetas jerárquicas y formatos de archivo apropiados, integrando saberes ofimáticos para recolectar, procesar y graficar datos de problemas reales (CNB Comp. 1).",
+                    achievement: "Construye una estructura jerárquica de directorios, gestiona extensiones de archivo (.docx, .xlsx, .pdf, .csv) y resuelve un caso práctico recolectando datos, tabulándolos, graficándolos y presentando un informe ejecutivo.",
+                    keySkills: ["Trabajo en equipo", "Pensamiento crítico", "Resolución de problemas", "Toma de decisiones", "Comunicación"],
+                    resources: "Computadoras con suite ofimática completa, instrumento rápido de recolección de datos, guía del Proyecto Integrador de Unidad I, pizarra digital.",
+                    tab1: {
+                        title: "El Caos del Escritorio Lleno de 'Documento1_final_final2'",
+                        type: "Reto de Gestión Documental",
+                        content: "Se proyecta una captura de pantalla con 60 archivos sueltos en el Escritorio sin carpetas ni nombres claros. En 3 minutos, los equipos diseñan un árbol de carpetas jerárquicas (Raíz -> Unidad I -> Subcarpetas por tipo/proyecto) y clasifican extensiones (.docx, .xlsx, .pdf, .csv, .png).",
+                        questions: [
+                            "¿Qué diferencia funcional existe entre guardar una base de datos como '.xlsx' frente a exportarla como '.csv' (valores separados por comas)?",
+                            "¿Por qué una estructura de carpetas jerárquica con nomenclatura estándar ahorra tiempo en proyectos colaborativos?"
+                        ]
+                    },
+                    tab2: {
+                        title: "Arquitectura de Directorios y Flujo de Recolección de Datos",
+                        instruction: "Dibuja en tu cuaderno el árbol de carpetas del proyecto final y planifica las 4 fases de resolución del problema:",
+                        challenges: [
+                            {
+                                q: "Reto 1: Relaciona cada extensión con su función principal: a) .csv | b) .pdf | c) .xlsx | d) .docx",
+                                a: "Orientación: a) .csv: Intercambio universal de datos tabulares planos separados por comas. b) .pdf: Documento portátil de lectura e impresión inalterable. c) .xlsx: Libro de hoja de cálculo con fórmulas y gráficos. d) .docx: Documento editable de procesador de palabras."
+                            },
+                            {
+                                q: "Reto 2: Si recolectas datos mediante una encuesta rápida sobre hábitos de estudio o consumo tecnológico de 25 compañeros, ¿cuál es el flujo correcto entre Hoja de Cálculo y Procesador de Palabras para entregar el informe final?",
+                                a: "Orientación: 1) Tabular y validar datos en Hoja de Cálculo (.xlsx); 2) Calcular frecuencias, funciones matemáticas y gráficos personalizados; 3) Insertar tablas y gráficos vinculados en el Informe Ejecutivo (.docx) con portada, estilos y bibliografía; 4) Exportar copia final a .pdf."
+                            }
+                        ]
+                    },
+                    tab3: {
+                        title: "Proyecto Final Integrador Unidad I: Resolución de Problema con Datos Reales",
+                        roles: [
+                            "Arquitecto de Directorios: Crea la carpeta raíz 'Unidad1_TIC_4toCCLL' con subcarpetas (01_Datos_Crudos, 02_Analisis_Calculo, 03_Informe_Final) y gestiona formatos (.csv, .xlsx, .docx, .pdf).",
+                            "Recolector y Tabulador: Levanta muestra de datos reales (mínimo 20 registros), limpia y estructura la tabla.",
+                            "Analista Matemático y Gráfico: Aplica funciones matemáticas, estadística descriptiva y diseña 2 gráficos personalizados.",
+                            "Editor Ejecutivo: Redacta el informe final integrando tablas, gráficos, encabezado/pie de página y lo exporta a PDF."
+                        ],
+                        product: "Carpeta jerárquica comprimida (.zip) con el ecosistema completo del proyecto: datos crudos (.csv), libro de cálculo y gráficos (.xlsx), informe ejecutivo (.docx) y versión final (.pdf)."
+                    },
+                    tab4: {
+                        plenaryQuestions: [
+                            "¿Cómo se integraron las herramientas de procesador de textos, hojas de cálculo, bases de datos y gestión de archivos en su proyecto final?",
+                            "¿Qué recomendación darían a un investigador universitario sobre el respaldo y organización jerárquica de sus archivos?"
+                        ],
+                        interactiveTool: {
+                            name: "Expo-Proyectos Unidad I: Procesamiento y Productividad",
+                            desc: "Sustentación final por equipos mostrando primero su árbol de carpetas jerárquicas, luego su hoja de cálculo con gráficos y finalmente su informe ejecutivo en PDF."
+                        }
+                    },
+                    evalMoments: {
+                        initial: "Diagnóstica: Análisis de desorden documental y clasificación de extensiones de archivo.",
+                        formative: "Formativa: Auditoría de estructura de carpetas jerárquicas y coherencia entre tabla de datos y gráficos.",
+                        summative: "Sumativa: Entrega del paquete jerárquico completo (.csv, .xlsx, .docx, .pdf) y defensa final de Unidad I."
+                    }
+                }
+            ]
+        };
+
+        // Estado actual de la pizarra
+        let currentMonth = 'enero';
+        let currentPlanIndex = 0;
+        let currentTab = 1;
+
+        // Variables del temporizador
+        let timerSeconds = 300;
+        let timerInterval = null;
+        let isTimerRunning = false;
+
+        // Inicialización al cargar la página
+        window.onload = function() {
+            selectMonth('enero');
+        };
+
+        // Función de Pantalla Completa para proyección en aula
+        function toggleFullScreen() {
+            const docEl = document.documentElement;
+            const icon = document.getElementById('fullscreen-icon');
+            const text = document.getElementById('fullscreen-text');
+
+            if (!document.fullscreenElement) {
+                if (docEl.requestFullscreen) {
+                    docEl.requestFullscreen().catch(err => {
+                        showToast("El navegador bloqueó pantalla completa automática; usa F11 si estás en ventana embebida.");
+                    });
+                }
+                icon.classList.replace('fa-expand', 'fa-compress');
+                text.textContent = "Salir Pantalla Completa";
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+                icon.classList.replace('fa-compress', 'fa-expand');
+                text.textContent = "Pantalla Completa";
+            }
+        }
+
+        // Escuchar cambios de fullscreen con tecla ESC
+        document.addEventListener('fullscreenchange', () => {
+            const icon = document.getElementById('fullscreen-icon');
+            const text = document.getElementById('fullscreen-text');
+            if (!document.fullscreenElement) {
+                icon.classList.replace('fa-compress', 'fa-expand');
+                text.textContent = "Pantalla Completa";
+            }
+        });
+
+        // Seleccionar Mes (Enero, Febrero, Marzo)
+        function selectMonth(month) {
+            currentMonth = month;
+            currentPlanIndex = 0;
+
+            // Actualizar estilos de botones de mes
+            document.querySelectorAll('.month-btn').forEach(btn => {
+                btn.classList.remove('bg-[#F7D615]', 'text-[#1269A8]', 'shadow');
+                btn.classList.add('bg-[#1269A8]', 'text-white');
+            });
+            const activeMonthBtn = document.getElementById(`btn-month-${month}`);
+            activeMonthBtn.classList.remove('bg-[#1269A8]', 'text-white');
+            activeMonthBtn.classList.add('bg-[#F7D615]', 'text-[#1269A8]', 'shadow');
+
+            // Renderizar botones de semanas correspondientes al mes
+            renderWeekButtons();
+            loadPlan(0);
+        }
+
+        // Renderizar menú de semanas dentro del mes activo
+        function renderWeekButtons() {
+            const container = document.getElementById('weeks-container');
+            const monthPlans = plansData[currentMonth];
+            
+            let html = `<span class="text-xs font-bold uppercase tracking-wider text-[#88B5C7] mr-1 flex items-center gap-1">
+                            <i class="fa-solid fa-layer-group"></i> Semana:
+                        </span>`;
+
+            monthPlans.forEach((plan, idx) => {
+                const isActive = idx === currentPlanIndex;
+                const activeClasses = isActive 
+                    ? 'bg-[#A6B046] text-white border-2 border-[#F7D615] shadow-md' 
+                    : 'bg-[#1269A8]/80 text-white hover:bg-[#54887D] border border-[#88B5C7]/40';
+                
+                html += `
+                    <button onclick="loadPlan(${idx})" 
+                            class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${activeClasses}">
+                        <span class="bg-white/20 px-1.5 py-0.5 rounded text-[10px]">Plan ${plan.id}</span>
+                        <span>${plan.weekLabel}</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Cargar toda la información del Plan seleccionado
+        function loadPlan(index) {
+            currentPlanIndex = index;
+            renderWeekButtons();
+
+            const plan = plansData[currentMonth][index];
+
+            // Actualizar Encabezado del Plan
+            document.getElementById('badge-plan-num').textContent = `Plan #${plan.id} de 9`;
+            document.getElementById('badge-month-week').textContent = `${capitalize(currentMonth)} — ${plan.weekLabel}`;
+            document.getElementById('badge-date').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> Fecha: ${plan.dateLabel}`;
+            document.getElementById('plan-topic').textContent = plan.topic;
+
+            // Hábito Montano
+            document.getElementById('plan-habit-title').textContent = plan.habitTitle;
+            document.getElementById('plan-habit-desc').textContent = plan.habitDesc;
+
+            // Elementos CNB
+            document.getElementById('plan-competence').textContent = plan.competence;
+            document.getElementById('plan-achievement').textContent = plan.achievement;
+            document.getElementById('plan-resources').textContent = plan.resources;
+
+            // Competencias Clave (Badges)
+            const skillsContainer = document.getElementById('plan-key-skills');
+            skillsContainer.innerHTML = plan.keySkills.map(skill => 
+                `<span class="bg-[#88B5C7]/30 text-[#1269A8] font-bold text-[11px] px-2 py-0.5 rounded-lg border border-[#88B5C7]">${skill}</span>`
+            ).join('');
+
+            // Evaluación en Tres Momentos
+            document.getElementById('three-moments-eval').innerHTML = `
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#F7D615]">
+                    <div class="text-xs font-extrabold text-[#1269A8] uppercase">1. Evaluación Inicial (Diagnóstica)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.initial}</p>
+                </div>
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#54887D]">
+                    <div class="text-xs font-extrabold text-[#54887D] uppercase">2. Evaluación Formativa (Proceso)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.formative}</p>
+                </div>
+                <div class="bg-[#F2F5E9] p-3 rounded-xl border-l-4 border-[#1269A8]">
+                    <div class="text-xs font-extrabold text-[#1269A8] uppercase">3. Evaluación Sumativa (Producto)</div>
+                    <p class="text-xs text-slate-700 mt-1">${plan.evalMoments.summative}</p>
+                </div>
+            `;
+
+            // Reiniciar rúbrica al cambiar de plan y abrir Pestaña I
+            resetRubric();
+            selectTab(1);
+        }
+
+        // Seleccionar Pestaña de la Secuencia Didáctica (I, II, III, IV)
+        function selectTab(tabNum) {
+            currentTab = tabNum;
+
+            // Actualizar botones de pestañas
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const badge = btn.querySelector('span');
+                if (i === tabNum) {
+                    btn.classList.remove('bg-[#0e5285]', 'text-white', 'hover:bg-[#54887D]');
+                    btn.classList.add('bg-[#F7D615]', 'text-[#1269A8]', 'shadow-md');
+                    badge.classList.remove('bg-white/20', 'text-white');
+                    badge.classList.add('bg-[#1269A8]', 'text-white');
+                } else {
+                    btn.classList.remove('bg-[#F7D615]', 'text-[#1269A8]', 'shadow-md');
+                    btn.classList.add('bg-[#0e5285]', 'text-white', 'hover:bg-[#54887D]');
+                    badge.classList.remove('bg-[#1269A8]', 'text-white');
+                    badge.classList.add('bg-white/20', 'text-white');
+                }
+            }
+
+            // Ajustar tiempo sugerido en el temporizador según la pestaña
+            const defaultTimes = { 1: 5, 2: 20, 3: 30, 4: 15 };
+            setTimerMinutes(defaultTimes[tabNum]);
+
+            // Renderizar contenido de la pestaña
+            const plan = plansData[currentMonth][currentPlanIndex];
+            const area = document.getElementById('tab-content-area');
+            area.classList.remove('fade-in');
+            void area.offsetWidth;
+            area.classList.add('fade-in');
+
+            if (tabNum === 1) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#F7D615] text-[#1269A8] text-xs font-extrabold px-3 py-1 rounded-full uppercase">${plan.tab1.type}</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab1.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: ~5 minutos
+                            </span>
+                        </div>
+                        <div class="bg-[#F2F5E9] p-5 rounded-2xl border-2 border-[#88B5C7] text-slate-800 text-base leading-relaxed">
+                            ${plan.tab1.content}
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border-2 border-[#A6B046]">
+                            <h4 class="font-extrabold text-sm text-[#54887D] uppercase mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-comments"></i> Preguntas Exploratorias para Activar Conocimientos:
+                            </h4>
+                            <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                                ${plan.tab1.questions.map(q => `<li class="font-medium">${q}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 2) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#54887D] text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Producción Propia &bull; Sin Copy-Paste</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab2.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 20 minutos
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-700 bg-[#F2F5E9] p-4 rounded-xl border border-[#88B5C7] font-medium">
+                            <i class="fa-solid fa-pen-to-square text-[#1269A8] mr-1"></i> ${plan.tab2.instruction}
+                        </p>
+                        <div class="space-y-4">
+                            ${plan.tab2.challenges.map((item, i) => `
+                                <div class="bg-white border-2 border-[#88B5C7] rounded-2xl p-4 shadow-sm">
+                                    <p class="font-bold text-[#1269A8] text-sm sm:text-base mb-3">${item.q}</p>
+                                    <button onclick="toggleSolution('sol-${i}')" 
+                                            class="bg-[#1269A8] hover:bg-[#54887D] text-white text-xs font-bold px-4 py-2 rounded-xl transition flex items-center gap-2 cursor-pointer">
+                                        <i class="fa-solid fa-eye"></i> Mostrar / Ocultar Orientación de Autoevaluación
+                                    </button>
+                                    <div id="sol-${i}" class="hidden mt-3 bg-[#F2F5E9] border-l-4 border-[#A6B046] p-3.5 rounded-r-xl text-xs sm:text-sm text-slate-800 fade-in">
+                                        <strong class="text-[#54887D]"><i class="fa-solid fa-lightbulb text-[#A6B046] mr-1"></i> Guía de Verificación:</strong> ${item.a}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 3) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#A6B046] text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase">Aprendizaje Cooperativo por Roles</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">${plan.tab3.title}</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 30 minutos
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-[#F2F5E9] p-4 rounded-2xl border-2 border-[#88B5C7]">
+                                <h4 class="font-extrabold text-sm text-[#1269A8] uppercase mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-users-gear text-[#54887D]"></i> Asignación de Roles en el Equipo:
+                                </h4>
+                                <ul class="space-y-2 text-xs sm:text-sm text-slate-800">
+                                    ${plan.tab3.roles.map(r => `
+                                        <li class="bg-white p-2.5 rounded-xl border border-[#88B5C7]/50 flex items-start gap-2">
+                                            <i class="fa-solid fa-check-circle text-[#A6B046] mt-0.5"></i>
+                                            <span>${r}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border-2 border-[#54887D] flex flex-col justify-between">
+                                <div>
+                                    <h4 class="font-extrabold text-sm text-[#54887D] uppercase mb-2 flex items-center gap-2">
+                                        <i class="fa-solid fa-trophy text-[#F7D615] bg-[#1269A8] p-1 rounded"></i> Producto Concreto Esperado:
+                                    </h4>
+                                    <p class="text-sm sm:text-base text-slate-800 font-semibold leading-relaxed mt-2">
+                                        ${plan.tab3.product}
+                                    </p>
+                                </div>
+                                <div class="mt-4 bg-[#F2F5E9] p-3 rounded-xl text-xs text-[#1269A8] font-semibold">
+                                    <i class="fa-solid fa-handshake mr-1"></i> Recuerda aplicar el Hábito Montano: <em>Sinergizar</em> y <em>Pensar ganar-ganar</em> durante el trabajo colaborativo.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (tabNum === 4) {
+                area.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <div>
+                                <span class="bg-[#1269A8] text-[#F7D615] text-xs font-extrabold px-3 py-1 rounded-full uppercase">Socialización y Síntesis</span>
+                                <h3 class="text-xl font-extrabold text-[#1269A8] mt-2">Plenaria de Rutas de Solución y Cierre</h3>
+                            </div>
+                            <span class="text-xs font-bold text-[#54887D] bg-[#F2F5E9] px-3 py-1.5 rounded-xl border border-[#54887D]/30">
+                                <i class="fa-regular fa-clock mr-1"></i> Tiempo sugerido: 15 minutos
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-[#F2F5E9] p-4 rounded-2xl border-2 border-[#1269A8]">
+                                <h4 class="font-extrabold text-sm text-[#1269A8] uppercase mb-2 flex items-center gap-2">
+                                    <i class="fa-solid fa-microphone-lines"></i> Preguntas Dirigidas de Verificación:
+                                </h4>
+                                <p class="text-xs text-slate-600 mb-3">Cada equipo expone brevemente su producto y responde:</p>
+                                <ul class="space-y-2 text-sm text-slate-800 list-disc pl-5">
+                                    ${plan.tab4.plenaryQuestions.map(pq => `<li class="font-semibold">${pq}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="bg-gradient-to-br from-[#1269A8] to-[#54887D] text-white p-5 rounded-2xl shadow-md flex flex-col justify-between">
+                                <div>
+                                    <span class="bg-[#F7D615] text-[#1269A8] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full uppercase">
+                                        <i class="fa-solid fa-gamepad mr-1"></i> Dinámica / Simulador de Cierre
+                                    </span>
+                                    <h4 class="text-lg font-extrabold mt-2 text-[#F7D615]">${plan.tab4.interactiveTool.name}</h4>
+                                    <p class="text-sm text-white/95 mt-2 leading-relaxed">${plan.tab4.interactiveTool.desc}</p>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-white/20 text-xs text-[#F2F5E9] flex items-center justify-between">
+                                    <span>Evalúa al equipo expositor en la rúbrica inferior</span>
+                                    <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        // Acordeón para soluciones ocultas en Pestaña II
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        // Lógica del Temporizador de Aula
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+            const secs = (timerSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function setTimerMinutes(mins) {
+            clearInterval(timerInterval);
+            isTimerRunning = false;
+            timerSeconds = mins * 60;
+            updateTimerDisplay();
+            const btn = document.getElementById('timer-toggle-btn');
+            btn.innerHTML = `<i class="fa-solid fa-play"></i> Iniciar`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (isTimerRunning) {
+                clearInterval(timerInterval);
+                isTimerRunning = false;
+                btn.innerHTML = `<i class="fa-solid fa-play"></i> Continuar`;
+            } else {
+                isTimerRunning = true;
+                btn.innerHTML = `<i class="fa-solid fa-pause"></i> Pausar`;
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isTimerRunning = false;
+                        btn.innerHTML = `<i class="fa-solid fa-check"></i> Tiempo`;
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            const defaultTimes = { 1: 5, 2: 20, 3: 30, 4: 15 };
+            setTimerMinutes(defaultTimes[currentTab] || 5);
+        }
+
+        // Cálculo interactivo de la Rúbrica de Plenaria
+        function calculateRubric() {
+            let total = 0;
+            let answered = 0;
+            for (let i = 1; i <= 4; i++) {
+                const selected = document.querySelector(`input[name="crit${i}"]:checked`);
+                if (selected) {
+                    total += parseInt(selected.value, 10);
+                    answered++;
+                }
+            }
+            document.getElementById('rubric-score').textContent = `${total} / 100 pts`;
+
+            const fb = document.getElementById('rubric-feedback');
+            if (answered < 4) {
+                fb.textContent = `Faltan ${4 - answered} criterio(s) por evaluar.`;
+                fb.className = "text-xs font-bold text-[#54887D]";
+            } else {
+                if (total >= 85) {
+                    fb.textContent = "¡Desempeño Sobresaliente! Rigor académico y productividad digital ejemplares.";
+                    fb.className = "text-xs font-extrabold text-[#1269A8]";
+                } else if (total >= 65) {
+                    fb.textContent = "Buen desempeño. Se recomienda reforzar la argumentación técnica en plenaria.";
+                    fb.className = "text-xs font-extrabold text-[#54887D]";
+                } else {
+                    fb.textContent = "En desarrollo. Acompañar al equipo en la estructuración de sus archivos y análisis.";
+                    fb.className = "text-xs font-extrabold text-amber-700";
+                }
+            }
+        }
+
+        function resetRubric() {
+            document.querySelectorAll('#rubric-body input[type="radio"]').forEach(r => r.checked = false);
+            document.getElementById('rubric-score').textContent = "0 / 100 pts";
+            const fb = document.getElementById('rubric-feedback');
+            fb.textContent = "Marca los 4 criterios para obtener la retroalimentación.";
+            fb.className = "text-xs font-bold text-[#54887D]";
+        }
+
+        function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        // Notificación visual no intrusiva (sin alert)
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-5 right-5 bg-[#1269A8] text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border-2 border-[#F7D615] z-50 fade-in";
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+    </script>
+</body>
+</html>
