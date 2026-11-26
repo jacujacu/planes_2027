@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syllabus - Jorge Castañeda | Colegio Montano</title>
+  <style>
+    :root {
+      --azul-principal: #1269A8;
+      --azul-oscuro: #0b4570;
+      --amarillo-brillante: #F7D615;
+      --verde-grisaceo: #54887D;
+      --azul-claro: #88B5C7;
+      --verde-oliva: #A6B046;
+      --blanco-suave: #F2F5E9;
+      --texto-oscuro: #1e293b;
+      --blanco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--blanco-suave);
+      color: var(--texto-oscuro);
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    /* Marco principal de la pizarra digital */
+    .pizarra-container {
+      width: 100%;
+      max-width: 1050px;
+      background-color: var(--blanco);
+      border: 4px solid var(--amarillo-brillante);
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(18, 105, 168, 0.2);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s ease;
+    }
+
+    /* Encabezado institucional */
+    .pizarra-header {
+      background: linear-gradient(135deg, #093c63 0%, var(--azul-principal) 62%, #1b82cc 100%);
+      color: var(--blanco);
+      padding: 20px 28px 26px 28px;
+      border-bottom: 4px solid var(--amarillo-brillante);
+      position: relative;
+    }
+
+    /* Barra superior: Logo + Lema + Botón Pantalla Completa */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-montano {
+      height: 56px;
+      width: auto;
+      background-color: var(--blanco);
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 2px solid var(--amarillo-brillante);
+      object-fit: contain;
+    }
+
+    .lema-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lema-texto {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--blanco);
+    }
+
+    .estrellas {
+      color: var(--amarillo-brillante);
+      font-size: 1.05rem;
+      letter-spacing: 3px;
+      margin-top: 2px;
+    }
+
+    .btn-fullscreen {
+      background-color: var(--amarillo-brillante);
+      color: #0b3b60;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-fullscreen:hover {
+      background-color: #ffe33d;
+      transform: translateY(-2px);
+    }
+
+    /* Bloque principal del docente */
+    .docente-hero {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .foto-wrapper {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--amarillo-brillante), var(--verde-grisaceo));
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .foto-docente {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      /* Encuadra el círculo azul/verde de tu foto sin que se corten los bordes exteriores */
+      transform: scale(1.18);
+      object-position: center 48%;
+      background-color: #169873;
+      display: block;
+    }
+
+    .docente-info {
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .titulo-syllabus {
+      font-size: 2.35rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--blanco);
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .docente-nombre {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--amarillo-brillante);
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .datos-contacto {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.96rem;
+      background-color: rgba(255, 255, 255, 0.12);
+      padding: 11px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--amarillo-brillante);
+    }
+
+    .datos-contacto span strong {
+      color: var(--amarillo-brillante);
+    }
+
+    /* Pestañas horizontales interactivas */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background-color: var(--blanco-suave);
+      padding: 16px 24px 0 24px;
+      border-bottom: 3px solid var(--azul-principal);
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 13px 16px;
+      border: 2px solid var(--verde-grisaceo);
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      background-color: var(--azul-claro);
+      color: #0d2b45;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      background-color: #72a5bc;
+      color: var(--blanco);
+    }
+
+    .tab-btn.active {
+      background-color: var(--azul-principal);
+      color: var(--blanco);
+      border-color: var(--amarillo-brillante);
+      border-top-width: 4px;
+      transform: translateY(2px);
+    }
+
+    /* Contenedor de paneles */
+    .tabs-content {
+      padding: 28px;
+      background-color: var(--blanco);
+      min-height: 300px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tarjetas de sección */
+    .card-seccion {
+      background-color: var(--blanco-suave);
+      border: 2px solid var(--verde-grisaceo);
+      border-left: 6px solid var(--azul-principal);
+      border-radius: 10px;
+      padding: 24px 26px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(84, 136, 125, 0.3);
+    }
+
+    .card-titulo {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--verde-grisaceo);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .etiqueta-nivel {
+      background-color: var(--verde-oliva);
+      color: var(--blanco);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .card-texto {
+      font-size: 1.04rem;
+      line-height: 1.68;
+      color: var(--texto-oscuro);
+      margin-bottom: 14px;
+    }
+
+    .card-texto:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tarjetas de hábitos */
+    .habitos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .habito-item {
+      background-color: var(--blanco);
+      border: 2px solid var(--azul-claro);
+      border-top: 5px solid var(--verde-oliva);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 10px rgba(18, 105, 168, 0.08);
+    }
+
+    .habito-item h4 {
+      color: var(--azul-principal);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .habito-item p {
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: #334155;
+    }
+
+    /* Tarjeta de frase favorita */
+    .frase-box {
+      background: linear-gradient(135deg, rgba(136, 181, 199, 0.25), rgba(242, 245, 233, 0.95));
+      border: 2px solid var(--azul-claro);
+      border-left: 6px solid var(--amarillo-brillante);
+      border-radius: 10px;
+      padding: 28px 26px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .frase-cita {
+      font-size: 1.4rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--azul-principal);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .frase-autor {
+      display: inline-block;
+      background-color: var(--verde-grisaceo);
+      color: var(--blanco);
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 6px 18px;
+      border-radius: 20px;
+    }
+
+    /* Pie institucional */
+    .pizarra-footer {
+      background-color: var(--blanco-suave);
+      border-top: 2px solid var(--azul-claro);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--verde-grisaceo);
+      font-weight: 600;
+    }
+
+    /* Modo Pantalla Completa */
+    .pizarra-container:fullscreen {
+      max-width: 100%;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 680px) {
+      .docente-hero {
+        justify-content: center;
+        text-align: center;
+      }
+      .titulo-syllabus {
+        font-size: 1.9rem;
+      }
+      .tab-btn {
+        min-width: 100%;
+        border-radius: 8px;
+        border-bottom: 2px solid var(--verde-grisaceo);
+      }
+      .tabs-nav {
+        padding: 12px;
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="pizarra-container" id="pizarra-syllabus">
+    <!-- Encabezado Institucional -->
+    <header class="pizarra-header">
+      <div class="top-bar">
+        <div class="brand-box">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyEop0yf6lZ7Jk9MILZxF1rBj4Oqs5esyhIQ&s"
+            alt="Logo Colegio Montano"
+            class="logo-montano"
+          />
+          <div class="lema-box">
+            <span class="lema-texto">Excelencia Humana, Académica y Física</span>
+            <span class="estrellas" aria-label="Cinco estrellas">★★★★★</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-fullscreen" id="btn-fullscreen" onclick="togglePantallaCompleta()">
+          <span>⛶</span> <span id="text-fs">Pantalla Completa</span>
+        </button>
+      </div>
+
+      <div class="docente-hero">
+        <div class="foto-wrapper">
+          <img
+            src="image_281ce1.jpg"
+            alt="Fotografía del Docente Jorge Castañeda"
+            class="foto-docente"
+            onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Jorge+Castaneda&background=169873&color=ffffff&size=256&bold=true';"
+          />
+        </div>
+
+        <div class="docente-info">
+          <h1 class="titulo-syllabus">SYLLABUS</h1>
+          <h2 class="docente-nombre">Jorge Castañeda - Docente</h2>
+
+          <div class="datos-contacto">
+            <span><strong>Correo institucional:</strong> jcastaneda@colegiomontano.edu.gt</span>
+            <span><strong>Profesión:</strong> Desarrollador web y Microsoft Office Specialist</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Pestañas horizontales interactivas -->
+    <nav class="tabs-nav" role="tablist" aria-label="Secciones del Syllabus">
+      <button
+        type="button"
+        class="tab-btn active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="panel-perfil"
+        id="tab-perfil"
+        onclick="cambiarPestana('perfil', this)"
+      >
+        💼 Perfil profesional
+      </button>
+
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-sobremi"
+        id="tab-sobremi"
+        onclick="cambiarPestana('sobremi', this)"
+      >
+        👨‍🏫 Un poco de mí
+      </button>
+
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-habitos"
+        id="tab-habitos"
+        onclick="cambiarPestana('habitos', this)"
+      >
+        ⭐ Mis hábitos
+      </button>
+
+      <button
+        type="button"
+        class="tab-btn"
+        role="tab"
+        aria-selected="false"
+        aria-controls="panel-frase"
+        id="tab-frase"
+        onclick="cambiarPestana('frase', this)"
+      >
+        💡 Frase favorita
+      </button>
+    </nav>
+
+    <!-- Contenido de las pestañas -->
+    <section class="tabs-content">
+      <!-- Pestaña 1: Perfil profesional -->
+      <article id="panel-perfil" class="tab-panel active" role="tabpanel" aria-labelledby="tab-perfil">
+        <div class="card-seccion">
+          <div class="card-header">
+            <h3 class="card-titulo">💼 Perfil Profesional</h3>
+            <span class="etiqueta-nivel">+30 años de experiencia</span>
+          </div>
+
+          <p class="card-texto">
+            Experto en el área de <strong>Informática, Tecnología y Programación</strong>, con más de 30 años de experiencia en colegios, universidades y empresas reconocidas de Guatemala.
+          </p>
+
+          <p class="card-texto">
+            A lo largo de mi trayectoria he desarrollado y aplicado conocimientos en <strong>programación, redes, bases de datos, sistemas informáticos y tecnologías educativas</strong>, manteniéndome actualizado con las mejores prácticas del mercado laboral tecnológico.
+          </p>
+
+          <p class="card-texto">
+            Mi experiencia me permite formar estudiantes con una base sólida, práctica y alineada a las exigencias reales del mundo profesional, fomentando el <strong>pensamiento lógico, la resolución de problemas y el uso responsable de la tecnología</strong>.
+          </p>
+        </div>
+      </article>
+
+      <!-- Pestaña 2: Un poco de mí -->
+      <article id="panel-sobremi" class="tab-panel" role="tabpanel" aria-labelledby="tab-sobremi">
+        <div class="card-seccion">
+          <div class="card-header">
+            <h3 class="card-titulo">👨‍🏫 Un Poco de Mí</h3>
+            <span class="etiqueta-nivel">Vocación Educativa</span>
+          </div>
+
+          <p class="card-texto">
+            Me distingo por mi <strong>compromiso con la comunidad educativa</strong>, mi disposición al <strong>acompañamiento académico</strong> y el interés permanente en la <strong>actualización profesional</strong>, contribuyendo al desarrollo integral de los estudiantes.
+          </p>
+        </div>
+      </article>
+
+      <!-- Pestaña 3: Mis hábitos -->
+      <article id="panel-habitos" class="tab-panel" role="tabpanel" aria-labelledby="tab-habitos">
+        <div class="card-seccion">
+          <div class="card-header">
+            <h3 class="card-titulo">⭐ Mis Hábitos Efectivos Favoritos</h3>
+            <span class="etiqueta-nivel">Modelo Formativo Montano</span>
+          </div>
+
+          <div class="habitos-grid">
+            <div class="habito-item">
+              <h4>🤝 Empático</h4>
+              <p>Escucho activamente y comprendo las necesidades de cada estudiante para acompañar su aprendizaje con cercanía, respeto y calidad humana.</p>
+            </div>
+
+            <div class="habito-item">
+              <h4>🚀 Proactivo</h4>
+              <p>Tomo la iniciativa para innovar en el aula, anticipar retos tecnológicos y brindar soluciones prácticas que impulsen el crecimiento estudiantil.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pestaña 4: Frase favorita -->
+      <article id="panel-frase" class="tab-panel" role="tabpanel" aria-labelledby="tab-frase">
+        <div class="card-seccion">
+          <div class="card-header">
+            <h3 class="card-titulo">💡 Mi Frase de Liderazgo Inspiradora</h3>
+            <span class="etiqueta-nivel">Liderazgo</span>
+          </div>
+
+          <div class="frase-box">
+            <p class="frase-cita">
+              “Un líder es aquel que conoce el camino, hace el camino y muestra el camino.”
+            </p>
+            <span class="frase-autor">— John C. Maxwell</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Pie de pizarra -->
+    <footer class="pizarra-footer">
+      <span>Colegio Montano • Área de Tecnología e Informática</span>
+      <span>jcastaneda@colegiomontano.edu.gt</span>
+    </footer>
+  </main>
+
+  <script>
+    function cambiarPestana(idPanel, botonSeleccionado) {
+      const paneles = document.querySelectorAll('.tab-panel');
+      paneles.forEach(panel => panel.classList.remove('active'));
+
+      const botones = document.querySelectorAll('.tab-btn');
+      botones.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+
+      document.getElementById('panel-' + idPanel).classList.add('active');
+      botonSeleccionado.classList.add('active');
+      botonSeleccionado.setAttribute('aria-selected', 'true');
+    }
+
+    function togglePantallaCompleta() {
+      const pizarra = document.getElementById('pizarra-syllabus');
+      const textoBtn = document.getElementById('text-fs');
+
+      if (!document.fullscreenElement) {
+        if (pizarra.requestFullscreen) {
+          pizarra.requestFullscreen();
+        } else if (pizarra.webkitRequestFullscreen) {
+          pizarra.webkitRequestFullscreen();
+        } else if (pizarra.msRequestFullscreen) {
+          pizarra.msRequestFullscreen();
+        }
+        textoBtn.textContent = 'Salir de Pantalla Completa';
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+        textoBtn.textContent = 'Pantalla Completa';
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const textoBtn = document.getElementById('text-fs');
+      if (!document.fullscreenElement) {
+        textoBtn.textContent = 'Pantalla Completa';
+      }
+    });
+  </script>
+</body>
+</html>
+```[cite: 1, 3, 4]
